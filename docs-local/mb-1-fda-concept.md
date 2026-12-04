@@ -233,12 +233,7 @@ Each feature is numbered. The same number and name are used in every later Mybiz
 
 ## 8. Brand
 
-- **Brand:** Mybizz. **Product name:** Mybizz FDA, written in full as Mybizz Front Desk Assistant.
-- **Primary message:** Never miss a qualified enquiry again.
-- **Supporting message:** Your AI front desk replies in your voice, books the call and follows up, and nothing goes out without your approval until you say so.
-- **Tone:** clear, calm, practical and honest; no technical jargon, no hype and no promises the product cannot keep.
-- **Look:** Professional Blue, Roboto and Material Design 3, as `DESIGN.md` sets out.
-- **Founder story:** a project manager who ran life-support operations at remote sites, from the Congo jungle to Antarctica, where systems had to be simple, self-contained and dependable.
+The brand name, the messages, the tone of voice, the founder story and the ownership promises are in [[[data-mybizz-mgt:marketing/mybizz-brand-profile]]](C:/data-mybizz-mgt/marketing/mybizz-brand-profile.md), section 3. The look is in `DESIGN.md`.
 
 ---
 
