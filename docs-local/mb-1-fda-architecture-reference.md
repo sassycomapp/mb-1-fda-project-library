@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-architecture-reference"
-updated: "2026-11-17"
+updated: "2026-12-04"
 doc-id: "mb-ff6bca53"
 ---
 # Mybizz FDA — Architecture Reference
@@ -14,7 +14,7 @@ Every feature carries the number and name it has in `mb-1-fda-concept.md` sectio
 | Subject | Home |
 |---|---|
 | Data tables and fields | `authoritative-schema.md` |
-| Brand and visual identity | `brand-profile.md`; palette colour values in `m3-custom-theme` |
+| Brand and visual identity | `mybizz-brand-profile.md` (brand, in `data-mybizz-mgt/marketing`); `DESIGN.md` (look); palette colour values in `m3-custom-theme` |
 | Legal texts shown to clients and customers | `legal-policies.md` |
 | Roles and access | [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) |
 | The Vault | [[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md) |

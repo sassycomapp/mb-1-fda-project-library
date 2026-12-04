@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-concept"
-updated: "2026-11-17"
+updated: "2026-12-04"
 doc-id: "mb-cb01f21c"
 ---
 # Mybizz FDA — Concept
@@ -237,7 +237,7 @@ Each feature is numbered. The same number and name are used in every later Mybiz
 - **Primary message:** Never miss a qualified enquiry again.
 - **Supporting message:** Your AI front desk replies in your voice, books the call and follows up, and nothing goes out without your approval until you say so.
 - **Tone:** clear, calm, practical and honest; no technical jargon, no hype and no promises the product cannot keep.
-- **Look:** Professional Blue, Roboto and Material Design 3, as `brand-profile.md` sets out.
+- **Look:** Professional Blue, Roboto and Material Design 3, as `DESIGN.md` sets out.
 - **Founder story:** a project manager who ran life-support operations at remote sites, from the Congo jungle to Antarctica, where systems had to be simple, self-contained and dependable.
 
 ---
@@ -335,7 +335,7 @@ Each feature is numbered. The same number and name are used in every later Mybiz
 
 - Mybizz FDA enters PDLF at Step 3, new application with context. Its context is the existing material in `mb-1-fda-project-library`, read as intent.
 - PDLF Step 11 moves the context into the project library's standard structure; Step 12 designs from this concept and the rest of the context.
-- The context is this concept, `mb-1-fda-architecture-reference.md` (for the agent; the technical standard), `mb-1-fda-architecture-explainer.md` (for the developer), `mb-1-fda-feature-list.md`, `authoritative-schema.md`, `brand-profile.md` and `legal-policies.md`. PDLF adds user flows, screen requirements, specifications, ADRs and policies as the Mybizz project library structure requires.
+- The context is this concept, `mb-1-fda-architecture-reference.md` (for the agent; the technical standard), `mb-1-fda-architecture-explainer.md` (for the developer), `mb-1-fda-feature-list.md`, `authoritative-schema.md`, `DESIGN.md` and `legal-policies.md`. PDLF adds user flows, screen requirements, specifications, ADRs and policies as the Mybizz project library structure requires.
 - Every feature number F-01 to F-22 appears in this concept and in both architecture documents.
 - Code files never carry front matter; documents carry `title`, `doc-id` and `updated`.
 
