@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-concept"
-updated: "2026-12-04"
+updated: "2026-12-08"
 doc-id: "mb-cb01f21c"
 ---
 # Mybizz FDA — Concept
@@ -46,7 +46,7 @@ Mybizz FDA is the proof of concept and minimum viable product of Mybizz CS. Mybi
 - Fractional executives, advisers and professional-service firms.
 - Service businesses that book appointments.
 - Size: one person to a team of about ten.
-- Markets: the United Kingdom, the United States, Canada and Europe (the EU, the EEA and Switzerland). Registration accepts only businesses in these markets.
+- Markets: the United Kingdom, the United States, Canada and the European Union. Registration accepts only businesses in these markets.
 
 **The common workflow Mybizz FDA serves:** enquiry → qualified reply → booking → one-to-one follow-up → a clear view of the pipeline.
 
@@ -223,7 +223,7 @@ Each feature is numbered. The same number and name are used in every later Mybiz
 
 ## 7. Price and Sales
 
-- **Price:** one fixed monthly price of £45, with every team member included. Paddle charges a fixed local price in each market: £45 (United Kingdom), $59 (United States), C$79 (Canada), €55 (Europe) and CHF 55 (Switzerland).
+- **Price:** one fixed monthly price of £45, with every team member included. Paddle charges a fixed local price in each market: £45 (United Kingdom), $59 (United States), C$79 (Canada) and €55 (European Union).
 - **No other plans:** no annual plan, no setup fee, no founding offer and no add-ons sold by Mybizz.
 - **Costs outside the price, paid by the client directly:** AI use on the client's own OpenRouter key; WhatsApp messages charged by Meta; SMS charged by the client's phone plan; R2 storage above Cloudflare's free tier.
 - **Trial:** a prospective client tests Mybizz FDA on Mybizz's own front desk (F-22).
