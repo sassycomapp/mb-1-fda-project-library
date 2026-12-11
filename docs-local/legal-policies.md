@@ -1,6 +1,7 @@
 ---
 title: "legal-policies"
-updated: "2026-11-16"
+updated: "2026-12-11"
+doc-id: "mb-52e5ef6a"
 ---
 # Mybizz FDA — Legal Policies
 
@@ -24,17 +25,17 @@ The legal texts of Mybizz FDA: what the operator publishes on mybizz.live, and t
 
 **1.1 Agreement.** These Terms govern the use of Mybizz FDA ("the Service"), provided by the Operator. By creating an account or subscribing, the client agrees to these Terms, the Acceptable Use Policy and the Data Processing Agreement.
 
-**1.2 The Service.** Mybizz FDA receives a client's enquiries by email, website form, website chat, WhatsApp and SMS; drafts replies with artificial intelligence; keeps contact records; and arranges meetings in connected Google Calendars. Each client receives its own instance of the Service with its own database.
+**1.2 The Service.** Mybizz FDA receives a client's enquiries by email, website form, website chat, WhatsApp and SMS; drafts replies with artificial intelligence; keeps contact records; and arranges meetings on its own booking calendar, optionally checked against connected Google Calendars. Each client receives its own instance of the Service with its own database.
 
 **1.3 Approval and responsibility.** New accounts start in approve-before-send mode. AI-drafted replies are suggestions. The client is responsible for every message sent from its account, whether approved by a team member or sent by an automatic setting the client switched on.
 
-**1.4 Third-party services.** The client brings and pays for its own OpenRouter key for AI replies, its own WhatsApp Business account with Meta, its own Android phone and phone plan for SMS, its own Google Calendar and its own Cloudflare account for storage. The client keeps those accounts active and pays their charges directly.
+**1.4 Third-party services.** The client brings and pays for its own OpenRouter key for AI replies, its own WhatsApp Business account with Meta, its own Android phone and phone plan for SMS, optionally its own Google Calendar, and its own Cloudflare account for storage. The client keeps those accounts active and pays their charges directly.
 
 **1.5 Price and billing.** The Service costs one fixed monthly price per client, shown at checkout in the client's market currency, with every team member included. Paddle.com is the Operator's online reseller and the merchant of record for every order: Paddle handles checkout, sales tax and VAT, and billing enquiries. Subscriptions renew monthly until cancelled.
 
 **1.6 Non-payment.** If a payment fails, the client is warned at once. If it is still unpaid after 7 days, the Service is suspended and stops sending and receiving. If it is still unpaid after 37 days, the client's instance is removed after a final backup to the client's own storage. The client's data is never withheld.
 
-**1.7 Data ownership.** The client owns all data it puts into the Service. The client may export its data at any time. Backups are written nightly to the client's own Cloudflare storage, which the client keeps when it leaves.
+**1.7 Data ownership.** The client owns all data it puts into the Service. The client may export its data at any time. Backups (7 daily and 4 weekly) are written to the client's own Cloudflare storage, which the client keeps when it leaves.
 
 **1.8 Suspension for misuse.** The Operator may suspend an account at once, without refund, for any breach of the Acceptable Use Policy.
 
@@ -133,11 +134,11 @@ Services the client connects with its own account act for the client, not the Op
 
 ---
 
-## 7. Client Website Notices
+## 7. Client Legal Documents
 
-The setup wizard gives every client the following texts to publish. The client is responsible for its own privacy notice.
+The client writes its own Privacy Policy and Terms in the Clause Builder, the one Mybizz legal-documents feature (G-26). Mybizz never dictates a client's policies. The Clause Builder offers the texts below as starting clauses; the client edits, accepts and publishes them, and is responsible for them. The published documents appear on the instance's public pages.
 
-**7.1 Privacy notice paragraph** (added to the client's own privacy notice, linked beside the enquiry form and inside the website chat):
+**7.1 Privacy Policy clause** (offered for the client's Privacy Policy, linked beside the enquiry form and inside the website chat):
 
 > When you contact [Business name] by email, our website form, website chat, WhatsApp or SMS, [Business name] uses Mybizz FDA, a front-desk service provided by Mybizz, to receive your message, draft a reply with the help of artificial intelligence, and arrange meetings. Your message and contact details are used only to answer your enquiry and keep a record of our conversation. If you speak to our website chat, your recording is turned into text and then discarded. Reply STOP at any time and you will receive no further automatic messages.
 
@@ -147,4 +148,4 @@ The setup wizard gives every client the following texts to publish. The client i
 
 **7.3 Consent line** (under the enquiry form):
 
-> By sending this form you agree that [Business name] may reply to you about your enquiry. See our [privacy notice].
+> By sending this form you agree that [Business name] may reply to you about your enquiry. See our [Privacy Policy].

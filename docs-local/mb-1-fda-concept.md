@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-concept"
-updated: "2026-12-10"
+updated: "2026-12-11"
 doc-id: "mb-cb01f21c"
 ---
 # Mybizz FDA — Concept
@@ -91,20 +91,20 @@ These rules hold in every feature, every screen and every line of code. No setti
 
 ## 6. The Product — Feature Set
 
-Each feature is numbered. The same number and name are used in every later Mybizz FDA document.
+Each feature carries its number in the suite feature register (`project-library-global/project-suite-scope/mybizz-feature-register.md`). `G-nn` is a feature common to several Mybizz applications, designed once in `project-library-global`; Mybizz FDA applies the form stated here. `FDA-nn` belongs to Mybizz FDA alone. The same number and name are used in every later Mybizz FDA document.
 
-### F-01 Accounts, roles and sign-in
+### G-01 Accounts, roles and sign-in
 - Anvil Users service; two-factor authentication required for every team member.
 - Every team member is included in the price: one Owner and any number of team members in the other roles, per [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md).
 - Roles follow [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md). The Owner controls settings, channels, AI, storage and billing; the other roles work the inbox, the action queue and bookings within the rights their role gives.
 - A lost second factor is reset by the user by email; Mybizz does not reset it.
 
-### F-02 Setup wizard
+### G-03 Setup wizard
 - A guided wizard of no more than 15 minutes turns the Owner's answers into a working front desk.
-- Order: business basics; tone of voice and signature; services, "from" prices and qualifying questions; lead rules (qualified, urgent, politely declined); team members and their calendars; channel connections; storage; approval policy and the one-to-one pledge; follow-up rules; contact import from CSV with consent confirmed; the privacy notice and AI line for the client's website.
+- Order: business basics; tone of voice and signature; services, "from" prices and qualifying questions; lead rules (qualified, urgent, politely declined); team members and their calendars; channel connections; storage; approval policy and the one-to-one pledge; follow-up rules; contact import from CSV with consent confirmed; the client's own Privacy Policy and Terms, written in the Clause Builder (G-26) and published on the instance's public pages; the AI line.
 - It ends on a "Your front desk is live" screen: channel status, booking link, a test enquiry run end to end, the first AI draft, the contact created and the follow-up status.
 
-### F-03 Business profile, knowledge and saved replies
+### FDA-01 Business profile, knowledge and saved replies
 - Business description, audience, tone (warm, formal, concise or technical), signature and prohibited claims.
 - Service catalogue: name, duration, "from" price, delivery expectation, ideal client, qualifying questions and the team members who deliver the service.
 - FAQs: approved questions and answers.
@@ -112,25 +112,26 @@ Each feature is numbered. The same number and name are used in every later Mybiz
 - When a customer asks a question the profile, FAQs and saved replies do not answer, the AI drafts an answer for approval; on approval, a team member saves the answer to the FAQs with one click.
 - A structured profile only; no search across large document libraries.
 
-### F-04 Email channel
+### G-18 Email channel
+- The forwarding mode of the one Mybizz email feature on Amazon SES; platform applications use its domain-mailbox mode.
 - The client forwards enquiries from its business mailbox (Gmail, Microsoft 365 or any provider) to a unique Mybizz FDA inbound address. Mybizz receives the mail through Amazon SES.
 - A client with its own domain verifies the domain once, by adding three records to its domain settings; replies then go out from the client's own address through Amazon SES, threaded to the original enquiry.
 - A client without its own domain sends replies from a Mybizz FDA address carrying the client's business name, with the client's own address set as the reply address, so the customer's answer reaches the client's mailbox.
 
-### F-05 Web form channel
+### G-20 Web form channel
 - An enquiry form that the client places on its own website by pasting one line of code once.
-- Spam protection; a link to the client's privacy notice beside the form.
+- Spam protection; a link to the client's Privacy Policy beside the form.
 
-### F-06 Webchat channel
+### FDA-02 Webchat channel
 - A chat bubble that the client places on every page of its own website by pasting one line of code once.
-- The chat opens with the AI line (Hard Rule 9) and a link to the client's privacy notice.
+- The chat opens with the AI line (Hard Rule 9) and a link to the client's Privacy Policy.
 - The customer leaves an email address or phone number so the conversation can continue after the visit; the conversation becomes a contact and lead like any other channel.
 
-### F-07 Voice in webchat
+### FDA-03 Voice in webchat
 - A microphone button in the webchat. The customer speaks; Groq Whisper turns the speech into text; the AI replies; the reply is shown and read aloud.
 - The reply is read aloud in the browser's own voice by default. The client may switch on a natural-sounding voice (Groq's speech service) and choose from its stock voices.
 
-### F-08 WhatsApp channel
+### FDA-04 WhatsApp channel
 - Meta's official WhatsApp Business Platform (Cloud API).
 - The operator is a Meta Tech Provider. The Owner connects the client's WhatsApp number in the setup wizard through Meta's Embedded Signup in a few minutes, and may keep using the WhatsApp Business app on the phone at the same time where Meta allows it.
 - Each client's WhatsApp messages are delivered by Meta straight to that client's own instance (a callback address set per phone number).
@@ -138,12 +139,12 @@ Each feature is numbered. The same number and name are used in every later Mybiz
 - Messages sent more than 24 hours after the customer's last message use Meta-approved templates, as Meta requires.
 - The WhatsApp channel is built in full and stays switched off until Mybizz-Live Ltd is registered and verified by Meta.
 
-### F-09 SMS channel
+### FDA-05 SMS channel
 - SMS is sent and received through the client's own Android phone and number, running the SMSGate app in its cloud server mode. The Owner enters the SMSGate details in the wizard; Mybizz FDA registers its webhook.
 - SMSGate's end-to-end message encryption and signed webhooks are switched on.
 - Mybizz FDA checks the phone's health every 15 minutes.
 
-### F-10 Enquiry handling
+### FDA-06 Enquiry handling
 - WhatsApp, SMS and webchat messages arriving in a quick burst are combined into one enquiry after a short wait (12 seconds).
 - Duplicate deliveries are ignored.
 - The customer is matched to an existing contact by email or normalised phone number, or a new contact is created.
@@ -151,72 +152,72 @@ Each feature is numbered. The same number and name are used in every later Mybiz
 - Urgent or high-value enquiries notify the assigned team member and the Owner.
 - The reply goes back on the channel the enquiry came in on.
 
-### F-11 Approval modes and action queue
+### FDA-07 Approval modes and action queue
 - Three modes: draft only (a team member sends); approve before send (default; one-click approval); autonomous for selected low-risk actions (acknowledgements, booking confirmations and reminders), with Hard Rule 3 always in force.
 - The action queue is the main screen: "the things that need you today", with approve, edit and send, reject with a reason, dismiss and snooze.
 - Every item records who approved, edited, rejected or sent it (Hard Rule 6).
 
-### F-12 Contacts and leads
+### G-16 Contacts and leads
 - Contact: name, email and/or phone (at least one), company, source channel, tags, consent and do-not-contact status.
 - Lead: contact, service interest, urgency, summary, assigned team member, next action and its date.
 - Fixed stages: New enquiry → Responded → Meeting booked → Proposal/quote → Won → Lost / not a fit, plus Stalled after the final follow-up. Stages are not customisable; tags are.
 - Notes and a full communications log on every customer, across every channel.
 
-### F-13 Booking
-- Each team member connects the team member's own Google Calendar.
+### G-31 Booking
+- The one Mybizz booking engine, on Mybizz FDA's own tables, in its meetings-only form: meeting types with durations and buffers, working hours and exceptions for each team member, and bookings.
+- Each team member may connect the team member's own Google Calendar; the busy times of that calendar are taken out of the free times, and each booking is written to it.
 - The Owner sets working hours, meeting types, durations, buffers and booking links, for each team member and for the company.
 - A customer assigned to a team member is offered that team member's free times.
 - A customer not yet assigned is offered the company's free times across the team members who deliver the service; the team member who is booked becomes the assigned team member.
-- Free times are calculated from the calendars in the client's own time zone; the customer's choice is booked by calendar logic.
+- Free times are calculated in the client's own time zone; the customer's choice is booked by booking logic, never by the AI.
 - Confirmation, reminder, reschedule and cancellation are handled, and the lead stage updates with them.
 
-### F-14 One-to-one follow-up
+### G-21 One-to-one follow-up
 - When a customer has not replied after the Owner's set delay, a short, non-pushy follow-up goes on the same conversation.
 - Follow-ups stop on any reply, on opt-out, or after the set number of attempts; the lead then becomes Stalled.
 - Post-meeting follow-up drafts are created for the assigned team member.
 
-### F-15 AI with the client's own key
-- The client brings its own OpenRouter key (BYOK). Mybizz does not resell AI for replies.
+### G-22 AI with the client's own key
+- The one Mybizz AI layer. Mybizz FDA, an AI solution, runs it on the client's own OpenRouter key (BYOK), held in the client's Vault; platform applications run the same layer on Mybizz's keys. Mybizz does not resell AI for replies.
 - Three presets: Fast, Balanced (default) and Premium.
 - A key test in the wizard, a monthly spending ceiling, and a usage page showing actions, model and estimated spend.
 - When the key fails, the quota runs out or the model keeps failing, Mybizz FDA falls back to draft-only and tells the Owner.
 - Prompts and AI replies are never logged; only metadata and redacted diagnostics are kept.
-- Voice transcription and the natural-sounding voice (F-07) run on Groq, paid by Mybizz.
+- Voice transcription and the natural-sounding voice (FDA-03) run on Groq, paid by Mybizz.
 
-### F-16 Dashboard
+### G-05 Dashboard
 - Enquiries answered within 5, 15 and 60 minutes; meetings booked; show rate; follow-ups completed; stage movement; drafts approved without major edits; AI success and failure reasons; channel and backup errors.
 - Statistics for each channel.
 - An activity log for each team member.
-- A link from every customer to that customer's full communications log (F-12).
+- A link from every customer to that customer's full communications log (G-16).
 
-### F-17 Data, backups and history
+### G-08 Data, backups and history
 - The client's data store is the client's own Cloudflare R2 account. During registration the client opens a free Cloudflare account, switches R2 on and invites Mybizz's Cloudflare user; Mybizz then creates the client's bucket and a key that reaches that bucket only.
-- A nightly backup of the client's data goes to the client's R2 account.
+- Backups of the client's data go to the client's R2 account: 7 daily and 4 weekly, as in every Mybizz application.
 - The audit trail and raw webhook records stay in the app for 30 days, then move to the client's R2 account.
 - The client can export all its data at any time. The client keeps its R2 account, and with it its data, when it leaves.
 
-### F-18 Help, tooltips and in-app guidance
+### G-06 Help, tooltips and in-app guidance
 - The Mybizz always-available controls on every page: a tooltips on/off button, a tooltip on every actionable component, a help video menu for the page, and a dashboard quick-link; the dashboard has a clear Return button.
 - Short, single-topic help videos replace a guided setup call.
-
-### F-19 Language
+- The Help button opens a support ticket in the Mybizz management app (App 5).
 - The AI replies to each customer in the language the customer wrote in.
 - The screens and help videos are in English at launch. French, German, Spanish and Italian are added one at a time, on the Mybizz phrase-key translation pattern, and the client chooses the screen language.
 
-### F-20 Plan and billing
+### G-13 Plan and billing
 - One fixed monthly price for every client, with every team member included.
-- Sold and billed through Paddle and managed in the Mybizz management app (F-21).
+- Sold and billed through Paddle and managed in the Mybizz management app (G-12).
 - Month to month, no contract. Non-payment leads to a short grace period, then suspension; the client's data is never withheld.
 - Mybizz may credit the unused part of a client's paid Mybizz FDA term to a new Mybizz CS account, as an administrative action.
 
-### F-21 Mybizz management app
+### G-12 Mybizz management app
 - One management app (App 5) serves every Mybizz business, Mybizz FDA included.
 - It creates, updates, suspends and removes Mybizz FDA client instances, receives Paddle notifications, and shows each client's health (channels, backups, errors).
 - It holds only basic contact details of each client, the client's Paddle references, the subscription status and a minimal billing log. Paddle holds all payment data.
 
 ---
 
-### F-22 Mybizz's own front desk
+### G-14 Mybizz's own front desk
 - Mybizz runs its own Mybizz FDA instance as the front desk of mybizz.live. A prospective client tests Mybizz FDA by sending an enquiry through the mybizz.live web form or webchat and receiving the reply.
 
 ---
@@ -226,7 +227,7 @@ Each feature is numbered. The same number and name are used in every later Mybiz
 - **Price:** one fixed monthly price of £45, with every team member included.
 - **No other plans:** no annual plan, no setup fee, no founding offer and no add-ons sold by Mybizz.
 - **Costs outside the price, paid by the client directly:** AI use on the client's own OpenRouter key; WhatsApp messages charged by Meta; SMS charged by the client's phone plan; R2 storage above Cloudflare's free tier.
-- **Trial:** a prospective client tests Mybizz FDA on Mybizz's own front desk (F-22).
+- **Trial:** a prospective client tests Mybizz FDA on Mybizz's own front desk (G-14).
 - **Separate from Mybizz CS:** a Mybizz FDA client who wants Mybizz CS signs up to Mybizz CS separately; Mybizz may credit the unused part of the client's paid Mybizz FDA month to the new Mybizz CS account.
 
 ---
@@ -270,7 +271,7 @@ The brand name, the messages, the tone of voice, the founder story and the owner
 - Client instances run on Hetzner Cloud servers in the EU, each client in its own container running the Anvil App Server at the one version Mybizz pins, with its own PostgreSQL database in Mybizz's Ubicloud managed database service, which has a standby from the first client.
 - Every container runs the same release image, holding App 3, App 2 and the `m3` theme.
 - Mybizz runs the application servers itself, so the design covers operating-system security updates, container restarts, monitoring and alerts, and server rebuilds from the release image. Ubicloud runs the database's updates, failover and continuous backups, and every client's nightly backup is also held in its own R2 bucket.
-- Each instance answers over HTTPS at its own address, `[client-name].fda.mybizz.live`. Mybizz FDA has no public website of its own for a client, so a client needs no domain for its instance.
+- Each instance answers over HTTPS at its own address, `[client-name].fda.mybizz.live`. Mybizz FDA builds no website for a client; the instance's only public pages are the client's Privacy Policy and Terms, so a client needs no domain for its instance.
 
 ### 10.4 No messaging servers
 - Mybizz FDA runs no messaging gateway, no queue server and no cache server.
@@ -294,7 +295,7 @@ The brand name, the messages, the tone of voice, the founder story and the owner
 | Amazon SES | Email channel, inbound and outbound | Mybizz |
 | Meta WhatsApp Cloud API | WhatsApp channel | Client, directly to Meta |
 | SMSGate | SMS channel through the client's phone | Client's phone plan |
-| Google Calendar API | Booking | Free |
+| Google Calendar API | Optional busy-time sync for booking | Free |
 | OpenRouter | AI replies, with the client's own key | Client, directly to OpenRouter |
 | Groq | Voice transcription and natural-sounding voice | Mybizz |
 | Paddle | Subscription billing | Mybizz (fee per sale) |
@@ -317,11 +318,11 @@ The brand name, the messages, the tone of voice, the founder story and the owner
 
 - **Operator:** David trading as Mybizz, a sole proprietor, until Mybizz-Live Ltd is registered. Paddle and Wise serve the operator in both forms.
 - **Legal documents published by the operator:** terms of service, privacy policy, data processing agreement, sub-processor list and acceptable use policy (holding the one-to-one rule). The client accepts them at sign-up.
-- **Legal notices shown by the client:** a privacy notice on the client's website, linked beside the web form and in the webchat, and the AI line in every webchat. The setup wizard supplies ready-made wording for both.
+- **Legal documents of the client:** the client writes its own Privacy Policy and Terms in the Clause Builder (G-26); Mybizz never dictates them. They are published on the instance's public pages and linked beside the web form and in the webchat. The AI line opens every webchat.
 - **Compliance:** UK GDPR and EU GDPR, with the operator as processor and the client as controller; UK PECR and equivalent opt-out rules; Meta's WhatsApp Business policies; Google's API user-data policy; encryption in transit and at rest; no client data used to train AI models.
 - **Releases:** every release passes the full test suite in App 1, is released to App 2, and reaches every client instance through the release image.
-- **Support:** self-service first, through tooltips and help videos; direct support by email. Mybizz does not reset clients' second factors.
-- **Monitoring:** channel health every 15 minutes; nightly backup status, AI errors and spending ceilings appear in the client's action queue and in App 5; server health alerts reach the developer.
+- **Support:** self-service first, through tooltips and help videos; then the Help button, which opens a ticket in the Mybizz management app (App 5), as in every Mybizz application. Mybizz does not reset clients' second factors.
+- **Monitoring:** channel health every 15 minutes; backup status, AI errors and spending ceilings appear in the client's action queue and in App 5; server health alerts reach the developer.
 - **Client exit:** the client exports its data and keeps its R2 account; the instance, database and channel connections are then removed.
 
 ---
@@ -331,7 +332,7 @@ The brand name, the messages, the tone of voice, the founder story and the owner
 - Mybizz FDA enters PDLF at Step 3, new application with context. Its context is the existing material in `mb-1-fda-project-library`, read as intent.
 - PDLF Step 11 moves the context into the project library's standard structure; Step 12 designs from this concept and the rest of the context.
 - The context is this concept, `mb-1-fda-architecture-reference.md` (for the agent; the technical standard), `mb-1-fda-architecture-explainer.md` (for the developer), `mb-1-fda-feature-list.md`, `authoritative-schema.md`, `DESIGN.md` and `legal-policies.md`. PDLF adds user flows, screen requirements, specifications, ADRs and policies as the Mybizz project library structure requires.
-- Every feature number F-01 to F-22 appears in this concept and in both architecture documents.
+- Every feature number of this concept, from the suite feature register, `project-library-global/project-suite-scope/mybizz-feature-register.md`, appears in both architecture documents.
 - Code files never carry front matter; documents carry `title`, `doc-id` and `updated`.
 
 ---

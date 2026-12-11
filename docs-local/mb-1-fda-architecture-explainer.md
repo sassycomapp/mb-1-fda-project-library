@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-architecture-explainer"
-updated: "2026-11-17"
+updated: "2026-12-11"
 doc-id: "mb-ebfd9d25"
 ---
 # Mybizz FDA — Architecture Explainer
@@ -80,7 +80,7 @@ App 5 never logs into the servers. A small program on the server, the provisioni
 
 ## 6. Calendars
 
-Each team member connects their own Google Calendar. A customer who already has a team member is offered that team member's free times. A new customer is offered the free times of any team member who delivers the service, and whoever is booked becomes that customer's team member.
+Bookings run on the one Mybizz booking engine, on the instance's own tables, as in every Mybizz application that books. Each team member may connect the team member's own Google Calendar, so busy times there are never offered. A customer who already has a team member is offered that team member's free times. A new customer is offered the free times of any team member who delivers the service, and whoever is booked becomes that customer's team member.
 
 **Why:** a small team shares enquiries, but each customer should deal with one person.
 
@@ -88,7 +88,7 @@ Each team member connects their own Google Calendar. A customer who already has 
 
 ## 7. AI and Its Costs
 
-- Replies use the client's own OpenRouter key. The client sets a monthly ceiling; when the ceiling is reached, Mybizz FDA stops sending by itself and only drafts.
+- Replies run through the one Mybizz AI layer on the client's own OpenRouter key, held in the client's Vault; platform applications run the same layer on Mybizz's keys. The client sets a monthly ceiling; when the ceiling is reached, Mybizz FDA stops sending by itself and only drafts.
 - Voice uses Mybizz's own Groq key, because voice costs very little.
 - No prompt and no AI reply is ever written to a log.
 
@@ -108,7 +108,7 @@ Each team member connects their own Google Calendar. A customer who already has 
 
 - The Hetzner servers, Caddy, the provisioning runner and the Ubicloud database service are set up and tested.
 - Amazon SES is set up for `in.fda.mybizz.live` and `reply.fda.mybizz.live`.
-- Google approves Mybizz FDA's calendar access (a sensitive-scope verification, without a security audit).
+- Google approves Mybizz's calendar access for the optional busy-time sync (a sensitive-scope verification, without a security audit), once for every Mybizz application.
 - Paddle accepts the operator and the £45 price.
 - Mybizz's own front desk runs on mybizz.live, so prospects can try Mybizz FDA.
 - After Mybizz-Live Ltd is registered: Meta verifies the company as a Tech Provider, and App 5 switches WhatsApp on for every client.
