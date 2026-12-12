@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-architecture-reference"
-updated: "2026-12-11"
+updated: "2026-12-12"
 doc-id: "mb-ff6bca53"
 ---
 # Mybizz FDA — Architecture Reference
@@ -33,7 +33,7 @@ The five-app model is Mybizz-wide ([[[default:specifications-global/spec-five-ap
 | App 1 | Development workspace | `mb-1-fda-app1` | Mybizz's Anvil account | `mb-1-fda-app1.mybizz.live` |
 | App 2 | `master_template` — the published dependency | `mb-1-fda-app2` | Mybizz's Anvil account | none |
 | App 3 | `blank_client_template` — the client app | `mb-1-fda-app3` | Mybizz's Anvil account | none |
-| App 4 | Client instances, one per client | release image defined in `mb-1-fda-app4` | Hetzner Cloud: one container and one database per client | `[client-name].fda.mybizz.live` |
+| App 4 | Client instances, one per client | release image defined in `mb-1-fda-deploy` | Hetzner Cloud: one container and one database per client | `[client-name].fda.mybizz.live` |
 | App 5 | Mybizz management app, shared by every Mybizz business | the Mybizz management app's repository | Mybizz's Anvil account | the Mybizz management app's address |
 
 ### App 1 — development workspace
@@ -73,7 +73,27 @@ Every client instance runs App 3 on `master_template`. A form or server module a
 
 - App 3 holds only its startup module, table definitions, scheduled tasks and Users settings.
 - A change needed for one client is made in App 1, tested on the test client instance, and released into `master_template`; every client instance then receives it.
-- App 3's repository and `mb-1-fda-app4` carry a README stating this rule ([[[default:adr-global/adr-client-instance-readme-five-app-system]]](C:/dev/project-library-global/adr-global/adr-client-instance-readme-five-app-system.md)).
+- App 3's repository and `mb-1-fda-deploy` carry a README stating this rule ([[[default:adr-global/adr-client-instance-readme-five-app-system]]](C:/dev/project-library-global/adr-global/adr-client-instance-readme-five-app-system.md)); the image build stops if App 3 holds a form or server module.
+
+### App 3 and `mb-1-fda-deploy`
+
+The method is [[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md). Mybizz-FDA's own contents:
+
+| Item | Mybizz-FDA |
+|---|---|
+| Tables applied | 35, as [[[mb-1-fda-project-library:docs-local/mb-1-fda-schema-scope]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-schema-scope.md) sets out |
+| Startup form | `auth.LoginForm` in `master_template` |
+| Anvil dependencies | `master_template`; through it, `m3` |
+| Users service settings | Email and password; two-factor authentication for every team member, the Owner on FIDO2; new sign-ups off |
+| Python packages | `cryptography` (the Vault) |
+| Container and address | `[client-name]-fda` at `[client-name].fda.mybizz.live` |
+
+Scheduled tasks, in addition to those every App 3 holds:
+
+| Task | Schedule (UTC) | Feature |
+|---|---|---|
+| Device check: a stale SMS phone raises a high-priority action-queue item | Every 15 minutes | FDA-05 |
+| Lead follow-up: drafts the follow-up of each lead due one, under the approval mode | Every hour | FDA-06 |
 
 ---
 
@@ -204,7 +224,7 @@ The three-tier module pattern (forms, client modules, server modules, pure logic
 
 ## 10. Startup and Authentication Routing
 
-- The startup module applies the saved palette and mode, then routes: no signed-in user → sign-in; signed-in user with setup incomplete → setup wizard (Owner only; other roles see a "setup in progress" page); otherwise → action queue.
+- The startup form, `auth.LoginForm`, applies the saved palette and mode, then routes: no signed-in user → sign-in; signed-in user with setup incomplete → setup wizard (Owner only; other roles see a "setup in progress" page); otherwise → action queue.
 - Anvil Users service: email and password, two-factor authentication required for every team member, the Owner on FIDO2 ([[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md)).
 - New sign-ups are off; users are created by App 5 (the Owner) or by the Owner (other team members).
 

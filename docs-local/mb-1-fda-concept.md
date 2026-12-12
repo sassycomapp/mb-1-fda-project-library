@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-concept"
-updated: "2026-12-11"
+updated: "2026-12-12"
 doc-id: "mb-cb01f21c"
 ---
 # Mybizz FDA — Concept
@@ -260,7 +260,7 @@ The brand name, the messages, the tone of voice, the founder story and the owner
 | App 1 | `mb-1-fda-app1` | Development workspace; built by PDLF | Mybizz's Anvil account (Anvil.works) |
 | App 2 | `master_template` | Release of App 1; the dependency that holds all logic and forms | Mybizz's Anvil account |
 | App 3 | `blank_client_template` | Client instance template: startup module, table definitions, scheduled tasks, Users settings; no forms or server modules | Mybizz's Anvil account |
-| App 4 | `[client-name]-fda` | One client instance per client, built from App 3 and depending on App 2; its release image is defined in `mb-1-fda-app4` | Anvil App Server (the open-source Anvil runtime) on Mybizz's Hetzner Cloud servers, with the databases in Mybizz's Ubicloud service: one container and one database per client |
+| App 4 | `[client-name]-fda` | One client instance per client, built from App 3 and depending on App 2; its release image is defined in `mb-1-fda-deploy` | Anvil App Server (the open-source Anvil runtime) on Mybizz's Hetzner Cloud servers, with the databases in Mybizz's Ubicloud service: one container and one database per client |
 | App 5 | Mybizz management app | One management app for every Mybizz business | Mybizz's Anvil account |
 
 ### 10.2 One client, one instance, one database
