@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-architecture-reference"
-updated: "2026-12-12"
+updated: "2026-12-13"
 doc-id: "mb-ff6bca53"
 ---
 # Mybizz FDA — Architecture Reference
@@ -33,8 +33,8 @@ The five-app model is Mybizz-wide ([[[default:specifications-global/spec-five-ap
 | App 1 | Development workspace | `mb-1-fda-app1` | Mybizz's Anvil account | `mb-1-fda-app1.mybizz.live` |
 | App 2 | `master_template` — the published dependency | `mb-1-fda-app2` | Mybizz's Anvil account | none |
 | App 3 | `blank_client_template` — the client app | `mb-1-fda-app3` | Mybizz's Anvil account | none |
-| App 4 | Client instances, one per client | release image defined in `mb-1-fda-deploy` | Hetzner Cloud: one container and one database per client | `[client-name].fda.mybizz.live` |
-| App 5 | Mybizz management app, shared by every Mybizz business | the Mybizz management app's repository | Mybizz's Anvil account | the Mybizz management app's address |
+| App 4 | Client instances, one per client | release image defined in `mb-1-fda-deploy` | Hetzner and Ubicloud: one container and one database per client | `[client-name].fda.mybizz.live` |
+| App 5 | Mybizz management app, shared by every project | `mb-5-mgmt` | Mybizz's Anvil account | the Mybizz management app's address |
 
 ### App 1 — development workspace
 - All feature development happens here. Holds every data table (development and test data), every form, every server module and all application code.
@@ -93,7 +93,8 @@ Scheduled tasks, in addition to those every App 3 holds:
 | Task | Schedule (UTC) | Feature |
 |---|---|---|
 | Device check: a stale SMS phone raises a high-priority action-queue item | Every 15 minutes | FDA-05 |
-| Lead follow-up: drafts the follow-up of each lead due one, under the approval mode | Every hour | FDA-06 |
+| Lead follow-up: drafts the follow-up of each lead due one, under the approval mode | Every hour | G-21 |
+| Booking reminders: email at 24 hours and 1 hour before each confirmed booking | Every 15 minutes | G-31 |
 
 ---
 
@@ -123,7 +124,7 @@ Scheduled tasks, in addition to those every App 3 holds:
 - One Docker container per client from the release image, named `[client-name]-fda`, started with the client's database address, the instance's `encryption_key` and its origin `https://[client-name].fda.mybizz.live`.
 - Memory: 1 GiB to start; App 5 raises a container to 2 GiB above 80% memory use and messages the developer. App 5 never reduces a size.
 - Caddy, the reverse proxy on each application server, gives every instance its HTTPS certificate automatically and routes `[client-name].fda.mybizz.live` to the client's container.
-- DNS: a wildcard record `*.fda.mybizz.live` in Cloudflare points to the application server.
+- DNS: at New client, App 5 writes the client's own record, `[client-name].fda.mybizz.live`, in Cloudflare, pointing to the application server that holds the client's container, and approves that name on the server's runner, so Caddy obtains its certificate. A client moved to another server has its record rewritten by App 5.
 
 ### 4.3 Capacity and fair use
 | Resource | Limit per client | Action at the limit |
@@ -155,7 +156,7 @@ The database limits are held by PostgreSQL on each client's database user; App 5
 
 ### 5.1 The provisioning runner
 - A small Python service, the provisioning runner, runs on the application server and connects out to App 5 through Anvil Uplink. No inbound port is opened for it.
-- The runner exposes only these functions to App 5: create instance, release instance, resize container, suspend instance, resume instance, remove instance, and report server health.
+- The runner exposes only these functions to App 5: create instance, release instance, resize container, suspend instance, resume instance, remove instance, approve domain, and report server health.
 - Each function uses fixed commands with checked arguments; the runner never runs free-form commands.
 
 ### 5.2 Registration

@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-schema-scope"
-updated: "2026-12-11"
+updated: "2026-12-13"
 doc-id: "mb-b89ca475"
 ---
 # Mybizz-FDA — Schema Scope
@@ -15,7 +15,7 @@ A table with listed columns applies only those columns; every other table is app
 |---|---|---|
 | Core and Configuration | `activity_log` | All columns |
 | Core and Configuration | `business_profile` | `business_name`, `description`, `website_url`, `country`, `timezone`, `palette`, `onboarding_status`, `onboarding_completed`, `onboarding_completed_at`, `legal_ack_accepted`, `legal_ack_accepted_at`, `audience`, `tone`, `signature`, `prohibited_claims`, `lead_rules`, `email_domain`, `email_from_address`, `created_at`, `updated_at`, `metadata` |
-| Core and Configuration | `config` | `approval_mode`, `followup_delay_hours`, `followup_max_attempts`, `ai_preset`, `ai_monthly_ceiling`, `ai_month_spend`, `ai_fallback_active`, `natural_voice_on`, `natural_voice_name`, `allowed_origins`, `whatsapp_available`, `created_at`, `updated_at`, `booking_sequence`, `r2_bucket`, `app5_endpoint`, `ses`, `legal_versions` |
+| Core and Configuration | `config` | `approval_mode`, `followup_delay_hours`, `followup_max_attempts`, `ai_preset`, `ai_monthly_ceiling`, `ai_month_spend`, `ai_fallback_active`, `natural_voice_on`, `natural_voice_name`, `allowed_origins`, `whatsapp_available`, `created_at`, `updated_at`, `booking_sequence`, `r2_bucket`, `mgmt_endpoint`, `ses`, `legal_versions` |
 | Core and Configuration | `files` | All columns |
 | Core and Configuration | `rate_limits` | All columns |
 | Core and Configuration | `users` | `email`, `enabled`, `password_hash`, `n_password_failures`, `confirmed_email`, `email_confirmation_key`, `signed_up`, `last_login`, `remembered_logins`, `mfa`, `full_name`, `role`, `account_status`, `is_provider`, `language`, `tooltips_on`, `created_at`, `updated_at`, `metadata` |
