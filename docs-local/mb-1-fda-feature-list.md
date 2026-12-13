@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-feature-list"
-updated: "2026-12-11"
+updated: "2026-12-13"
 doc-id: "mb-c49f951a"
 ---
 # Mybizz FDA — Feature List
@@ -28,7 +28,7 @@ Everything a Mybizz FDA client gets for £45 a month, with every team member inc
 ## Your customers and bookings
 
 - **G-16 Contacts and leads:** every customer, with a complete history of every message on every channel, notes, tags and simple lead stages.
-- **G-31 Booking:** real free times for each team member, booked automatically, with confirmations and reminders; connect your Google Calendar so busy times are never offered.
+- **G-31 Booking:** real free times for each team member, booked automatically, with recurring meetings, confirmations and reminders; connect your Google Calendar so busy times are never offered.
 - **FDA-01 Your knowledge:** your services, FAQs and saved replies. When a new question is answered, save the answer with one click.
 
 ## Your numbers

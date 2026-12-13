@@ -7,7 +7,7 @@ doc-id: "mb-b89ca475"
 
 The schema of every Mybizz application is held once, in [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md) in `project-library-global`. This document records which of its tables and columns Mybizz-FDA applies. The selection follows the features Mybizz-FDA takes from the suite feature register (`project-library-global/project-suite-scope/mybizz-feature-register.md`).
 
-**Tables applied:** 35
+**Tables applied:** 36
 
 A table with listed columns applies only those columns; every other table is applied with all of its columns. Mybizz-FDA takes no payments, so it applies no finance, selling or shipping table; its bookings carry `payment_option` `none`.
 
@@ -18,13 +18,14 @@ A table with listed columns applies only those columns; every other table is app
 | Core and Configuration | `config` | `approval_mode`, `followup_delay_hours`, `followup_max_attempts`, `ai_preset`, `ai_monthly_ceiling`, `ai_month_spend`, `ai_fallback_active`, `natural_voice_on`, `natural_voice_name`, `allowed_origins`, `whatsapp_available`, `created_at`, `updated_at`, `booking_sequence`, `r2_bucket`, `mgmt_endpoint`, `ses`, `legal_versions` |
 | Core and Configuration | `files` | All columns |
 | Core and Configuration | `rate_limits` | All columns |
-| Core and Configuration | `users` | `email`, `enabled`, `password_hash`, `n_password_failures`, `confirmed_email`, `email_confirmation_key`, `signed_up`, `last_login`, `remembered_logins`, `mfa`, `full_name`, `role`, `account_status`, `is_provider`, `language`, `tooltips_on`, `created_at`, `updated_at`, `metadata` |
+| Core and Configuration | `users` | `email`, `enabled`, `password_hash`, `n_password_failures`, `confirmed_email`, `email_confirmation_key`, `signed_up`, `last_login`, `remembered_logins`, `mfa`, `full_name`, `role`, `account_status`, `is_practitioner`, `language`, `tooltips_on`, `created_at`, `updated_at`, `metadata` |
 | Core and Configuration | `vault` | All columns |
 | Core and Configuration | `ai_usage` | All columns |
-| Services and Bookings | `services` | `service_id`, `name`, `slug`, `description`, `duration_minutes`, `providers`, `meeting_types`, `buffer_minutes`, `is_active`, `from_price`, `delivery_expectation`, `ideal_client`, `qualifying_questions`, `created_at`, `updated_at`, `metadata` |
+| Services and Bookings | `services` | `service_id`, `name`, `slug`, `description`, `duration_minutes`, `practitioners`, `meeting_types`, `buffer_minutes`, `is_active`, `from_price`, `delivery_expectation`, `ideal_client`, `qualifying_questions`, `created_at`, `updated_at`, `metadata` |
 | Services and Bookings | `availability_rules` | All columns |
 | Services and Bookings | `availability_exceptions` | All columns |
-| Services and Bookings | `bookings` | `booking_id`, `booking_number`, `contact_id`, `service_id`, `provider_id`, `lead_id`, `booking_type`, `meeting_type`, `call_link`, `status`, `start_datetime`, `end_datetime`, `payment_option`, `payment_status`, `special_requests`, `metadata`, `source`, `reminder_24h_sent_at`, `reminder_1h_sent_at`, `cancelled_at`, `google_event_id`, `created_at`, `updated_at` |
+| Services and Bookings | `bookings` | `booking_id`, `booking_number`, `contact_id`, `service_id`, `practitioner_id`, `lead_id`, `recurring_series_id`, `booking_type`, `meeting_type`, `call_link`, `status`, `start_datetime`, `end_datetime`, `payment_option`, `payment_status`, `special_requests`, `metadata`, `source`, `reminder_24h_sent_at`, `reminder_1h_sent_at`, `cancelled_at`, `google_event_id`, `created_at`, `updated_at` |
+| Services and Bookings | `recurring_series` | All columns |
 | Services and Bookings | `calendar_connections` | All columns |
 | CRM and Marketing | `contacts` | `contact_id`, `first_name`, `last_name`, `email`, `phone`, `source`, `tags`, `company`, `language`, `consent`, `do_not_contact`, `do_not_contact_at`, `email_undeliverable`, `created_at`, `updated_at`, `metadata` |
 | CRM and Marketing | `leads` | All columns |

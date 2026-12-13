@@ -81,7 +81,7 @@ The method is [[[default:specifications-global/spec-client-app-and-deploy]]](C:/
 
 | Item | Mybizz-FDA |
 |---|---|
-| Tables applied | 35, as [[[mb-1-fda-project-library:docs-local/mb-1-fda-schema-scope]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-schema-scope.md) sets out |
+| Tables applied | 36, as [[[mb-1-fda-project-library:docs-local/mb-1-fda-schema-scope]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-schema-scope.md) sets out |
 | Startup form | `auth.LoginForm` in `master_template` |
 | Anvil dependencies | `master_template`; through it, `m3` |
 | Users service settings | Email and password; two-factor authentication for every team member, the Owner on FIDO2; new sign-ups off |
@@ -308,7 +308,7 @@ The three-tier module pattern (forms, client modules, server modules, pure logic
 - Lead stages fixed: `new_enquiry`, `responded`, `meeting_booked`, `proposal_quote`, `won`, `lost_not_fit`, `stalled`.
 
 ### G-31 Booking
-- The one Mybizz booking engine (`project-library-global`), in its meetings-only form: `services` (meeting types, durations, `buffer_minutes`), `availability_rules`, `availability_exceptions` and `bookings`, with `bookings.lead_id` linking each meeting to its lead.
+- The one Mybizz booking engine (`project-library-global`), in its meetings-only form: `services` (meeting types, durations, `buffer_minutes`), `availability_rules`, `availability_exceptions`, `bookings` and `recurring_series` (recurring meetings: weekly, every two weeks or monthly), with `bookings.lead_id` linking each meeting to its lead.
 - Optional Google Calendar busy-time sync per team member (`calendar_connections`): Google OAuth with the `calendar.events` and `calendar.freebusy` scopes; the refresh token is in the Vault. Busy times are removed from the free times; each booking is written to the calendar (`bookings.google_event_id`); a calendar watch per team member picks up a deleted or moved event and updates the booking and the lead stage.
 - Free times: the assigned team member's availability, or the union of the availability of every team member who delivers the service when no team member is assigned, minus bookings, busy times and buffers, in the client's time zone.
 - The AI never proposes a time; the server offers the computed times and creates the booking when the customer chooses one.

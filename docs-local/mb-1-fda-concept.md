@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-concept"
-updated: "2026-12-12"
+updated: "2026-12-13"
 doc-id: "mb-cb01f21c"
 ---
 # Mybizz FDA — Concept
@@ -170,6 +170,7 @@ Each feature carries its number in the suite feature register (`project-library-
 - A customer assigned to a team member is offered that team member's free times.
 - A customer not yet assigned is offered the company's free times across the team members who deliver the service; the team member who is booked becomes the assigned team member.
 - Free times are calculated in the client's own time zone; the customer's choice is booked by booking logic, never by the AI.
+- Meetings can recur weekly, every two weeks or monthly.
 - Confirmation, reminder, reschedule and cancellation are handled, and the lead stage updates with them.
 
 ### G-21 One-to-one follow-up
