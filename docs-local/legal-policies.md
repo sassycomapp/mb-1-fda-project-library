@@ -1,11 +1,11 @@
 ---
 title: "legal-policies"
-updated: "2026-12-11"
+updated: "2026-12-13"
 doc-id: "mb-52e5ef6a"
 ---
-# Mybizz FDA — Legal Policies
+# Mybizz-FDA — Legal Policies
 
-The legal texts of Mybizz FDA: what the operator publishes on mybizz.live, and the notices each client shows on its own website. The texts below are published as written once the bracketed details are filled in.
+The legal texts of Mybizz-FDA: what the operator publishes on mybizz.live, and the notices each client shows on its own website. The texts below are published as written once the bracketed details are filled in.
 
 **Operator:** [Operator's full legal name] trading as Mybizz, [operator's address], `support@mybizz.live`, until Mybizz-Live Ltd is registered; from then on Mybizz-Live Ltd, [registered office], with every text below re-issued in its name.
 
@@ -13,7 +13,7 @@ The legal texts of Mybizz FDA: what the operator publishes on mybizz.live, and t
 |---|---|---|
 | 1. Terms of Service | mybizz.live/terms | The client, at sign-up |
 | 2. Acceptable Use Policy | mybizz.live/acceptable-use | The client, at sign-up |
-| 3. Privacy Policy | mybizz.live/privacy | Everyone who uses mybizz.live or Mybizz FDA |
+| 3. Privacy Policy | mybizz.live/privacy | Everyone who uses mybizz.live or Mybizz-FDA |
 | 4. Data Processing Agreement | mybizz.live/dpa | The client, at sign-up |
 | 5. Sub-processor List | mybizz.live/subprocessors | Referenced by the Data Processing Agreement |
 | 6. Cancellation and Refund Policy | mybizz.live/refunds | The client, at sign-up |
@@ -23,9 +23,9 @@ The legal texts of Mybizz FDA: what the operator publishes on mybizz.live, and t
 
 ## 1. Terms of Service
 
-**1.1 Agreement.** These Terms govern the use of Mybizz FDA ("the Service"), provided by the Operator. By creating an account or subscribing, the client agrees to these Terms, the Acceptable Use Policy and the Data Processing Agreement.
+**1.1 Agreement.** These Terms govern the use of Mybizz-FDA ("the Service"), provided by the Operator. By creating an account or subscribing, the client agrees to these Terms, the Acceptable Use Policy and the Data Processing Agreement.
 
-**1.2 The Service.** Mybizz FDA receives a client's enquiries by email, website form, website chat, WhatsApp and SMS; drafts replies with artificial intelligence; keeps contact records; and arranges meetings on its own booking calendar, optionally checked against connected Google Calendars. Each client receives its own instance of the Service with its own database.
+**1.2 The Service.** Mybizz-FDA receives a client's enquiries by email, website form, website chat, WhatsApp and SMS; drafts replies with artificial intelligence; keeps contact records; and arranges meetings on its own booking calendar, optionally checked against connected Google Calendars. Each client receives its own instance of the Service with its own database.
 
 **1.3 Approval and responsibility.** New accounts start in approve-before-send mode. AI-drafted replies are suggestions. The client is responsible for every message sent from its account, whether approved by a team member or sent by an automatic setting the client switched on.
 
@@ -65,7 +65,7 @@ The legal texts of Mybizz FDA: what the operator publishes on mybizz.live, and t
 
 **3.1 Who is responsible.**
 - For the client's own account, sign-in, billing and support details, the Operator is the controller.
-- For the client's customers' data inside Mybizz FDA (contacts, messages, bookings), the client is the controller and the Operator is the processor, acting only on the client's instructions under the Data Processing Agreement.
+- For the client's customers' data inside Mybizz-FDA (contacts, messages, bookings), the client is the controller and the Operator is the processor, acting only on the client's instructions under the Data Processing Agreement.
 
 **3.2 What the Operator holds about clients.** Business name, contact name, email address, phone number, billing address, Paddle customer and subscription references, subscription status, instance address, usage and health figures, and support messages. Paddle holds all payment details.
 
@@ -140,7 +140,7 @@ The client writes its own Privacy Policy and Terms in the Clause Builder, the on
 
 **7.1 Privacy Policy clause** (offered for the client's Privacy Policy, linked beside the enquiry form and inside the website chat):
 
-> When you contact [Business name] by email, our website form, website chat, WhatsApp or SMS, [Business name] uses Mybizz FDA, a front-desk service provided by Mybizz, to receive your message, draft a reply with the help of artificial intelligence, and arrange meetings. Your message and contact details are used only to answer your enquiry and keep a record of our conversation. If you speak to our website chat, your recording is turned into text and then discarded. Reply STOP at any time and you will receive no further automatic messages.
+> When you contact [Business name] by email, our website form, website chat, WhatsApp or SMS, [Business name] uses Mybizz-FDA, a front-desk service provided by Mybizz, to receive your message, draft a reply with the help of artificial intelligence, and arrange meetings. Your message and contact details are used only to answer your enquiry and keep a record of our conversation. If you speak to our website chat, your recording is turned into text and then discarded. Reply STOP at any time and you will receive no further automatic messages.
 
 **7.2 AI line** (shown at the start of every website chat):
 

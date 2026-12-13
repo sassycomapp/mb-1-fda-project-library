@@ -1,17 +1,17 @@
 ---
 title: "mb-1-fda-architecture-explainer"
-updated: "2026-12-11"
+updated: "2026-12-13"
 doc-id: "mb-ebfd9d25"
 ---
-# Mybizz FDA — Architecture Explainer
+# Mybizz-FDA — Architecture Explainer
 
-This document explains, in plain language, how Mybizz FDA is built and why it is built that way. It is written for the developer. The build does not depend on it: the build standard is `mb-1-fda-architecture-reference.md`.
+This document explains, in plain language, how Mybizz-FDA is built and why it is built that way. It is written for the developer. The build does not depend on it: the build standard is `mb-1-fda-architecture-reference.md`.
 
 ---
 
 ## 1. The Big Picture
 
-Mybizz FDA is one Mybizz business. Like every Mybizz business, it is made of five apps.
+Mybizz-FDA is one Mybizz business. Like every Mybizz business, it is made of five apps.
 
 - **App 1** is the workshop. All building and testing happens here, on Anvil.works.
 - **App 2** is the finished product. When App 1 is ready, a copy of it is released into App 2. App 2 holds every screen and every piece of logic.
@@ -25,7 +25,7 @@ Mybizz FDA is one Mybizz business. Like every Mybizz business, it is made of fiv
 
 ## 2. One Client, One Copy
 
-Every client has its own copy of Mybizz FDA, with its own database. No client's data ever sits in the same database as another client's data.
+Every client has its own copy of Mybizz-FDA, with its own database. No client's data ever sits in the same database as another client's data.
 
 **Why:** a mistake in one client's copy cannot leak into another client's copy. Data protection is built into the structure, not left to careful coding.
 
@@ -41,7 +41,7 @@ The client copies run on rented Hetzner servers in the EU.
 - One managed **database service**, run by Ubicloud, holds one database per client. A second database keeps a live copy and takes over by itself if the first fails, and Ubicloud keeps continuous backups.
 - **Caddy**, a small program on the application server, gives every client copy its secure web address (HTTPS) automatically.
 
-**Why Hetzner:** Hetzner costs a fraction of managed hosting, which keeps Mybizz FDA affordable at £45 a month.
+**Why Hetzner:** Hetzner costs a fraction of managed hosting, which keeps Mybizz-FDA affordable at £45 a month.
 
 **What it takes:** because Mybizz runs these servers itself, the servers update their own security patches, report their health to App 5, and are watched by an outside check every minute. Nightly backups of each client's data go to the client's own storage.
 
@@ -55,7 +55,7 @@ App 5 never logs into the servers. A small program on the server, the provisioni
 
 1. A customer writes to the client by email, the website form, the website chat, WhatsApp or SMS.
 2. The message arrives straight at that client's own copy:
-   - **Email:** the client forwards its business mail to its own Mybizz FDA address. Amazon SES receives the mail and hands it to the copy.
+   - **Email:** the client forwards its business mail to its own Mybizz-FDA address. Amazon SES receives the mail and hands it to the copy.
    - **Website form and chat:** the client pasted one line of code into its website once. The form and chat bubble send straight to the copy.
    - **WhatsApp:** Meta delivers each client's WhatsApp messages to that client's copy.
    - **SMS:** the client's own Android phone, running the SMSGate app, passes each SMS to the copy.
@@ -71,7 +71,7 @@ App 5 never logs into the servers. A small program on the server, the provisioni
 
 ## 5. The Channels in More Detail
 
-- **Email by forwarding:** reading a client's Gmail directly would require Google's yearly paid security audit. Forwarding works with every mail provider and needs no audit. A client with its own domain sends replies from its own address; a client with only a free address sends from a Mybizz FDA address, with replies coming back to the client's inbox.
+- **Email by forwarding:** reading a client's Gmail directly would require Google's yearly paid security audit. Forwarding works with every mail provider and needs no audit. A client with its own domain sends replies from its own address; a client with only a free address sends from a Mybizz-FDA address, with replies coming back to the client's inbox.
 - **WhatsApp:** Meta's official service. Mybizz signs up as a Meta Tech Provider once, and each client then connects its number in a few minutes. WhatsApp is built from the start and stays switched off until Mybizz-Live Ltd is registered and verified by Meta.
 - **SMS:** the client's own phone and number send and receive, so there is no SMS provider charge. The phone is checked every 15 minutes.
 - **Website chat with voice:** a customer can speak into the chat. Groq turns the speech into text, the AI replies, and the browser reads the reply aloud, in the browser's voice or in a natural voice the client chooses. No real person's voice is ever copied.
@@ -88,7 +88,7 @@ Bookings run on the one Mybizz booking engine, on the instance's own tables, as 
 
 ## 7. AI and Its Costs
 
-- Replies run through the one Mybizz AI layer on the client's own OpenRouter key, held in the client's Vault; platform applications run the same layer on Mybizz's keys. The client sets a monthly ceiling; when the ceiling is reached, Mybizz FDA stops sending by itself and only drafts.
+- Replies run through the one Mybizz AI layer on the client's own OpenRouter key, held in the client's Vault; platform applications run the same layer on Mybizz's keys. The client sets a monthly ceiling; when the ceiling is reached, Mybizz-FDA stops sending by itself and only drafts.
 - Voice uses Mybizz's own Groq key, because voice costs very little.
 - No prompt and no AI reply is ever written to a log.
 
@@ -110,5 +110,5 @@ Bookings run on the one Mybizz booking engine, on the instance's own tables, as 
 - Amazon SES is set up for `in.fda.mybizz.live` and `reply.fda.mybizz.live`.
 - Google approves Mybizz's calendar access for the optional busy-time sync (a sensitive-scope verification, without a security audit), once for every Mybizz application.
 - Paddle accepts the operator and the £45 price.
-- Mybizz's own front desk runs on mybizz.live, so prospects can try Mybizz FDA.
+- Mybizz's own front desk runs on mybizz.live, so prospects can try Mybizz-FDA.
 - After Mybizz-Live Ltd is registered: Meta verifies the company as a Tech Provider, and App 5 switches WhatsApp on for every client.

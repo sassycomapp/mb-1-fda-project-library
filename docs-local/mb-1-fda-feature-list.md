@@ -3,15 +3,15 @@ title: "mb-1-fda-feature-list"
 updated: "2026-12-13"
 doc-id: "mb-c49f951a"
 ---
-# Mybizz FDA — Feature List
+# Mybizz-FDA — Feature List
 
-Everything a Mybizz FDA client gets for £45 a month, with every team member included. Feature numbers match `mb-1-fda-concept.md`.
+Everything a Mybizz-FDA client gets for £45 a month, with every team member included. Feature numbers match `mb-1-fda-concept.md`.
 
 ---
 
 ## Your front desk
 
-- **FDA-06 Every enquiry handled:** enquiries from every channel arrive in one place, are sorted, and get a reply drafted in your voice, in your customer's own language.
+- **FDA-06 Every enquiry handled:** enquiries from every channel arrive in one place, are sorted, and get a reply drafted in your voice, in your customer's language (English, French, German, Spanish or Italian; English for any other language).
 - **FDA-07 You stay in control:** nothing goes out without your team's approval until you choose otherwise. One click approves a reply. Every approval shows who gave it.
 - **FDA-07 Action queue:** your home screen shows the things that need you today.
 - **G-21 Polite follow-up:** when a customer goes quiet, a short, friendly follow-up goes out after the delay you set, and stops the moment the customer replies.
@@ -40,7 +40,7 @@ Everything a Mybizz FDA client gets for £45 a month, with every team member inc
 - **G-01 Your team:** every team member included, each with their own role and two-step sign-in.
 - **G-08 Your data, your storage:** 7 daily and 4 weekly backups to your own Cloudflare storage. Export everything at any time. Leave whenever you like and keep your data.
 - **G-22 Your AI, your budget:** use your own OpenRouter key with a monthly spending ceiling.
-- **G-06 Languages:** replies in your customer's language; screens in English, with French, German, Spanish and Italian to follow.
+- **G-06 Languages:** replies in your customer's language when that is English, French, German, Spanish or Italian, and in English otherwise; screens in English, with French, German, Spanish and Italian to follow.
 
 ## Easy to use
 

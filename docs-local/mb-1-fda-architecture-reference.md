@@ -3,11 +3,11 @@ title: "mb-1-fda-architecture-reference"
 updated: "2026-12-13"
 doc-id: "mb-ff6bca53"
 ---
-# Mybizz FDA — Architecture Reference
+# Mybizz-FDA — Architecture Reference
 
 ## 0. Authority
 
-This document is the build standard for the architecture of Mybizz FDA. Agents build from this document. Where `mb-1-fda-concept.md` or `mb-1-fda-architecture-explainer.md` differs from this document on a technical fact, this document is correct. Where this document differs from `mb-1-fda-concept.md` on intent (what the product does, for whom, under which rules), the concept is correct and this document is corrected.
+This document is the build standard for the architecture of Mybizz-FDA. Agents build from this document. Where `mb-1-fda-concept.md` or `mb-1-fda-architecture-explainer.md` differs from this document on a technical fact, this document is correct. Where this document differs from `mb-1-fda-concept.md` on intent (what the product does, for whom, under which rules), the concept is correct and this document is corrected.
 
 Every feature carries the number and name it has in `mb-1-fda-concept.md` section 6, the numbers of the suite feature register, `project-library-global/project-suite-scope/mybizz-feature-register.md`; the client-facing list is `mb-1-fda-feature-list.md`. Detail that has its own home is linked, not repeated:
 
@@ -26,7 +26,7 @@ Every feature carries the number and name it has in `mb-1-fda-concept.md` sectio
 
 ## 1. The Five-App System
 
-The five-app model is Mybizz-wide ([[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md)). This section is the Mybizz FDA instance of that model.
+The five-app model is Mybizz-wide ([[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md)). This section is the Mybizz-FDA instance of that model.
 
 | App | Role | Repository | Hosted on | Web address |
 |---|---|---|---|---|
@@ -60,7 +60,7 @@ The five-app model is Mybizz-wide ([[[default:specifications-global/spec-five-ap
 - Clients never have access to the container, the database, the server or any source code.
 
 ### App 5 — Mybizz management app
-- One management app serves every Mybizz business. For Mybizz FDA it registers clients, provisions, releases to, suspends and removes client instances, receives Paddle notifications and shows each client's health (G-12).
+- One management app serves every Mybizz business. For Mybizz-FDA it registers clients, provisions, releases to, suspends and removes client instances, receives Paddle notifications and shows each client's health (G-12).
 - Communicates with client instances through HTTP endpoints secured with a per-client Bearer token ([[[default:specifications-global/spec-api-specification]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md)).
 - Reaches the Hetzner servers only through the provisioning runner (section 5).
 - Holds client-level records only: the client's business name, contact name, email address, phone number and billing address, the Paddle customer and subscription references, the subscription status, the instance address, usage and health figures, and a minimal billing log. Payment data stays with Paddle.
@@ -294,7 +294,7 @@ The three-tier module pattern (forms, client modules, server modules, pure logic
 - WhatsApp, SMS and webchat messages from the same sender within 12 seconds of each other are combined: each arrival writes a `pending_bursts` row and starts a background task that waits 12 seconds, and only the task holding the latest arrival processes the burst.
 - STOP, UNSUBSCRIBE, STOPALL, END, CANCEL, QUIT and OPT OUT (any case, the whole message) set `do_not_contact` at once and end processing (Hard Rule 4).
 - The contact is matched by normalised email or by phone number in E.164 form; otherwise created.
-- The AI returns strict JSON: classification, extracted details, urgency, whether the reply needs custom pricing or a commitment, a one-sentence summary and a draft in the customer's language. The server validates every field; a failed validation raises an `ai_error` item.
+- The AI returns strict JSON: classification, extracted details, urgency, whether the reply needs custom pricing or a commitment, a one-sentence summary and a draft in the customer's language when that is English, French, German, Spanish or Italian, and in English otherwise. The server validates every field; a failed validation raises an `ai_error` item.
 - Outbound rate limit: 40 messages per hour per channel per instance; a list or batch send function does not exist.
 
 ### FDA-07 Approval modes and action queue
@@ -318,7 +318,7 @@ The three-tier module pattern (forms, client modules, server modules, pure logic
 - Any inbound message from the contact stops the sequence.
 
 ### G-22 AI with the client's own key
-- The one Mybizz AI layer (`project-library-global`); Mybizz FDA, an AI solution, calls it with the client's OpenRouter key from the Vault; usage is written to `ai_usage`. Presets `fast` / `balanced` / `premium` map to models listed in Settings, chosen by Mybizz and reviewed at each release.
+- The one Mybizz AI layer (`project-library-global`); Mybizz-FDA, an AI solution, calls it with the client's OpenRouter key from the Vault; usage is written to `ai_usage`. Presets `fast` / `balanced` / `premium` map to models listed in Settings, chosen by Mybizz and reviewed at each release.
 - Spend per call is read from OpenRouter's usage data and added to the month's total; at the ceiling, the instance switches to draft-only and raises an item.
 - Prompt and completion text are never written to any log.
 
@@ -335,7 +335,7 @@ The three-tier module pattern (forms, client modules, server modules, pure logic
 ### G-06 Help, tooltips and in-app guidance
 - Per [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md): tooltip toggle, tooltip on every actionable component, page help-video menu, dashboard quick-link, Return button on the dashboard.
 - The Help button opens a support ticket in App 5, as in every Mybizz application.
-- AI replies in the language of the customer's message.
+- AI replies in the language of the customer's message when that is English, French, German, Spanish or Italian, and in English otherwise.
 - Screens read every text from `shared/translations/`; English at launch.
 
 ### G-13 Plan and billing
