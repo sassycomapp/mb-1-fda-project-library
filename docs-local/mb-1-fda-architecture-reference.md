@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-architecture-reference"
-updated: "2026-12-13"
+updated: "2026-12-14"
 doc-id: "mb-ff6bca53"
 ---
 # Mybizz-FDA — Architecture Reference
@@ -83,7 +83,7 @@ The method is [[[default:specifications-global/spec-client-app-and-deploy]]](C:/
 |---|---|
 | Tables applied | 36, as [[[mb-1-fda-project-library:docs-local/mb-1-fda-schema-scope]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-schema-scope.md) sets out |
 | Startup form | `auth.LoginForm` in `master_template` |
-| Anvil dependencies | `master_template`; through it, `m3` |
+| Anvil dependencies | `master_template`; through it, `m3` and Anvil Routing |
 | Users service settings | Email and password; two-factor authentication for every team member, the Owner on FIDO2; new sign-ups off |
 | Python packages | `cryptography` (the Vault) |
 | Container and address | `[client-name]-fda` at `[client-name].fda.mybizz.live` |
