@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-concept"
-updated: "2026-12-13"
+updated: "2026-12-15"
 doc-id: "mb-cb01f21c"
 ---
 # Mybizz-FDA — Concept
@@ -23,7 +23,7 @@ Mybizz-FDA is an AI front desk for consulting businesses and service businesses,
 
 Mybizz-FDA captures every enquiry, replies in the client's voice, records the customer, offers real meeting times, books the meeting and follows up one to one when the customer goes quiet.
 
-Mybizz-FDA is the proof of concept and minimum viable product of Mybizz-CS. Mybizz-FDA and Mybizz-CS are separate products with separate sign-ups. Mybizz-FDA's income funds Mybizz-Live Ltd and Mybizz-CS.
+Mybizz-FDA and Mybizz-CS are separate products with separate sign-ups. Mybizz-FDA is its own application: it builds every global feature it uses from that feature's one design in `project-library-global`, never from Mybizz-CS.
 
 **Promise:** never miss a qualified enquiry again. The front desk responds, books calls and follows up, using the client's email, website, WhatsApp, SMS and calendar, under the client's rules.
 
@@ -209,7 +209,6 @@ Each feature carries its number in the suite feature register (`project-library-
 - One fixed monthly price for every client, with every team member included.
 - Sold and billed through Paddle and managed in the Mybizz management app (G-12).
 - Month to month, no contract. Non-payment leads to a short grace period, then suspension; the client's data is never withheld.
-- Mybizz may credit the unused part of a client's paid Mybizz-FDA term to a new Mybizz-CS account, as an administrative action.
 
 ### G-12 Mybizz management app
 - One management app (App 5) serves every Mybizz business, Mybizz-FDA included.
@@ -229,7 +228,7 @@ Each feature carries its number in the suite feature register (`project-library-
 - **No other plans:** no annual plan, no setup fee, no founding offer and no add-ons sold by Mybizz.
 - **Costs outside the price, paid by the client directly:** AI use on the client's own OpenRouter key; WhatsApp messages charged by Meta; SMS charged by the client's phone plan; R2 storage above Cloudflare's free tier.
 - **Trial:** a prospective client tests Mybizz-FDA on Mybizz's own front desk (G-14).
-- **Separate from Mybizz-CS:** a Mybizz-FDA client who wants Mybizz-CS signs up to Mybizz-CS separately; Mybizz may credit the unused part of the client's paid Mybizz-FDA month to the new Mybizz-CS account.
+- **Separate from Mybizz-CS:** a Mybizz-FDA client who wants Mybizz-CS signs up to Mybizz-CS separately.
 
 ---
 
