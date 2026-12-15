@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-architecture-reference"
-updated: "2026-12-14"
+updated: "2026-12-15"
 doc-id: "mb-ff6bca53"
 ---
 # Mybizz-FDA — Architecture Reference
@@ -278,8 +278,8 @@ The three-tier module pattern (forms, client modules, server modules, pure logic
 - No voice is ever cloned or imitated (Hard Rule 12).
 
 ### FDA-04 WhatsApp channel
-- Meta WhatsApp Cloud API through Meta's Embedded Signup v4 in the setup wizard; the operator is a Meta Tech Provider.
-- On completion the instance exchanges the returned code for a business token, stores it in the Vault, registers the phone number, subscribes the operator's Meta app to the client's WhatsApp Business account, and sets the phone number's callback address to `https://[client-name].fda.mybizz.live/_/api/whatsapp` with its own verify token.
+- Meta WhatsApp Cloud API through Meta's Embedded Signup v4 in the setup wizard; Mybizz is a Meta Tech Provider.
+- On completion the instance exchanges the returned code for a business token, stores it in the Vault, registers the phone number, subscribes Mybizz's Meta app to the client's WhatsApp Business account, and sets the phone number's callback address to `https://[client-name].fda.mybizz.live/_/api/whatsapp` with its own verify token.
 - Every webhook is checked against Meta's `X-Hub-Signature-256` header.
 - Free-form replies are sent only within 24 hours of the customer's last message; follow-ups after that use approved utility templates.
 - A Settings flag `whatsapp_available` is false until Mybizz-Live Ltd is registered and Meta-verified; while false, the WhatsApp step and screens are hidden. The flag is set by App 5 for every instance at once.

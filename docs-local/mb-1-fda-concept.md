@@ -57,7 +57,7 @@ Mybizz-FDA and Mybizz-CS are separate products with separate sign-ups. Mybizz-FD
 The Mybizz nomenclature applies ([[[default:specifications-global/spec-nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md)).
 
 - **Mybizz:** the brand, used in every product, document and message.
-- **The operator:** the legal party behind Mybizz-FDA, named wherever a legal party is named (agreements, Paddle, policies and invoices). The operator is David trading as Mybizz, a sole proprietor, until Mybizz-Live Ltd is registered; Mybizz-Live Ltd is the operator from then on.
+- **The legal party:** the party named wherever a legal party is named (agreements, Paddle, policies and invoices). Who the legal party is, is a business fact: [[[data-mybizz-mgt:business/mybizz-live/mybizz-live-business-plan]]](C:/data-mybizz-mgt/business/mybizz-live/mybizz-live-business-plan.md).
 - **The developer:** David, who builds Mybizz-FDA through PDLF.
 - **Client:** the business or individual that subscribes to Mybizz-FDA and is given its own client instance.
 - **Owner:** the person responsible for a client instance: the client who signed up, once onboarded.
@@ -133,7 +133,7 @@ Each feature carries its number in the suite feature register (`project-library-
 
 ### FDA-04 WhatsApp channel
 - Meta's official WhatsApp Business Platform (Cloud API).
-- The operator is a Meta Tech Provider. The Owner connects the client's WhatsApp number in the setup wizard through Meta's Embedded Signup in a few minutes, and may keep using the WhatsApp Business app on the phone at the same time where Meta allows it.
+- Mybizz is a Meta Tech Provider. The Owner connects the client's WhatsApp number in the setup wizard through Meta's Embedded Signup in a few minutes, and may keep using the WhatsApp Business app on the phone at the same time where Meta allows it.
 - Each client's WhatsApp messages are delivered by Meta straight to that client's own instance (a callback address set per phone number).
 - The client holds its own WhatsApp Business account and pays Meta directly for messages.
 - Messages sent more than 24 hours after the customer's last message use Meta-approved templates, as Meta requires.
@@ -316,10 +316,9 @@ The brand name, the messages, the tone of voice, the founder story and the owner
 
 ## 12. Operational Parameters
 
-- **Operator:** David trading as Mybizz, a sole proprietor, until Mybizz-Live Ltd is registered. Paddle and Wise serve the operator in both forms.
-- **Legal documents published by the operator:** terms of service, privacy policy, data processing agreement, sub-processor list and acceptable use policy (holding the one-to-one rule). The client accepts them at sign-up.
+- **Legal documents published by Mybizz:** terms of service, privacy policy, data processing agreement, sub-processor list and acceptable use policy (holding the one-to-one rule). The client accepts them at sign-up.
 - **Legal documents of the client:** the client writes its own Privacy Policy and Terms in the Clause Builder (G-26); Mybizz never dictates them. They are published on the instance's public pages and linked beside the web form and in the webchat. The AI line opens every webchat.
-- **Compliance:** UK GDPR and EU GDPR, with the operator as processor and the client as controller; UK PECR and equivalent opt-out rules; Meta's WhatsApp Business policies; Google's API user-data policy; encryption in transit and at rest; no client data used to train AI models.
+- **Compliance:** UK GDPR and EU GDPR, with Mybizz as processor and the client as controller; UK PECR and equivalent opt-out rules; Meta's WhatsApp Business policies; Google's API user-data policy; encryption in transit and at rest; no client data used to train AI models.
 - **Releases:** every release passes the full test suite in App 1, is released to App 2, and reaches every client instance through the release image.
 - **Support:** self-service first, through tooltips and help videos; then the Help button, which opens a ticket in the Mybizz management app (App 5), as in every Mybizz application. Mybizz does not reset clients' second factors.
 - **Monitoring:** channel health every 15 minutes; backup status, AI errors and spending ceilings appear in the client's action queue and in App 5; server health alerts reach the developer.

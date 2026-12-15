@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-architecture-explainer"
-updated: "2026-12-13"
+updated: "2026-12-15"
 doc-id: "mb-ebfd9d25"
 ---
 # Mybizz-FDA — Architecture Explainer
@@ -109,6 +109,6 @@ Bookings run on the one Mybizz booking engine, on the instance's own tables, as 
 - The Hetzner servers, Caddy, the provisioning runner and the Ubicloud database service are set up and tested.
 - Amazon SES is set up for `in.fda.mybizz.live` and `reply.fda.mybizz.live`.
 - Google approves Mybizz's calendar access for the optional busy-time sync (a sensitive-scope verification, without a security audit), once for every Mybizz application.
-- Paddle accepts the operator and the £45 price.
+- Paddle accepts Mybizz and the £45 price.
 - Mybizz's own front desk runs on mybizz.live, so prospects can try Mybizz-FDA.
 - After Mybizz-Live Ltd is registered: Meta verifies the company as a Tech Provider, and App 5 switches WhatsApp on for every client.
