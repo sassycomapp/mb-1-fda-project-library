@@ -99,10 +99,16 @@ Each feature carries its number in the suite feature register (`project-library-
 - Roles follow [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md). The Owner controls settings, channels, AI, storage and billing; the other roles work the inbox, the action queue and bookings within the rights their role gives.
 - A lost second factor is reset by the user by email; Mybizz does not reset it.
 
+### f-002 The Vault
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+
 ### f-003 Setup wizard
 - A guided wizard of no more than 15 minutes turns the Owner's answers into a working front desk.
 - Order: business basics; tone of voice and signature; services, "from" prices and qualifying questions; lead rules (qualified, urgent, politely declined); team members and their calendars; channel connections; storage; approval policy and the one-to-one pledge; follow-up rules; contact import from CSV with consent confirmed; the client's own Privacy Policy and Terms, written in the Clause Builder (f-026) and published on the instance's public pages; the AI line.
 - It ends on a "Your front desk is live" screen: channel status, booking link, a test enquiry run end to end, the first AI draft, the contact created and the follow-up status.
+
+### f-004 Settings hub and business profile
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 ### f-043 Business profile, knowledge and saved replies
 - Business description, audience, tone (warm, formal, concise or technical), signature and prohibited claims.
@@ -198,12 +204,21 @@ Each feature carries its number in the suite feature register (`project-library-
 - The audit trail and raw webhook records stay in the app for 30 days, then move to the client's R2 account.
 - The client can export all its data at any time. The client keeps its R2 account, and with it its data, when it leaves.
 
+### f-009 Security and compliance
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+
+### f-010 Design system
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+
 ### f-006 Help, tooltips and in-app guidance
 - The Mybizz always-available controls on every page: a tooltips on/off button, a tooltip on every actionable component, a help video menu for the page, and a dashboard quick-link; the dashboard has a clear Return button.
 - Short, single-topic help videos replace a guided setup call.
 - The Help button opens a support ticket in the Mybizz management app (Mgmt).
 - The AI replies to each customer in the language the customer wrote in when that is English, French, German, Spanish or Italian. A customer who writes in any other language gets a reply in English.
 - The screens and help videos are in English at launch. French, German, Spanish and Italian are added one at a time, on the Mybizz phrase-key translation pattern, and the client chooses the screen language.
+
+### f-007 Help button, support tickets and feedback
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 ### f-013 Plan and billing
 - One fixed monthly price for every client, with every team member included.
@@ -214,6 +229,9 @@ Each feature carries its number in the suite feature register (`project-library-
 - One management app (Mgmt) serves every Mybizz business, Mybizz-FDA included.
 - It creates, updates, suspends and removes Mybizz-FDA client instances, receives Paddle notifications, and shows each client's health (channels, backups, errors).
 - It holds only basic contact details of each client, the client's Paddle references, the subscription status and a minimal billing log. Paddle holds all payment data.
+
+### f-011.1 Hosting on a shared Mybizz application server
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 ---
 
@@ -316,7 +334,7 @@ The brand name, the messages, the tone of voice, the founder story and the owner
 
 ## 12. Operational Parameters
 
-- **Legal documents published by Mybizz:** terms of service, privacy policy, data processing agreement, sub-processor list and acceptable use policy (holding the one-to-one rule). The client accepts them at sign-up.
+- **Legal documents published by Mybizz:** terms of service, privacy policy, data processing agreement, sub-processor list and acceptable use policy (holding the one-to-one rule). The client accepts them at sign-up. Their texts are in [[[data-mybizz-mgt:business/mybizz-fda/fda-legal-policies]]](C:/data-mybizz-mgt/business/mybizz-fda/fda-legal-policies.md).
 - **Legal documents of the client:** the client writes its own Privacy Policy and Terms in the Clause Builder (f-026); Mybizz never dictates them. They are published on the instance's public pages and linked beside the web form and in the webchat. The AI line opens every webchat.
 - **Compliance:** UK GDPR and EU GDPR, with Mybizz as processor and the client as controller; UK PECR and equivalent opt-out rules; Meta's WhatsApp Business policies; Google's API user-data policy; encryption in transit and at rest; no client data used to train AI models.
 - **Releases:** every release passes the full test suite in App 1, is released to App 2, and reaches every client instance through the release image.

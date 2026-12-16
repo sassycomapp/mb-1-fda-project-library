@@ -15,7 +15,8 @@ Every feature carries the number and name it has in `mb-1-fda-concept.md` sectio
 |---|---|
 | Data tables and fields | `authoritative-schema.md` |
 | Brand and visual identity | `mybizz-brand-profile.md` (brand, in `data-mybizz-mgt/marketing`); `DESIGN.md` (look); palette colour values in `m3-custom-theme` |
-| Legal texts shown to clients and customers | `legal-policies.md` |
+| Legal texts shown to customers | `legal-policies.md` |
+| Mybizz's legal texts accepted by clients | [[[data-mybizz-mgt:business/mybizz-fda/fda-legal-policies]]](C:/data-mybizz-mgt/business/mybizz-fda/fda-legal-policies.md) |
 | Roles and access | [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) |
 | The Vault | [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) |
 | Names | [[[default:specifications-global/spec-nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md) |
