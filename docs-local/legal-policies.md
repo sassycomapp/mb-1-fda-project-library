@@ -1,6 +1,6 @@
 ---
 title: "legal-policies"
-updated: "2026-12-15"
+updated: "2026-12-16"
 doc-id: "mb-52e5ef6a"
 ---
 # Mybizz-FDA — Legal Policies
@@ -136,7 +136,7 @@ Services the client connects with its own account act for the client, not Mybizz
 
 ## 7. Client Legal Documents
 
-The client writes its own Privacy Policy and Terms in the Clause Builder, the one Mybizz legal-documents feature (G-26). Mybizz never dictates a client's policies. The Clause Builder offers the texts below as starting clauses; the client edits, accepts and publishes them, and is responsible for them. The published documents appear on the instance's public pages.
+The client writes its own Privacy Policy and Terms in the Clause Builder, the one Mybizz legal-documents feature (f-026). Mybizz never dictates a client's policies. The Clause Builder offers the texts below as starting clauses; the client edits, accepts and publishes them, and is responsible for them. The published documents appear on the instance's public pages.
 
 **7.1 Privacy Policy clause** (offered for the client's Privacy Policy, linked beside the enquiry form and inside the website chat):
 

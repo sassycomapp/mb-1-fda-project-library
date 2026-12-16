@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-architecture-explainer"
-updated: "2026-12-15"
+updated: "2026-12-16"
 doc-id: "mb-ebfd9d25"
 ---
 # Mybizz-FDA — Architecture Explainer
@@ -17,7 +17,7 @@ Mybizz-FDA is one Mybizz business. Like every Mybizz business, it is made of fiv
 - **App 2** is the finished product. When App 1 is ready, a copy of it is released into App 2. App 2 holds every screen and every piece of logic.
 - **App 3** is the empty shell a client gets. It holds the list of tables, the startup routine and the scheduled jobs, and it relies on App 2 for everything else.
 - **App 4** is a client's own running copy: App 3 and App 2 together, with the client's own data. Every client has one, and each one runs on Mybizz's own Hetzner servers.
-- **App 5** is Mybizz's control room. One control room serves every Mybizz business. It signs up clients, starts their copies, updates them, and shows whether each one is healthy.
+- **Mgmt** is Mybizz's control room. One control room serves every Mybizz business. It signs up clients, starts their copies, updates them, and shows whether each one is healthy.
 
 **Why:** building once in App 1 and releasing to App 2 means every client gets every fix at the same moment. Keeping App 3 empty means no client copy can drift away from the product.
 
@@ -43,9 +43,9 @@ The client copies run on rented Hetzner servers in the EU.
 
 **Why Hetzner:** Hetzner costs a fraction of managed hosting, which keeps Mybizz-FDA affordable at £45 a month.
 
-**What it takes:** because Mybizz runs these servers itself, the servers update their own security patches, report their health to App 5, and are watched by an outside check every minute. Nightly backups of each client's data go to the client's own storage.
+**What it takes:** because Mybizz runs these servers itself, the servers update their own security patches, report their health to Mgmt, and are watched by an outside check every minute. Nightly backups of each client's data go to the client's own storage.
 
-App 5 never logs into the servers. A small program on the server, the provisioning runner, reaches out to App 5 and accepts only a short list of fixed jobs: start a copy, update a copy, resize, suspend, resume, remove, and report health.
+Mgmt never logs into the servers. A small program on the server, the provisioning runner, reaches out to Mgmt and accepts only a short list of fixed jobs: start a copy, update a copy, resize, suspend, resume, remove, and report health.
 
 **Why:** nothing on the server is open to the internet for control, so there is nothing for an attacker to reach.
 
@@ -100,7 +100,7 @@ Bookings run on the one Mybizz booking engine, on the instance's own tables, as 
 
 - Each client's data store is its own Cloudflare account. Every night the client's copy backs up there, and old history moves there after 30 days.
 - When a client leaves, a final backup goes to the client's own storage, and the client keeps all of its data.
-- App 5 holds only the client's basic contact details, its Paddle references and a short billing record. Paddle holds all payment details.
+- Mgmt holds only the client's basic contact details, its Paddle references and a short billing record. Paddle holds all payment details.
 
 ---
 
@@ -111,4 +111,4 @@ Bookings run on the one Mybizz booking engine, on the instance's own tables, as 
 - Google approves Mybizz's calendar access for the optional busy-time sync (a sensitive-scope verification, without a security audit), once for every Mybizz application.
 - Paddle accepts Mybizz and the £45 price.
 - Mybizz's own front desk runs on mybizz.live, so prospects can try Mybizz-FDA.
-- After Mybizz-Live Ltd is registered: Meta verifies the company as a Tech Provider, and App 5 switches WhatsApp on for every client.
+- After Mybizz-Live Ltd is registered: Meta verifies the company as a Tech Provider, and Mgmt switches WhatsApp on for every client.

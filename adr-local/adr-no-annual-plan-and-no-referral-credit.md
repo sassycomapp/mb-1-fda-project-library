@@ -1,6 +1,6 @@
 ---
 title: "adr-no-annual-plan-and-no-referral-credit"
-updated: "2026-12-15"
+updated: "2026-12-16"
 doc-id: "mb-1e657959"
 ---
 # No annual plan and no referral credit for Mybizz-FDA
@@ -16,7 +16,7 @@ The reason is margin. The margin on a Mybizz Front Desk Assistant client is too 
 
 ## Consequences
 
-- App 5 gives a Mybizz Front Desk Assistant client no referral code and no referral link.
+- Mgmt gives a Mybizz Front Desk Assistant client no referral code and no referral link.
 - Billing offers Mybizz Front Desk Assistant only the monthly plan.
 - A Mybizz Front Desk Assistant client who also signs up to Mybizz-CS on the annual plan takes part in the referral credit as a Mybizz-CS client.
 
