@@ -208,9 +208,7 @@ Each feature carries its number in the suite feature register (`project-library-
 - A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 ### f-013 Plan and billing
-- One fixed monthly price for every client, with every team member included.
-- Sold and billed through Paddle and managed in the Mybizz management app (f-012).
-- Month to month, no contract. Non-payment leads to a short grace period, then suspension; the client's data is never withheld.
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 ### f-012 Mybizz management app
 - One management app (Mgmt) serves every Mybizz business, Mybizz-FDA included.

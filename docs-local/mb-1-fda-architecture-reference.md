@@ -289,7 +289,7 @@ The specifications of Mybizz-FDA's own features, f-043 to f-049, are in their fe
 - AI replies (f-048) in the language of the customer's message when that is English, French, German, Spanish or Italian, and in English otherwise.
 
 ### f-013 Plan and billing
-- One Paddle price per market; Mgmt handles every Paddle notification; the instance shows the plan status read from Mgmt.
+- Designed in [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md); Mybizz-FDA takes f-013.1 only.
 
 ### f-012 Mybizz management app
 - Section 1 (Mgmt) and section 5.
