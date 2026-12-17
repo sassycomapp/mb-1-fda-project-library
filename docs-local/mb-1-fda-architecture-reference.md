@@ -86,7 +86,7 @@ The method is [[[default:specifications-global/spec-client-app-and-deploy]]](C:/
 | Startup form | `auth.LoginForm` in `master_template` |
 | Anvil dependencies | `master_template`; through it, `m3` and Anvil Routing |
 | Users service settings | Email and password; two-factor authentication for every team member, the Owner on FIDO2; new sign-ups off |
-| Python packages | `cryptography` (the Vault) |
+| Python packages | `pyotp` (the Vault code) |
 | Container and address | `[client-name]-fda` at `[client-name].fda.mybizz.live` |
 
 Scheduled tasks, in addition to those every App 3 holds:
@@ -164,7 +164,7 @@ The database limits are held by PostgreSQL on each client's database user; Mgmt 
 1. The client registers on mybizz.live and pays through Paddle checkout. Mgmt creates the client record.
 2. As part of registration, the client opens a free Cloudflare account in the client's own name, switches R2 on and invites Mybizz's Cloudflare user as a member with access to R2 only.
 3. Mgmt's New client action, through the runner, creates the client's database and database user, the instance's `encryption_key` and Bearer token, and the container `[client-name]-fda`; the App Server builds the client's tables.
-4. Mgmt accepts the Cloudflare invitation, creates the client's R2 bucket and a token for that bucket only, creates the client's Amazon SES inbound address, and writes every key into the instance's Vault.
+4. Mgmt accepts the Cloudflare invitation, creates the client's R2 bucket and a token for that bucket only, creates the client's Amazon SES inbound address, and writes every key into the client's settings file as platform credentials (f-002).
 5. Mgmt creates the Owner's user and sends the Owner the sign-in link. The Owner completes the setup wizard in the instance (f-003).
 
 ### 5.3 Non-payment
@@ -248,10 +248,8 @@ The specifications of Mybizz-FDA's own features, f-043 to f-049, are in their fe
 ### f-001 Accounts, roles and sign-in
 - Designed once in [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md).
 
-### f-003 Setup wizard
-- One wizard form with a step indicator; each step saves on completion and can be resumed.
-- Steps, in order: business basics; tone and signature; services and qualifying questions; lead rules; team members and calendars; channels; storage check; approval policy and one-to-one pledge; follow-up rules; CSV contact import with consent confirmation; website code line; the client's Privacy Policy and Terms in the Clause Builder (f-026); the AI line.
-- The final step runs a test enquiry through the web form channel end to end and shows the result.
+### f-003 Registration, onboarding and setup wizard
+- Designed in [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md); the `mb-1-fda` steps and finish screen are in its specification, section 1.4.
 
 ### f-018 Email channel
 - Inbound: each instance has the address `[client-name]@in.fda.mybizz.live`. Amazon SES receives mail for `in.fda.mybizz.live`, stores it in an S3 bucket and posts a notification to the instance's email endpoint, which fetches, parses and deletes the stored mail. Raw stored mail is deleted within 7 days at the latest.

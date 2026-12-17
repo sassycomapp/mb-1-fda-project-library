@@ -99,10 +99,9 @@ Each feature carries its number in the suite feature register (`project-library-
 ### f-002 The Vault
 - A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
-### f-003 Setup wizard
+### f-003 Registration, onboarding and setup wizard
 - A guided wizard of no more than 15 minutes turns the Owner's answers into a working front desk.
-- Order: business basics; tone of voice and signature; services, "from" prices and qualifying questions; lead rules (qualified, urgent, politely declined); team members and their calendars; channel connections; storage; approval policy and the one-to-one pledge; follow-up rules; contact import from CSV with consent confirmed; the client's own Privacy Policy and Terms, written in the Clause Builder (f-026) and published on the instance's public pages; the AI line.
-- It ends on a "Your front desk is live" screen: channel status, booking link, a test enquiry run end to end, the first AI draft, the contact created and the follow-up status.
+- A shared feature, designed once for every product that uses it; its home, and the `mb-1-fda` steps, are in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md) and [[[default:shared-features/shared-f-003/specification]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md) section 1.4.
 
 ### f-004 Settings hub and business profile
 - A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
@@ -295,7 +294,7 @@ The brand name, the messages, the tone of voice, the founder story and the owner
 
 ### 10.5 Platform and code standards
 - Built on Anvil to the Anvil standard (the `anvil-docs` compilation in `project-library-global` and Anvil Agent References) and to `project-library-global` specifications, ADRs and policies.
-- Secrets live in Anvil App Secrets and the Mybizz Vault; client credentials (OpenRouter key, SMSGate password, R2 key, Google and Meta tokens) are stored encrypted.
+- Credentials are held as f-002 sets out: the client's keys (OpenRouter key, SMSGate password, Google and Meta tokens) in the Vault, platform credentials in the instance's settings.
 - Server functions are written first; every client call goes through a server function that checks the signed-in user's role.
 - Python version and packages match across App 1 and the App 4 release image.
 
