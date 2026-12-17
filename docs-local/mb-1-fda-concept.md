@@ -189,10 +189,7 @@ Each feature carries its number in the suite feature register (`project-library-
 - Voice transcription (f-045) runs on Groq and the spoken voice on Amazon Polly, both paid by Mybizz.
 
 ### f-005 Dashboard
-- Enquiries answered within 5, 15 and 60 minutes; meetings booked; show rate; follow-ups completed; stage movement; drafts approved without major edits; AI success and failure reasons; channel and backup errors.
-- Statistics for each channel.
-- An activity log for each team member.
-- A link from every customer to that customer's full communications log (f-016).
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 ### f-008 Data, backups and history
 - The client's data store is the client's own Cloudflare R2 account. During registration the client opens a free Cloudflare account, switches R2 on and invites Mybizz's Cloudflare user; Mybizz then creates the client's bucket and a key that reaches that bucket only.

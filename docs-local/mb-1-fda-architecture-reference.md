@@ -280,8 +280,7 @@ The specifications of Mybizz-FDA's own features, f-043 to f-049, are in their fe
 - Prompt and completion text are never written to any log.
 
 ### f-005 Dashboard
-- `daily_summary` rows are written each night: enquiries by channel, response times, meetings booked, show rate, follow-ups, stage movement, approvals without major edit, AI outcomes, activity by team member.
-- The dashboard reads `daily_summary` only; each customer links to the communications log.
+- Designed in [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md); the `mb-1-fda` cards, alerts and views are in its specification, sections 1.2 to 1.4.
 
 ### f-008 Data, backups and history
 - `server_storage/` writes to the client's R2 bucket with the bucket-only token.
