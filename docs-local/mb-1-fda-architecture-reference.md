@@ -202,7 +202,7 @@ server_code/
 
 - `server_channels/` holds one module per channel (`email_channel`, `webform_channel`, `whatsapp_channel`, `sms_channel`) with that channel's webhook endpoint, signature check and send function, and the shared outbound rate limit.
 - `server_pipeline/` holds enquiry handling (f-048): burst combining, duplicate check, contact matching, AI classification and drafting, validation and routing to the action queue.
-- `server_ai/` holds the OpenRouter client (f-022), the Groq transcription client and the Amazon Polly speech client (f-045).
+- `server_ai/` holds the OpenRouter client (f-022) and the client of Mgmt's AI and voice gateway (`mb-5-mgmt` f-079), through which the instance reaches Groq transcription and Amazon Polly speech (f-045).
 - `server_storage/` holds all Cloudflare R2 access (f-008).
 - `server_management/` holds the management HTTP endpoints called by Mgmt.
 - `webchat/` and `server_webchat/` hold the embeddable web form and chat bubble (f-020, f-044, f-045).
