@@ -289,10 +289,8 @@ The specifications of Mybizz-FDA's own features, f-043 to f-049, are in their fe
 - Export: every table to CSV in one archive, written to R2 and offered for download.
 
 ### f-006 Help, tooltips and in-app guidance
-- Per [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md): tooltip toggle, tooltip on every actionable component, page help-video menu, dashboard quick-link, Return button on the dashboard.
-- The Help button opens a support ticket in Mgmt, as in every Mybizz application.
-- AI replies in the language of the customer's message when that is English, French, German, Spanish or Italian, and in English otherwise.
-- Screens read every text from `shared/translations/`; English at launch.
+- Designed in [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md).
+- AI replies (f-048) in the language of the customer's message when that is English, French, German, Spanish or Italian, and in English otherwise.
 
 ### f-013 Plan and billing
 - One Paddle price per market; Mgmt handles every Paddle notification; the instance shows the plan status read from Mgmt.

@@ -204,11 +204,8 @@ Each feature carries its number in the suite feature register (`project-library-
 - A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 ### f-006 Help, tooltips and in-app guidance
-- The Mybizz always-available controls on every page: a tooltips on/off button, a tooltip on every actionable component, a help video menu for the page, and a dashboard quick-link; the dashboard has a clear Return button.
-- Short, single-topic help videos replace a guided setup call.
-- The Help button opens a support ticket in the Mybizz management app (Mgmt).
-- The AI replies to each customer in the language the customer wrote in when that is English, French, German, Spanish or Italian. A customer who writes in any other language gets a reply in English.
-- The screens and help videos are in English at launch. French, German, Spanish and Italian are added one at a time, on the Mybizz phrase-key translation pattern, and the client chooses the screen language.
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- The AI (f-048) replies to each customer in the language the customer wrote in when that is English, French, German, Spanish or Italian. A customer who writes in any other language gets a reply in English.
 
 ### f-007 Help button, support tickets and feedback
 - A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
