@@ -192,10 +192,7 @@ Each feature carries its number in the suite feature register (`project-library-
 - A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 ### f-008 Data, backups and history
-- The client's data store is the client's own Cloudflare R2 account. During registration the client opens a free Cloudflare account, switches R2 on and invites Mybizz's Cloudflare user; Mybizz then creates the client's bucket and a key that reaches that bucket only.
-- Backups of the client's data go to the client's R2 account: 7 daily and 4 weekly, as in every Mybizz application.
-- The audit trail and raw webhook records stay in the app for 30 days, then move to the client's R2 account.
-- The client can export all its data at any time. The client keeps its R2 account, and with it its data, when it leaves.
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 ### f-009 Security and compliance
 - A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)

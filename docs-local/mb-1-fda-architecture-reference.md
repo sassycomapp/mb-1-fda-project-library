@@ -146,8 +146,7 @@ The database limits are held by PostgreSQL on each client's database user; Mgmt 
 - Disk use above 75% on any server alerts the developer.
 
 ### 4.5 Backups and restore
-- Nightly at 02:00 UTC each client instance writes an encrypted backup of its data to the client's own R2 bucket (f-008).
-- R2 Object Lock keeps daily backups for 7 days and weekly backups for 28 days, so no key can delete them early.
+- Each night each client instance copies its data to the client's own R2 bucket, where each copy is locked for its retention period ([[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md) rules 3 to 5).
 - Ubicloud backs up the database service continuously, kept 7 days with restore to any minute; Hetzner server backups cover the application servers.
 - Each month the test client instance restores one client backup into a scratch database, checks the row counts against the source and drops the scratch database.
 
@@ -283,10 +282,7 @@ The specifications of Mybizz-FDA's own features, f-043 to f-049, are in their fe
 - Designed in [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md); the `mb-1-fda` cards, alerts and views are in its specification, sections 1.2 to 1.4.
 
 ### f-008 Data, backups and history
-- `server_storage/` writes to the client's R2 bucket with the bucket-only token.
-- Backups: 7 daily and 4 weekly, as every Mybizz application keeps them.
-- `activity_log` and `webhook_log` rows older than 30 days are written to R2 and deleted from the tables nightly.
-- Export: every table to CSV in one archive, written to R2 and offered for download.
+- Designed in [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md).
 
 ### f-006 Help, tooltips and in-app guidance
 - Designed in [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md).
