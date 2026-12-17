@@ -1,7 +1,7 @@
 ---
 title: "DESIGN"
 doc-id: "mb-cd5602e7"
-updated: "2026-12-13"
+updated: "2026-12-17"
 ---
 # Mybizz-FDA — DESIGN
 
@@ -18,7 +18,5 @@ The design system of Mybizz-FDA. It is built on **`m3-custom-theme`** (package `
 ## Choices
 
 - **Design system:** Material Design 3 through `m3-custom-theme`.
-- **Default palette:** Professional Blue, on mybizz.live and in every Mybizz-FDA screen.
-- **Client palette:** a client may choose any of the eight theme palettes (Default, Professional Blue, Warm Coral, Calm Teal, Sophisticated Purple, Sky Blue, Forest Green and Desert Rose), each in light and dark.
-- **Mode:** light or dark follows the device.
+- **Palette and mode:** as [[[default:shared-features/shared-f-010/scope]]](C:/dev/project-library-global/shared-features/shared-f-010/scope.md) rules 3, 4 and 5.
 - **Typography:** Roboto throughout.

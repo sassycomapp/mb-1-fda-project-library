@@ -312,10 +312,9 @@ The brand name, the messages, the tone of voice, the founder story and the owner
 
 - Material Design 3 through `m3-custom-theme`, the package `m3`, making full creative use of its components. Anvil's own M3 theme is never used.
 - Forms are built per feature by `mb-form-builder` from approved screen requirements, after the feature's server functions exist.
-- Professional Blue is the default palette. The client may choose any of the eight `m3-custom-theme` palettes in Settings. Light and dark mode follow the device. Roboto throughout.
+- Palette, light and dark mode: f-010. Roboto throughout.
 - Working screens: action queue (home screen), inbox and customer record, approval, calendar and booking, follow-ups, saved replies and FAQs, dashboard, settings and setup wizard.
 - Mybizz-FDA does not open on a chat screen; the action queue is home.
-- The web form and webchat follow the client's chosen palette.
 - Accessible to WCAG AA.
 
 ---
