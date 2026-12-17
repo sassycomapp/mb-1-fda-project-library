@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-concept"
-updated: "2026-12-16"
+updated: "2026-12-17"
 doc-id: "mb-cb01f21c"
 ---
 # Mybizz-FDA — Concept
@@ -91,7 +91,7 @@ These rules hold in every feature, every screen and every line of code. No setti
 
 ## 6. The Product — Feature Set
 
-Each feature carries its number in the suite feature register (`project-library-global/project-suite-scope/mybizz-feature-register.md`). A shared feature is designed once in `project-library-global`; Mybizz-FDA uses the parts the register gives it. A project feature belongs to Mybizz-FDA alone. The same number is used in every later Mybizz-FDA document.
+Each feature carries its number in the suite feature register (`project-library-global/project-suite-scope/mybizz-feature-register.md`). A shared feature is designed once in `project-library-global`; Mybizz-FDA uses the parts the register gives it. The front desk features (f-043 to f-049) are shared features, used by every Mybizz product; this section describes them as Mybizz-FDA uses them. A project feature belongs to Mybizz-FDA alone. The same number is used in every later Mybizz-FDA document.
 
 ### f-001 Accounts, roles and sign-in
 - Anvil Users service; two-factor authentication required for every team member.
@@ -119,7 +119,7 @@ Each feature carries its number in the suite feature register (`project-library-
 - A structured profile only; no search across large document libraries.
 
 ### f-018 Email channel
-- The forwarding mode of the one Mybizz email feature on Amazon SES; platform applications use its domain-mailbox mode.
+- The forwarding mode of the one Mybizz email feature on Amazon SES. Mybizz-FDA uses forwarding only; the platform applications also offer domain mailboxes.
 - The client forwards enquiries from its business mailbox (Gmail, Microsoft 365 or any provider) to a unique Mybizz-FDA inbound address. Mybizz receives the mail through Amazon SES.
 - A client with its own domain verifies the domain once, by adding three records to its domain settings; replies then go out from the client's own address through Amazon SES, threaded to the original enquiry.
 - A client without its own domain sends replies from a Mybizz-FDA address carrying the client's business name, with the client's own address set as the reply address, so the customer's answer reaches the client's mailbox.
@@ -135,7 +135,7 @@ Each feature carries its number in the suite feature register (`project-library-
 
 ### f-045 Voice in webchat
 - A microphone button in the webchat. The customer speaks; Groq Whisper turns the speech into text; the AI replies; the reply is shown and read aloud.
-- The reply is read aloud in the browser's own voice by default. The client may switch on a natural-sounding voice (Groq's speech service) and choose from its stock voices.
+- The reply is read aloud in the language of the client's application, in a natural-sounding Amazon Polly voice the client chooses; if Polly does not answer, the browser's own voice reads it in the same language.
 
 ### f-046 WhatsApp channel
 - Meta's official WhatsApp Business Platform (Cloud API).
@@ -190,7 +190,7 @@ Each feature carries its number in the suite feature register (`project-library-
 - A key test in the wizard, a monthly spending ceiling, and a usage page showing actions, model and estimated spend.
 - When the key fails, the quota runs out or the model keeps failing, Mybizz-FDA falls back to draft-only and tells the Owner.
 - Prompts and AI replies are never logged; only metadata and redacted diagnostics are kept.
-- Voice transcription and the natural-sounding voice (f-045) run on Groq, paid by Mybizz.
+- Voice transcription (f-045) runs on Groq and the spoken voice on Amazon Polly, both paid by Mybizz.
 
 ### f-005 Dashboard
 - Enquiries answered within 5, 15 and 60 minutes; meetings booked; show rate; follow-ups completed; stage movement; drafts approved without major edits; AI success and failure reasons; channel and backup errors.
@@ -315,7 +315,8 @@ The brand name, the messages, the tone of voice, the founder story and the owner
 | SMSGate | SMS channel through the client's phone | Client's phone plan |
 | Google Calendar API | Optional busy-time sync for booking | Free |
 | OpenRouter | AI replies, with the client's own key | Client, directly to OpenRouter |
-| Groq | Voice transcription and natural-sounding voice | Mybizz |
+| Groq | Voice transcription | Mybizz |
+| Amazon Polly | Spoken replies in the client's language | Mybizz |
 | Paddle | Subscription billing | Mybizz (fee per sale) |
 
 ---

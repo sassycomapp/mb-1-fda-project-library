@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-architecture-explainer"
-updated: "2026-12-16"
+updated: "2026-12-17"
 doc-id: "mb-ebfd9d25"
 ---
 # Mybizz-FDA — Architecture Explainer
@@ -74,7 +74,7 @@ Mgmt never logs into the servers. A small program on the server, the provisionin
 - **Email by forwarding:** reading a client's Gmail directly would require Google's yearly paid security audit. Forwarding works with every mail provider and needs no audit. A client with its own domain sends replies from its own address; a client with only a free address sends from a Mybizz-FDA address, with replies coming back to the client's inbox.
 - **WhatsApp:** Meta's official service. Mybizz signs up as a Meta Tech Provider once, and each client then connects its number in a few minutes. WhatsApp is built from the start and stays switched off until Mybizz-Live Ltd is registered and verified by Meta.
 - **SMS:** the client's own phone and number send and receive, so there is no SMS provider charge. The phone is checked every 15 minutes.
-- **Website chat with voice:** a customer can speak into the chat. Groq turns the speech into text, the AI replies, and the browser reads the reply aloud, in the browser's voice or in a natural voice the client chooses. No real person's voice is ever copied.
+- **Website chat with voice:** a customer can speak into the chat. Groq turns the speech into text, the AI replies, and Amazon Polly reads the reply aloud in the language of the client's application, in a natural voice the client chooses. No real person's voice is ever copied.
 
 ---
 

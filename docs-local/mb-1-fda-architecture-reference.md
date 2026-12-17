@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-architecture-reference"
-updated: "2026-12-16"
+updated: "2026-12-17"
 doc-id: "mb-ff6bca53"
 ---
 # Mybizz-FDA — Architecture Reference
@@ -202,7 +202,7 @@ server_code/
 
 - `server_channels/` holds one module per channel (`email_channel`, `webform_channel`, `whatsapp_channel`, `sms_channel`) with that channel's webhook endpoint, signature check and send function, and the shared outbound rate limit.
 - `server_pipeline/` holds enquiry handling (f-048): burst combining, duplicate check, contact matching, AI classification and drafting, validation and routing to the action queue.
-- `server_ai/` holds the OpenRouter client (f-022) and the Groq voice client (f-045).
+- `server_ai/` holds the OpenRouter client (f-022), the Groq transcription client and the Amazon Polly speech client (f-045).
 - `server_storage/` holds all Cloudflare R2 access (f-008).
 - `server_management/` holds the management HTTP endpoints called by Mgmt.
 - `webchat/` and `server_webchat/` hold the embeddable web form and chat bubble (f-020, f-044, f-045).
@@ -323,7 +323,7 @@ The specifications of Mybizz-FDA's own features, f-043 to f-049, are in their fe
 | SMS | SMSGate cloud server mode with the client's Android phone |
 | Calendar | Mybizz booking engine; optional Google Calendar API busy-time sync |
 | AI replies | OpenRouter with the client's own key |
-| Voice | Groq Whisper (speech to text); browser SpeechSynthesis or Groq speech (text to speech) |
+| Voice | Groq Whisper (speech to text); Amazon Polly in the application's language, with browser SpeechSynthesis in the same language if Polly does not answer (text to speech) |
 | Storage | Cloudflare R2 in the client's own account |
 | Billing | Paddle, through Mgmt |
 | DNS | Cloudflare (mybizz.live) |
