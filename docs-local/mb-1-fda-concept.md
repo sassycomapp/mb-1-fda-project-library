@@ -94,10 +94,7 @@ These rules hold in every feature, every screen and every line of code. No setti
 Each feature carries its number in the suite feature register (`project-library-global/project-suite-scope/mybizz-feature-register.md`). A shared feature is designed once in `project-library-global`; Mybizz-FDA uses the parts the register gives it. The front desk features (f-043 to f-049) are shared features, used by every Mybizz product; this section describes them as Mybizz-FDA uses them. A project feature belongs to Mybizz-FDA alone. The same number is used in every later Mybizz-FDA document.
 
 ### f-001 Accounts, roles and sign-in
-- Anvil Users service; two-factor authentication required for every team member.
-- Every team member is included in the price: one Owner and any number of team members in the other roles, per [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md).
-- Roles follow [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md). The Owner controls settings, channels, AI, storage and billing; the other roles work the inbox, the action queue and bookings within the rights their role gives.
-- A lost second factor is reset by the user by email; Mybizz does not reset it.
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 ### f-002 The Vault
 - A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)

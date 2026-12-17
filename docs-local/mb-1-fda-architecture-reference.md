@@ -246,9 +246,7 @@ The three-tier module pattern (forms, client modules, server modules, pure logic
 The specifications of Mybizz-FDA's own features, f-043 to f-049, are in their feature folders, `features/mb-1-fda-f-nnn/specification.md`.
 
 ### f-001 Accounts, roles and sign-in
-- `users` table with role per [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md); one Owner and any number of team members in the other roles, per that specification.
-- Two-factor reset by email only; Mybizz does not reset second factors.
-- Every action that changes data writes an `activity_log` row with the user, or `ai` or `system` (Hard Rule 6).
+- Designed once in [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md).
 
 ### f-003 Setup wizard
 - One wizard form with a step indicator; each step saves on completion and can be resumed.
