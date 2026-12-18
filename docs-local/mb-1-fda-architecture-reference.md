@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-architecture-reference"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-ff6bca53"
 ---
 # Mybizz-FDA — Architecture Reference
@@ -260,7 +260,7 @@ The specifications of Mybizz-FDA's own features, f-043 to f-049, are in their fe
 - Endpoint `/_/api/webform`; fields name, email, phone (email or phone required), message, consent; spam protection per section 11.
 
 ### f-016 Contacts and leads
-- `contacts`, `leads`, `notes`, `tags`; the communications log of a customer is every `messages` row of that contact in time order, across channels.
+- Designed in [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md), with Mybizz-FDA's adaptation in `features/mb-1-fda-f-016-a`: no segments, lead stages moved by the front desk, notes as timeline events.
 - Lead stages fixed: `new_enquiry`, `responded`, `meeting_booked`, `proposal_quote`, `won`, `lost_not_fit`, `stalled`.
 
 ### f-031 Booking
