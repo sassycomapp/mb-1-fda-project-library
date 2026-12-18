@@ -268,9 +268,7 @@ The specifications of Mybizz-FDA's own features, f-043 to f-049, are in their fe
 - Designed in [[[default:shared-features/shared-f-021/scope]]](C:/dev/project-library-global/shared-features/shared-f-021/scope.md); Mybizz-FDA uses the follow-up (f-021.1).
 
 ### f-022 AI with the client's own key
-- The one Mybizz AI layer (`project-library-global`); Mybizz-FDA, an AI solution, calls it with the client's OpenRouter key from the Vault; usage is written to `ai_usage`. Presets `fast` / `balanced` / `premium` map to models listed in Settings, chosen by Mybizz and reviewed at each release.
-- Spend per call is read from OpenRouter's usage data and added to the month's total; at the ceiling, the instance switches to draft-only and raises an item.
-- Prompt and completion text are never written to any log.
+- Designed in [[[default:shared-features/shared-f-022/scope]]](C:/dev/project-library-global/shared-features/shared-f-022/scope.md); Mybizz-FDA uses f-022.2.
 
 ### f-005 Dashboard
 - Designed in [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md); the `mb-1-fda` cards, alerts and views are in its specification, sections 1.2 to 1.4.
