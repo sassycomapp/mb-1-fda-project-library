@@ -233,9 +233,7 @@ The three-tier module pattern (forms, client modules, server modules, pure logic
 
 ## 11. The Website Embeds (f-020, f-044, f-045)
 
-- Each instance serves one small script at `https://[client-name].fda.mybizz.live/_/api/embed.js`. The client pastes one script line into its website; the script adds the enquiry form where the client places it and the chat bubble on every page.
-- The form and chat talk only to the client's own instance, through HTTP endpoints that accept requests from the domains the client lists in Settings.
-- Spam protection: a hidden field, a minimum fill time and a per-address rate limit, then AI classification.
+- The one line of code, its script `/_/api/embed.js`, the enquiry form and its spam protection are designed in [[[default:shared-features/shared-f-020/scope]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md) (f-020.1); the chat bubble on the same line is f-044's.
 - The chat bubble opens with the AI line (Hard Rule 9) and a link to the client's Privacy Policy, published on the instance's public pages (f-026).
 
 ---
@@ -254,7 +252,7 @@ The specifications of Mybizz-FDA's own features, f-043 to f-049, are in their fe
 - Designed in [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md); Mybizz-FDA uses forwarding (f-018.1) and sending (f-018.2), with the reply address of rule 8 when the client has no domain.
 
 ### f-020 Web form channel
-- Endpoint `/_/api/webform`; fields name, email, phone (email or phone required), message, consent; spam protection per section 11.
+- Designed in [[[default:shared-features/shared-f-020/scope]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md); Mybizz-FDA uses the enquiry form (f-020.1).
 
 ### f-016 Contacts and leads
 - Designed in [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md), with Mybizz-FDA's adaptation in `features/mb-1-fda-f-016-a`: no segments, lead stages moved by the front desk, notes as timeline events.
