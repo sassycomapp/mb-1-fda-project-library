@@ -265,8 +265,7 @@ The specifications of Mybizz-FDA's own features, f-043 to f-049, are in their fe
 - The AI never proposes a time; the server offers the computed times and creates the booking when the customer chooses one.
 
 ### f-021 One-to-one follow-up
-- A scheduled task every hour selects leads whose next action date has passed, whose contact has no reply since the last outbound message and is not `do_not_contact`, and whose attempt count is below the limit; it drafts the follow-up under the approval mode.
-- Any inbound message from the contact stops the sequence.
+- Designed in [[[default:shared-features/shared-f-021/scope]]](C:/dev/project-library-global/shared-features/shared-f-021/scope.md); Mybizz-FDA uses the follow-up (f-021.1).
 
 ### f-022 AI with the client's own key
 - The one Mybizz AI layer (`project-library-global`); Mybizz-FDA, an AI solution, calls it with the client's OpenRouter key from the Vault; usage is written to `ai_usage`. Presets `fast` / `balanced` / `premium` map to models listed in Settings, chosen by Mybizz and reviewed at each release.
