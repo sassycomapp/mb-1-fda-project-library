@@ -251,10 +251,7 @@ The specifications of Mybizz-FDA's own features, f-043 to f-049, are in their fe
 - Designed in [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md); the `mb-1-fda` steps and finish screen are in its specification, section 1.4.
 
 ### f-018 Email channel
-- Inbound: each instance has the address `[client-name]@in.fda.mybizz.live`. Amazon SES receives mail for `in.fda.mybizz.live`, stores it in an S3 bucket and posts a notification to the instance's email endpoint, which fetches, parses and deletes the stored mail. Raw stored mail is deleted within 7 days at the latest.
-- Outbound with a verified domain: SES domain identity with DKIM, SPF and DMARC records that the Owner adds once; replies go from the client's chosen address, threaded with `In-Reply-To` and `References` headers.
-- Outbound without a domain: replies go from `[client-name]@reply.fda.mybizz.live` with the client's business name as display name and the client's own address as `Reply-To`.
-- SES bounce and complaint notifications set the contact's email as undeliverable and raise an action-queue item.
+- Designed in [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md); Mybizz-FDA uses forwarding (f-018.1) and sending (f-018.2), with the reply address of rule 8 when the client has no domain.
 
 ### f-020 Web form channel
 - Endpoint `/_/api/webform`; fields name, email, phone (email or phone required), message, consent; spam protection per section 11.
