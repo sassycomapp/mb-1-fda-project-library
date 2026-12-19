@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-concept"
-updated: "2026-12-17"
+updated: "2026-12-19"
 doc-id: "mb-cb01f21c"
 ---
 # Mybizz-FDA — Concept
@@ -136,7 +136,7 @@ Each feature carries its number in the suite feature register (`project-library-
 ### f-046 WhatsApp channel
 - Meta's official WhatsApp Business Platform (Cloud API).
 - Mybizz is a Meta Tech Provider. The Owner connects the client's WhatsApp number in the setup wizard through Meta's Embedded Signup in a few minutes, and may keep using the WhatsApp Business app on the phone at the same time where Meta allows it.
-- Each client's WhatsApp messages are delivered by Meta straight to that client's own instance (a callback address set per phone number).
+- Each client's WhatsApp messages reach that client's own instance through Mybizz's relay, which checks Meta's signature and keeps nothing, so Mybizz's Meta app secret stays out of every instance.
 - The client holds its own WhatsApp Business account and pays Meta directly for messages.
 - Messages sent more than 24 hours after the customer's last message use Meta-approved templates, as Meta requires.
 - The WhatsApp channel is built in full and stays switched off until Mybizz-Live Ltd is registered and verified by Meta.
@@ -268,7 +268,7 @@ The brand name, the messages, the tone of voice, the founder story and the owner
 
 ### 10.2 One client, one instance, one database
 - Mybizz-FDA is never multi-tenant. Every client has its own instance and its own database, and stores its data in its own R2 account. No table carries a client column, because each instance holds one client only.
-- Every channel delivers straight to the client's own instance: email by its unique inbound address, WhatsApp by its per-number callback address, SMS by its registered webhook, web form and webchat by the client's own code line.
+- Every channel delivers straight to the client's own instance: email by its unique inbound address, WhatsApp through Mybizz's relay, which keeps nothing, SMS by its registered webhook, web form and webchat by the client's own code line.
 
 ### 10.3 Hetzner hosting
 - Client instances run on Hetzner Cloud servers in the EU, each client in its own container running the Anvil App Server at the one version Mybizz pins, with its own PostgreSQL database in Mybizz's Ubicloud managed database service, which has a standby from the first client.

@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-architecture-explainer"
-updated: "2026-12-17"
+updated: "2026-12-19"
 doc-id: "mb-ebfd9d25"
 ---
 # Mybizz-FDA — Architecture Explainer
@@ -57,7 +57,7 @@ Mgmt never logs into the servers. A small program on the server, the provisionin
 2. The message arrives straight at that client's own copy:
    - **Email:** the client forwards its business mail to its own Mybizz-FDA address. Amazon SES receives the mail and hands it to the copy.
    - **Website form and chat:** the client pasted one line of code into its website once. The form and chat bubble send straight to the copy.
-   - **WhatsApp:** Meta delivers each client's WhatsApp messages to that client's copy.
+   - **WhatsApp:** Meta delivers each client's WhatsApp messages to Mybizz's relay, which checks them and passes them straight to that client's copy, keeping nothing.
    - **SMS:** the client's own Android phone, running the SMSGate app, passes each SMS to the copy.
 3. The copy checks that the message is genuine, ignores duplicates, and waits 12 seconds in case the customer sends several short messages in a row.
 4. If the message says STOP or similar, the customer is marked "do not contact" at once, and nothing else happens.

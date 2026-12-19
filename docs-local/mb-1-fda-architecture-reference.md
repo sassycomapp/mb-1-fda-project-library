@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-architecture-reference"
-updated: "2026-12-18"
+updated: "2026-12-19"
 doc-id: "mb-ff6bca53"
 ---
 # Mybizz-FDA — Architecture Reference
@@ -170,7 +170,7 @@ The database limits are held by PostgreSQL on each client's database user; Mgmt 
 Driven by Paddle notifications to Mgmt: a grace warning on day 1, suspension on day 7 (the instance shows a payment notice and stops all channels), and on day 37 the instance is removed after a final backup to the client's R2 bucket. The client's data is never withheld: the client keeps its R2 bucket.
 
 ### 5.4 Exit
-On cancellation the instance runs a final backup and export to the client's R2 bucket, the channels are disconnected (webhooks removed, WhatsApp callback removed, SMSGate webhook removed), Mgmt removes Mybizz's Cloudflare membership, and the runner removes the container, the database and the database user.
+On cancellation the instance runs a final backup and export to the client's R2 bucket, the channels are disconnected (webhooks removed, WhatsApp disconnected, SMSGate webhook removed), Mgmt removes Mybizz's Cloudflare membership, and the runner removes the container, the database and the database user.
 
 ---
 
