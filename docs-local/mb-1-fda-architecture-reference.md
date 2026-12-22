@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-architecture-reference"
-updated: "2026-12-19"
+updated: "2026-12-22"
 doc-id: "mb-ff6bca53"
 ---
 # Mybizz-FDA — Architecture Reference
@@ -156,7 +156,7 @@ The database limits are held by PostgreSQL on each client's database user; Mgmt 
 
 ### 5.1 The provisioning runner
 - A small Python service, the provisioning runner, runs on the application server and connects out to Mgmt through Anvil Uplink. No inbound port is opened for it.
-- The runner exposes only these functions to Mgmt: create instance, release instance, resize container, suspend instance, resume instance, remove instance, approve domain, and report server health.
+- The runner exposes only these functions to Mgmt: create instance, release instance, resize container, suspend instance, resume instance, remove instance, update settings, approve domain, and report server health.
 - Each function uses fixed commands with checked arguments; the runner never runs free-form commands.
 
 ### 5.2 Registration
@@ -167,10 +167,10 @@ The database limits are held by PostgreSQL on each client's database user; Mgmt 
 5. Mgmt creates the Owner's user and sends the Owner the sign-in link. The Owner completes the setup wizard in the instance (f-003).
 
 ### 5.3 Non-payment
-Driven by Paddle notifications to Mgmt: a grace warning on day 1, suspension on day 7 (the instance shows a payment notice and stops all channels), and on day 37 the instance is removed after a final backup to the client's R2 bucket. The client's data is never withheld: the client keeps its R2 bucket.
+Driven by Paddle notifications to Mgmt: a grace warning on day 1, suspension of the team area on day 7 (the instance shows a payment notice); the channels to the client's customers keep working until day 30 and stop from day 31; on day 37 the client exit runs (5.4). The client's data is never withheld: the client keeps its R2 bucket.
 
 ### 5.4 Exit
-On cancellation the instance runs a final backup and export to the client's R2 bucket, the channels are disconnected (webhooks removed, WhatsApp disconnected, SMSGate webhook removed), Mgmt removes Mybizz's Cloudflare membership, and the runner removes the container, the database and the database user.
+On cancellation, or on day 37 of non-payment, Mgmt closes the instance, exports the client's data to the client's R2 bucket, disconnects the channels and removes the instance, as [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-071/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-071/specification.md) sections 1.4 to 1.6 set out.
 
 ---
 
