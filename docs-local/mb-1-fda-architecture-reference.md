@@ -89,13 +89,7 @@ The method is [[[default:specifications-global/spec-client-app-and-deploy]]](C:/
 | Python packages | `pyotp` (the Vault code) |
 | Container and address | `[client-name]-fda` at `[client-name].fda.mybizz.live` |
 
-Scheduled tasks, in addition to those every App 3 holds:
-
-| Task | Schedule (UTC) | Feature |
-|---|---|---|
-| Device check: a stale SMS phone raises a high-priority action-queue item | Every 15 minutes | f-047 |
-| Lead follow-up: drafts the follow-up of each lead due one, under the approval mode | Every hour | f-021 |
-| Booking reminders: email at 24 hours and 1 hour before each confirmed booking | Every 15 minutes | f-031 |
+Scheduled tasks: those every App 3 holds and those each feature's `specification.md` names.
 
 ---
 
@@ -128,22 +122,10 @@ Scheduled tasks, in addition to those every App 3 holds:
 - DNS: at New client, Mgmt writes the client's own record, `[client-name].fda.mybizz.live`, in Cloudflare, pointing to the application server that holds the client's container, and approves that name on the server's runner, so Caddy obtains its certificate. A client moved to another server has its record rewritten by Mgmt.
 
 ### 4.3 Capacity and fair use
-| Resource | Limit per client | Action at the limit |
-|---|---|---|
-| Database connections | 3 per database user | Further requests queue |
-| Query time | 60 seconds | Query cancelled and logged |
-| Idle open transaction | 120 seconds | Session ended |
-| Database size | Warning at 1 GiB; limit 2 GiB | Imports pause; developer notified |
-| Container memory | Warning at 80% of 1 GiB; limit 2 GiB | Mgmt raises to 2 GiB; developer notified above that |
-| Outbound messages, every channel | Hard hourly limit per channel (section 12, f-048) | Further sends refused and queued for the next hour |
-| Data transfer | Warning at 150 GB a month; limit 500 GB | Client and developer notified |
-
-The database limits are held by PostgreSQL on each client's database user; Mgmt measures the rest.
+The limits, and the action at each, are in [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md); the outbound message limit is [[[default:shared-features/shared-f-048/scope]]](C:/dev/project-library-global/shared-features/shared-f-048/scope.md) rule 10.
 
 ### 4.4 Monitoring
-- Every client instance reports its memory, database size, message volumes, channel health and last team-member sign-in to Mgmt on a schedule.
-- UptimeRobot calls Mgmt's status endpoint every 5 minutes and alerts the developer if Mgmt fails or a client instance has not reported for 30 minutes.
-- Disk use above 75% on any server alerts the developer.
+Monitoring is designed in [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) and [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md), with Mgmt's checks and alerts in [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-073/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-073/specification.md).
 
 ### 4.5 Backups and restore
 - Each night each client instance copies its data to the client's own R2 bucket, where each copy is locked for its retention period ([[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md) rules 3 to 5).
@@ -160,17 +142,10 @@ The database limits are held by PostgreSQL on each client's database user; Mgmt 
 - Each function uses fixed commands with checked arguments; the runner never runs free-form commands.
 
 ### 5.2 Registration
-1. The client registers on mybizz.live and pays through Paddle checkout. Mgmt creates the client record.
-2. As part of registration, the client opens a free Cloudflare account in the client's own name, switches R2 on and invites Mybizz's Cloudflare user as a member with access to R2 only.
-3. Mgmt's New client action, through the runner, creates the client's database and database user, the instance's `encryption_key` and Bearer token, and the container `[client-name]-fda`; the App Server builds the client's tables.
-4. Mgmt accepts the Cloudflare invitation, creates the client's R2 bucket and a token for that bucket only, creates the client's Amazon SES inbound address, and writes every key into the client's settings file as platform credentials (f-002).
-5. Mgmt creates the Owner's user and sends the Owner the sign-in link. The Owner completes the setup wizard in the instance (f-003).
+Registration, provisioning and the first sign-in are designed in [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md) and [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-071/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-071/specification.md).
 
-### 5.3 Non-payment
-Driven by Paddle notifications to Mgmt: a grace warning on day 1, suspension of the team area on day 7 (the instance shows a payment notice); the channels to the client's customers keep working until day 30 and stop from day 31; on day 37 the client exit runs (5.4). The client's data is never withheld: the client keeps its R2 bucket.
-
-### 5.4 Exit
-On cancellation, or on day 37 of non-payment, Mgmt closes the instance, exports the client's data to the client's R2 bucket, disconnects the channels and removes the instance, as [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-071/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-071/specification.md) sections 1.4 to 1.6 set out.
+### 5.3 Non-payment and exit
+Non-payment is designed in [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md); the exit in [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-071/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-071/specification.md) sections 1.4 to 1.6.
 
 ---
 
@@ -233,14 +208,13 @@ The three-tier module pattern (forms, client modules, server modules, pure logic
 
 ## 11. The Website Embeds (f-020, f-044, f-045)
 
-- The one line of code, its script `/_/api/embed.js`, the enquiry form and its spam protection are designed in [[[default:shared-features/shared-f-020/scope]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md) (f-020.1); the chat bubble on the same line is f-044's.
-- The chat bubble opens with the AI line (Hard Rule 9) and a link to the client's Privacy Policy, published on the instance's public pages (f-026).
+The one line of code, the enquiry form, the chat bubble and voice are designed in [[[default:shared-features/shared-f-020/scope]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md), [[[default:shared-features/shared-f-044/scope]]](C:/dev/project-library-global/shared-features/shared-f-044/scope.md) and [[[default:shared-features/shared-f-045/scope]]](C:/dev/project-library-global/shared-features/shared-f-045/scope.md).
 
 ---
 
 ## 12. Feature Architecture
 
-The specifications of Mybizz-FDA's own features, f-043 to f-049, are in their feature folders, `features/mb-1-fda-f-nnn/specification.md`.
+Each feature is designed in its feature folder. The front desk features, f-043 to f-049, are shared features.
 
 ### f-001 Accounts, roles and sign-in
 - Designed once in [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md).
@@ -255,14 +229,10 @@ The specifications of Mybizz-FDA's own features, f-043 to f-049, are in their fe
 - Designed in [[[default:shared-features/shared-f-020/scope]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md); Mybizz-FDA uses the enquiry form (f-020.1).
 
 ### f-016 Contacts and leads
-- Designed in [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md), with Mybizz-FDA's adaptation in `features/mb-1-fda-f-016-a`: no segments, lead stages moved by the front desk, notes as timeline events.
-- Lead stages fixed: `new_enquiry`, `responded`, `meeting_booked`, `proposal_quote`, `won`, `lost_not_fit`, `stalled`.
+- Designed in [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md), with Mybizz-FDA's adaptation in `features/mb-1-fda-f-016-a`.
 
 ### f-031 Booking
-- The one Mybizz booking engine (`project-library-global`), in its meetings-only form: `services` (meeting types, durations, `buffer_minutes`), `availability_rules`, `availability_exceptions`, `bookings` and `recurring_series` (recurring meetings: weekly, every two weeks or monthly), with `bookings.lead_id` linking each meeting to its lead.
-- Optional Google Calendar busy-time sync per team member (`calendar_connections`): Google OAuth with the `calendar.events` and `calendar.freebusy` scopes; the refresh token is in the Vault. Busy times are removed from the free times; each booking is written to the calendar (`bookings.google_event_id`); a calendar watch per team member picks up a deleted or moved event and updates the booking and the lead stage.
-- Free times: the assigned team member's availability, or the union of the availability of every team member who delivers the service when no team member is assigned, minus bookings, busy times and buffers, in the client's time zone.
-- The AI never proposes a time; the server offers the computed times and creates the booking when the customer chooses one.
+- Designed in [[[default:shared-features/shared-f-031/scope]]](C:/dev/project-library-global/shared-features/shared-f-031/scope.md); Mybizz-FDA uses the parts the feature register gives it.
 
 ### f-021 One-to-one follow-up
 - Designed in [[[default:shared-features/shared-f-021/scope]]](C:/dev/project-library-global/shared-features/shared-f-021/scope.md); Mybizz-FDA uses the follow-up (f-021.1).
@@ -278,7 +248,6 @@ The specifications of Mybizz-FDA's own features, f-043 to f-049, are in their fe
 
 ### f-006 Help, tooltips and in-app guidance
 - Designed in [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md).
-- AI replies (f-048) in the language of the customer's message when that is English, French, German, Spanish or Italian, and in English otherwise.
 
 ### f-013 Plan and billing
 - Designed in [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md); Mybizz-FDA takes f-013.1 only.
