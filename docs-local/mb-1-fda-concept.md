@@ -91,91 +91,137 @@ These rules hold in every feature, every screen and every line of code. No setti
 
 ## 6. The Product — Feature Set
 
-Each feature carries its number in the suite feature register (`project-library-global/project-suite-scope/mybizz-feature-register.md`), and the same number in every later Mybizz-FDA document. What a feature does is described only in its feature folder, linked below. A shared feature is designed once in `project-library-global`; Mybizz-FDA uses the parts the register gives it.
+Each feature carries its number in the suite feature register (`project-library-global/project-suite-scope/mybizz-feature-register.md`). A shared feature is designed once in `project-library-global`; Mybizz-FDA uses the parts the register gives it. The front desk features (f-043 to f-049) are shared features, used by every Mybizz product; this section describes them as Mybizz-FDA uses them. A project feature belongs to Mybizz-FDA alone. The same number is used in every later Mybizz-FDA document.
 
 ### f-001 Accounts, roles and sign-in
-- [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 ### f-002 The Vault
-- [[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 ### f-003 Registration, onboarding and setup wizard
-- [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md)
+- A guided wizard of no more than 15 minutes turns the Owner's answers into a working front desk.
+- A shared feature, designed once for every product that uses it; its home, and the `mb-1-fda` steps, are in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md) and [[[default:shared-features/shared-f-003/specification]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md) section 1.4.
 
 ### f-004 Settings hub and business profile
-- [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 ### f-043 Business profile, knowledge and saved replies
-- [[[default:shared-features/shared-f-043/scope]]](C:/dev/project-library-global/shared-features/shared-f-043/scope.md)
+- Business description, audience, tone (warm, formal, concise or technical), signature and prohibited claims.
+- Service catalogue: name, duration, "from" price, delivery expectation, ideal client, qualifying questions and the team members who deliver the service.
+- FAQs: approved questions and answers.
+- Saved replies: every company-approved reply and message is kept in a library for reuse.
+- When a customer asks a question the profile, FAQs and saved replies do not answer, the AI drafts an answer for approval; on approval, a team member saves the answer to the FAQs with one click.
+- A structured profile only; no search across large document libraries.
 
 ### f-018 Email channel
-- [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md)
+- The forwarding mode of the one Mybizz email feature on Amazon SES. Mybizz-FDA uses forwarding only; the platform applications also offer domain mailboxes.
+- The client forwards enquiries from its business mailbox (Gmail, Microsoft 365 or any provider) to a unique Mybizz-FDA inbound address. Mybizz receives the mail through Amazon SES.
+- A client with its own domain verifies the domain once, by adding three records to its domain settings; replies then go out from the client's own address through Amazon SES, threaded to the original enquiry.
+- A client without its own domain sends replies from a Mybizz-FDA address carrying the client's business name, with the client's own address set as the reply address, so the customer's answer reaches the client's mailbox.
 
 ### f-020 Web form channel
-- [[[default:shared-features/shared-f-020/scope]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md)
+- An enquiry form that the client places on its own website by pasting one line of code once.
+- Spam protection; a link to the client's Privacy Policy beside the form.
 
 ### f-044 Webchat channel
-- [[[default:shared-features/shared-f-044/scope]]](C:/dev/project-library-global/shared-features/shared-f-044/scope.md)
+- A chat bubble that the client places on every page of its own website by pasting one line of code once.
+- The chat opens with the AI line (Hard Rule 9) and a link to the client's Privacy Policy.
+- The customer leaves an email address or phone number so the conversation can continue after the visit; the conversation becomes a contact and lead like any other channel.
 
 ### f-045 Voice in webchat
-- [[[default:shared-features/shared-f-045/scope]]](C:/dev/project-library-global/shared-features/shared-f-045/scope.md)
+- A microphone button in the webchat. The customer speaks; Groq Whisper turns the speech into text; the AI replies; the reply is shown and read aloud.
+- The reply is read aloud in the language of the client's application, in a natural-sounding Amazon Polly voice the client chooses; if Polly does not answer, the browser's own voice reads it in the same language.
 
 ### f-046 WhatsApp channel
-- [[[default:shared-features/shared-f-046/scope]]](C:/dev/project-library-global/shared-features/shared-f-046/scope.md)
+- Meta's official WhatsApp Business Platform (Cloud API).
+- Mybizz is a Meta Tech Provider. The Owner connects the client's WhatsApp number in the setup wizard through Meta's Embedded Signup in a few minutes, and may keep using the WhatsApp Business app on the phone at the same time where Meta allows it.
+- Each client's WhatsApp messages reach that client's own instance through Mybizz's relay, which checks Meta's signature and keeps nothing, so Mybizz's Meta app secret stays out of every instance.
+- The client holds its own WhatsApp Business account and pays Meta directly for messages.
+- Messages sent more than 24 hours after the customer's last message use Meta-approved templates, as Meta requires.
+- The WhatsApp channel is built in full and stays switched off until Mybizz-Live Ltd is registered and verified by Meta.
 
 ### f-047 SMS channel
-- [[[default:shared-features/shared-f-047/scope]]](C:/dev/project-library-global/shared-features/shared-f-047/scope.md)
+- SMS is sent and received through the client's own Android phone and number, running the SMSGate app in its cloud server mode. The Owner enters the SMSGate details in the wizard; Mybizz-FDA registers its webhook.
+- SMSGate's end-to-end message encryption and signed webhooks are switched on.
+- Mybizz-FDA checks the phone's health every 15 minutes.
 
 ### f-048 Enquiry handling
-- [[[default:shared-features/shared-f-048/scope]]](C:/dev/project-library-global/shared-features/shared-f-048/scope.md)
+- WhatsApp, SMS and webchat messages arriving in a quick burst are combined into one enquiry after a short wait (12 seconds).
+- Duplicate deliveries are ignored.
+- The customer is matched to an existing contact by email or normalised phone number, or a new contact is created.
+- The AI classifies the enquiry (new lead, existing client, supplier, spam, unsupported), extracts the details and drafts a reply in the language the customer wrote in when that is English, French, German, Spanish or Italian, and in English otherwise.
+- Urgent or high-value enquiries notify the assigned team member and the Owner.
+- The reply goes back on the channel the enquiry came in on.
 
 ### f-049 Approval modes and action queue
-- [[[default:shared-features/shared-f-049/scope]]](C:/dev/project-library-global/shared-features/shared-f-049/scope.md)
+- Three modes: draft only (a team member sends); approve before send (default; one-click approval); autonomous for selected low-risk actions (acknowledgements, booking confirmations and reminders), with Hard Rule 3 always in force.
+- The action queue is the main screen: "the things that need you today", with approve, edit and send, reject with a reason, dismiss and snooze.
+- Every item records who approved, edited, rejected or sent it (Hard Rule 6).
 
 ### f-016 Contacts and leads
-- [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md)
-- Mybizz-FDA's adaptation: [[[mb-1-fda-project-library:features/mb-1-fda-f-016-a/scope]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/features/mb-1-fda-f-016-a/scope.md)
+- Contact: name, email and/or phone (at least one), company, source channel, tags, consent and do-not-contact status.
+- Lead: contact, service interest, urgency, summary, assigned team member, next action and its date.
+- Fixed stages: New enquiry → Responded → Meeting booked → Proposal/quote → Won → Lost / not a fit, plus Stalled after the final follow-up. Stages are not customisable; tags are.
+- Notes and a full communications log on every customer, across every channel.
 
 ### f-031 Booking
-- [[[default:shared-features/shared-f-031/scope]]](C:/dev/project-library-global/shared-features/shared-f-031/scope.md)
+- The one Mybizz booking engine, on Mybizz-FDA's own tables, in its meetings-only form: meeting types with durations and buffers, working hours and exceptions for each team member, and bookings.
+- Each team member may connect the team member's own Google Calendar; the busy times of that calendar are taken out of the free times, and each booking is written to it.
+- The Owner sets working hours, meeting types, durations, buffers and booking links, for each team member and for the company.
+- A customer assigned to a team member is offered that team member's free times.
+- A customer not yet assigned is offered the company's free times across the team members who deliver the service; the team member who is booked becomes the assigned team member.
+- Free times are calculated in the client's own time zone; the customer's choice is booked by booking logic, never by the AI.
+- Meetings can recur weekly, every two weeks or monthly.
+- Confirmation, reminder, reschedule and cancellation are handled, and the lead stage updates with them.
 
 ### f-021 One-to-one follow-up
-- [[[default:shared-features/shared-f-021/scope]]](C:/dev/project-library-global/shared-features/shared-f-021/scope.md)
+- When a customer has not replied after the Owner's set delay, a short, non-pushy follow-up goes on the same conversation.
+- Follow-ups stop on any reply, on opt-out, or after the set number of attempts; the lead then becomes Stalled.
+- Post-meeting follow-up drafts are created for the assigned team member.
 
 ### f-022 AI with the client's own key
-- [[[default:shared-features/shared-f-022/scope]]](C:/dev/project-library-global/shared-features/shared-f-022/scope.md)
+- The one Mybizz AI layer. Mybizz-FDA, an AI solution, runs it on the client's own OpenRouter key (BYOK), held in the client's Vault; platform applications run the same layer on Mybizz's keys. Mybizz does not resell AI for replies.
+- Three presets: Fast, Balanced (default) and Premium.
+- A key test in the wizard, a monthly spending ceiling, and a usage page showing actions, model and estimated spend.
+- When the key fails, the quota runs out or the model keeps failing, Mybizz-FDA falls back to draft-only and tells the Owner.
+- Prompts and AI replies are never logged; only metadata and redacted diagnostics are kept.
+- Voice transcription (f-045) runs on Groq and the spoken voice on Amazon Polly, both paid by Mybizz.
 
 ### f-005 Dashboard
-- [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 ### f-008 Data, backups and history
-- [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 ### f-009 Security and compliance
-- [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 ### f-010 Design system
-- [[[default:shared-features/shared-f-010/scope]]](C:/dev/project-library-global/shared-features/shared-f-010/scope.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 ### f-006 Help, tooltips and in-app guidance
-- [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- The AI (f-048) replies to each customer in the language the customer wrote in when that is English, French, German, Spanish or Italian. A customer who writes in any other language gets a reply in English.
 
 ### f-007 Help button, support tickets and feedback
-- [[[default:shared-features/shared-f-007/scope]]](C:/dev/project-library-global/shared-features/shared-f-007/scope.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 ### f-013 Plan and billing
-- [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 ### f-012 Mybizz management app
-- [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md)
+- One management app (Mgmt) serves every Mybizz business, Mybizz-FDA included.
+- It creates, updates, suspends and removes Mybizz-FDA client instances, receives Paddle notifications, and shows each client's health (channels, backups, errors).
+- It holds only basic contact details of each client, the client's Paddle references, the subscription status and a minimal billing log. Paddle holds all payment data.
 
 ### f-011.1 Hosting on a shared Mybizz application server
-- [[[default:shared-features/shared-f-011/scope]]](C:/dev/project-library-global/shared-features/shared-f-011/scope.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 ---
 
 ### f-014 Mybizz's own front desk
-- [[[default:shared-features/shared-f-014/scope]]](C:/dev/project-library-global/shared-features/shared-f-014/scope.md)
+- Mybizz runs its own Mybizz-FDA instance as the front desk of mybizz.live. A prospective client tests Mybizz-FDA by sending an enquiry through the mybizz.live web form or webchat and receiving the reply.
 
 ---
 
@@ -277,9 +323,9 @@ The brand name, the messages, the tone of voice, the founder story and the owner
 - **Legal documents of the client:** the client writes its own Privacy Policy and Terms in the Clause Builder (f-026); Mybizz never dictates them. They are published on the instance's public pages and linked beside the web form and in the webchat. The AI line opens every webchat.
 - **Compliance:** UK GDPR and EU GDPR, with Mybizz as processor and the client as controller; UK PECR and equivalent opt-out rules; Meta's WhatsApp Business policies; Google's API user-data policy; encryption in transit and at rest; no client data used to train AI models.
 - **Releases:** every release passes the full test suite in App 1, is released to App 2, and reaches every client instance through the release image.
-- **Support:** [[[default:shared-features/shared-f-007/scope]]](C:/dev/project-library-global/shared-features/shared-f-007/scope.md).
-- **Monitoring:** [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md) and [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-073/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-073/specification.md).
-- **Client exit:** [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-071/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-071/specification.md) sections 1.4 to 1.6; the data the client keeps, [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md).
+- **Support:** self-service first, through tooltips and help videos; then the Help button, which opens a ticket in the Mybizz management app (Mgmt), as in every Mybizz application. Mybizz does not reset clients' second factors.
+- **Monitoring:** channel health every 15 minutes; backup status, AI errors and spending ceilings appear in the client's action queue and in Mgmt; server health alerts reach the developer.
+- **Client exit:** the client exports its data and keeps its R2 account; the instance, database and channel connections are then removed.
 
 ---
 
