@@ -155,8 +155,8 @@ The database limits are held by PostgreSQL on each client's database user; Mgmt 
 ## 5. Provisioning, Registration and Exit (f-003, f-012)
 
 ### 5.1 The provisioning runner
-- A small Python service, the provisioning runner, runs on the application server and connects out to Mgmt through Anvil Uplink. No inbound port is opened for it.
-- The runner exposes only these functions to Mgmt: create instance, release instance, resize container, suspend instance, resume instance, remove instance, update settings, approve domain, run restore drill, and report server health.
+- A small Python service, the provisioning runner, runs on the application server and calls Mgmt over HTTPS with its server's own token. No inbound port is opened for it.
+- The runner carries out only the functions of [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 7.
 - Each function uses fixed commands with checked arguments; the runner never runs free-form commands.
 
 ### 5.2 Registration
