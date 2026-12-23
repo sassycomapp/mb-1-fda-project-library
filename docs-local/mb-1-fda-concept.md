@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-concept"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-cb01f21c"
 ---
 # Mybizz-FDA — Concept
@@ -91,20 +91,20 @@ These rules hold in every feature, every screen and every line of code. No setti
 
 ## 6. The Product — Feature Set
 
-Each feature carries its number in the suite feature register (`project-library-global/project-suite-scope/mybizz-feature-register.md`). A shared feature is designed once in `project-library-global`; Mybizz-FDA uses the parts the register gives it. The front desk features (f-043 to f-049) are shared features, used by every Mybizz product; this section describes them as Mybizz-FDA uses them. A project feature belongs to Mybizz-FDA alone. The same number is used in every later Mybizz-FDA document.
+Each feature carries its number in the suite feature register (`project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md`). A shared feature is designed once in `project-library-global`; Mybizz-FDA uses the parts the register gives it. The front desk features (f-043 to f-049) are shared features, used by every Mybizz product; this section describes them as Mybizz-FDA uses them. A project feature belongs to Mybizz-FDA alone. The same number is used in every later Mybizz-FDA document.
 
 ### f-001 Accounts, roles and sign-in
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 ### f-002 The Vault
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 ### f-003 Registration, onboarding and setup wizard
 - A guided wizard of no more than 15 minutes turns the Owner's answers into a working front desk.
-- A shared feature, designed once for every product that uses it; its home, and the `mb-1-fda` steps, are in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md) and [[[default:shared-features/shared-f-003/specification]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md) section 1.4.
+- A shared feature, designed once for every product that uses it; its home, and the `mb-1-fda` steps, are in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md) and [[[default:shared-features/shared-f-003/specification]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md) section 1.4.
 
 ### f-004 Settings hub and business profile
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 ### f-043 Business profile, knowledge and saved replies
 - Business description, audience, tone (warm, formal, concise or technical), signature and prohibited claims.
@@ -189,26 +189,26 @@ Each feature carries its number in the suite feature register (`project-library-
 - Voice transcription (f-045) runs on Groq and the spoken voice on Amazon Polly, both paid by Mybizz.
 
 ### f-005 Dashboard
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 ### f-008 Data, backups and history
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 ### f-009 Security and compliance
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 ### f-010 Design system
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 ### f-006 Help, tooltips and in-app guidance
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 - The AI (f-048) replies to each customer in the language the customer wrote in when that is English, French, German, Spanish or Italian. A customer who writes in any other language gets a reply in English.
 
 ### f-007 Help button, support tickets and feedback
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 ### f-013 Plan and billing
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 ### f-012 Mybizz management app
 - One management app (Mgmt) serves every Mybizz business, Mybizz-FDA included.
@@ -216,7 +216,7 @@ Each feature carries its number in the suite feature register (`project-library-
 - It holds only basic contact details of each client, the client's Paddle references, the subscription status and a minimal billing log. Paddle holds all payment data.
 
 ### f-011.1 Hosting on a shared Mybizz application server
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 ---
 
@@ -334,7 +334,7 @@ The brand name, the messages, the tone of voice, the founder story and the owner
 - Mybizz-FDA enters PDLF at Step 3, new application with context. Its context is the existing material in `mb-1-fda-project-library`, read as intent.
 - PDLF Step 11 moves the context into the project library's standard structure; Step 12 designs from this concept and the rest of the context.
 - The context is this concept, `mb-1-fda-architecture-reference.md` (for the agent; the technical standard), `mb-1-fda-architecture-explainer.md` (for the developer), `authoritative-schema.md`, `DESIGN.md` and `legal-policies.md`. PDLF adds user flows, screen requirements, specifications, ADRs and policies as the Mybizz project library structure requires.
-- Every feature number of this concept, from the suite feature register, `project-library-global/project-suite-scope/mybizz-feature-register.md`, appears in both architecture documents.
+- Every feature number of this concept, from the suite feature register, `project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md`, appears in both architecture documents.
 - Code files never carry front matter; documents carry `title`, `doc-id` and `updated`.
 
 ---

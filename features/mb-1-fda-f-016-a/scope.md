@@ -1,11 +1,11 @@
 ---
 title: "mb-1-fda-f-016-a-scope"
-updated: "2026-12-18"
+updated: "2026-12-23"
 doc-id: "mb-37779dc8"
 ---
 # mb-1-fda-f-016-a — Scope
 
-Mybizz-FDA's adaptation of [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md) f-016, whose design is in `project-library-global/shared-features/shared-f-016/`.
+Mybizz-FDA's adaptation of [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md) f-016, whose design is in `project-library-global/shared-features/shared-f-016/`.
 
 ## Rules
 

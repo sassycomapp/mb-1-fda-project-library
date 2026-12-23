@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-architecture-reference"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-ff6bca53"
 ---
 # Mybizz-FDA — Architecture Reference
@@ -9,7 +9,7 @@ doc-id: "mb-ff6bca53"
 
 This document is the build standard for the architecture of Mybizz-FDA. Agents build from this document. Where `mb-1-fda-concept.md` or `mb-1-fda-architecture-explainer.md` differs from this document on a technical fact, this document is correct. Where this document differs from `mb-1-fda-concept.md` on intent (what the product does, for whom, under which rules), the concept is correct and this document is corrected.
 
-Every feature carries the number and name it has in `mb-1-fda-concept.md` section 6, the numbers of the suite feature register, `project-library-global/project-suite-scope/mybizz-feature-register.md`. Detail that has its own home is linked, not repeated:
+Every feature carries the number and name it has in `mb-1-fda-concept.md` section 6, the numbers of the suite feature register, `project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md`. Detail that has its own home is linked, not repeated:
 
 | Subject | Home |
 |---|---|
