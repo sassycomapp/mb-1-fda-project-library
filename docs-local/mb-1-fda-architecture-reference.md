@@ -95,7 +95,8 @@ Scheduled tasks, in addition to those every App 3 holds:
 |---|---|---|
 | Device check: a stale SMS phone raises a high-priority action-queue item | Every 15 minutes | f-047 |
 | Lead follow-up: drafts the follow-up of each lead due one, under the approval mode | Every hour | f-021 |
-| Booking reminders: email at 24 hours and 1 hour before each confirmed booking | Every 15 minutes | f-031 |
+| Booking reminders: email, and the front desk channel the booking came from, at 24 hours and 1 hour before each confirmed booking | Every 15 minutes | f-031 |
+| Calendar watches: `renew_calendar_watches` renews each team member's Google Calendar watch | Daily | f-031 |
 
 ---
 
@@ -135,7 +136,7 @@ Scheduled tasks, in addition to those every App 3 holds:
 | Idle open transaction | 120 seconds | Session ended |
 | Database size | Warning at 1 GiB; limit 2 GiB | Imports pause; developer notified |
 | Container memory | Warning at 80% of 1 GiB; limit 2 GiB | Mgmt raises to 2 GiB; developer notified above that |
-| Outbound messages, every channel | Hard hourly limit per channel (section 12, f-048) | Further sends refused and queued for the next hour |
+| Outbound messages, every channel | Hard hourly limit per channel (f-048 rule 10) | Further sends refused; each reply stays approved, with the reason |
 | Data transfer | Warning at 150 GB a month; limit 500 GB | Client and developer notified |
 
 The database limits are held by PostgreSQL on each client's database user; Mgmt measures the rest.
@@ -160,8 +161,8 @@ The database limits are held by PostgreSQL on each client's database user; Mgmt 
 - Each function uses fixed commands with checked arguments; the runner never runs free-form commands.
 
 ### 5.2 Registration
-1. The client registers on mybizz.live and pays through Paddle checkout. Mgmt creates the client record.
-2. As part of registration, the client opens a free Cloudflare account in the client's own name, switches R2 on and invites Mybizz's Cloudflare user as a member with access to R2 only.
+1. The client registers on mybizz.live. As part of registration, the client opens a free Cloudflare account in the client's own name, switches R2 on and invites Mybizz's Cloudflare user as a member with access to R2 only.
+2. The client then pays through Paddle checkout. Mgmt creates the client record.
 3. Mgmt's New client action, through the runner, creates the client's database and database user, the instance's `encryption_key` and Bearer token, and the container `[client-name]-fda`; the App Server builds the client's tables.
 4. Mgmt accepts the Cloudflare invitation, creates the client's R2 bucket and a token for that bucket only, creates the client's Amazon SES inbound address, and writes every key into the client's settings file as platform credentials (f-002).
 5. Mgmt creates the Owner's user and sends the Owner the sign-in link. The Owner completes the setup wizard in the instance (f-003).
@@ -227,7 +228,7 @@ The three-tier module pattern (forms, client modules, server modules, pure logic
 
 - The startup form, `auth.LoginForm`, applies the saved palette and mode, then routes: no signed-in user → sign-in; signed-in user with setup incomplete → setup wizard (Owner only; other roles see a "setup in progress" page); otherwise → action queue.
 - Anvil Users service: email and password, two-factor authentication required for every team member, the Owner on FIDO2 ([[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md)).
-- New sign-ups are off; users are created by Mgmt (the Owner) or by the Owner (other team members).
+- New sign-ups are off; users are created by Mgmt (the Owner) or by the Owner or a Manager (other team members, f-001 rule 16).
 
 ---
 
@@ -240,7 +241,7 @@ The three-tier module pattern (forms, client modules, server modules, pure logic
 
 ## 12. Feature Architecture
 
-The specifications of Mybizz-FDA's own features, f-043 to f-049, are in their feature folders, `features/mb-1-fda-f-nnn/specification.md`.
+The front desk features, f-043 to f-049, are shared features. Their specifications are in `project-library-global/shared-features/shared-f-nnn/specification.md`.
 
 ### f-001 Accounts, roles and sign-in
 - Designed once in [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md).
@@ -260,7 +261,7 @@ The specifications of Mybizz-FDA's own features, f-043 to f-049, are in their fe
 
 ### f-031 Booking
 - The one Mybizz booking engine (`project-library-global`), in its meetings-only form: `services` (meeting types, durations, `buffer_minutes`), `availability_rules`, `availability_exceptions`, `bookings` and `recurring_series` (recurring meetings: weekly, every two weeks or monthly), with `bookings.lead_id` linking each meeting to its lead.
-- Optional Google Calendar busy-time sync per team member (`calendar_connections`): Google OAuth with the `calendar.events` and `calendar.freebusy` scopes; the refresh token is in the Vault. Busy times are removed from the free times; each booking is written to the calendar (`bookings.google_event_id`); a calendar watch per team member picks up a deleted or moved event and updates the booking and the lead stage.
+- Optional Google Calendar busy-time sync per team member (`calendar_connections`): Google OAuth with the `calendar.events` and `calendar.freebusy` scopes; the refresh token is in the Vault. Busy times are removed from the free times; each booking is written to the calendar (`bookings.google_event_id`); a calendar watch per team member picks up a deleted or moved event and flags the booking for the team member to reschedule or cancel, with a `booking_changed` action-queue item.
 - Free times: the assigned team member's availability, or the union of the availability of every team member who delivers the service when no team member is assigned, minus bookings, busy times and buffers, in the client's time zone.
 - The AI never proposes a time; the server offers the computed times and creates the booking when the customer chooses one.
 

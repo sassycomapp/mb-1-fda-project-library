@@ -13,7 +13,7 @@ doc-id: "mb-cb01f21c"
 
 This document is the concept of Mybizz-FDA (Front Desk Assistant): what the business is, who it serves, what the product does, the rules it never breaks, and the operational, design and architectural parameters it is built within. Every statement in it is a decision.
 
-Every feature of Mybizz-FDA is named and numbered in section 6. The same feature number and name are used in `mb-1-fda-architecture-explainer.md`, which explains how each feature is built, and in `mb-1-fda-architecture-reference.md`, which specifies each feature for the build. Where a technical fact is stated, `mb-1-fda-architecture-reference.md` is the standard.
+Every feature of Mybizz-FDA is named and numbered in section 6. The same feature number and name are used in `mb-1-fda-architecture-reference.md`, which specifies each feature for the build. `mb-1-fda-architecture-explainer.md` explains in plain language how the product is built. Where a technical fact is stated, `mb-1-fda-architecture-reference.md` is the standard.
 
 ---
 
@@ -131,7 +131,7 @@ Each feature carries its number in the suite feature register (`project-library-
 
 ### f-045 Voice in webchat
 - A microphone button in the webchat. The customer speaks; Groq Whisper turns the speech into text; the AI replies; the reply is shown and read aloud.
-- The reply is read aloud in the language of the client's application, in a natural-sounding Amazon Polly voice the client chooses; if Polly does not answer, the browser's own voice reads it in the same language.
+- The reply is read aloud in the customer's language, the language the reply is written in, by a natural-sounding Amazon Polly voice: the client's chosen voice when that is the client's business language, and that language's standard voice otherwise. If Polly does not answer, the browser's own voice reads it in the same language.
 
 ### f-046 WhatsApp channel
 - Meta's official WhatsApp Business Platform (Cloud API).
@@ -150,7 +150,7 @@ Each feature carries its number in the suite feature register (`project-library-
 - WhatsApp, SMS and webchat messages arriving in a quick burst are combined into one enquiry after a short wait (12 seconds).
 - Duplicate deliveries are ignored.
 - The customer is matched to an existing contact by email or normalised phone number, or a new contact is created.
-- The AI classifies the enquiry (new lead, existing client, supplier, spam, unsupported), extracts the details and drafts a reply in the language the customer wrote in when that is English, French, German, Spanish or Italian, and in English otherwise.
+- The AI classifies the enquiry (new lead, existing customer, supplier, spam, unsupported), extracts the details and drafts a reply in the language the customer wrote in when that is English, French, German, Spanish or Italian, and in English otherwise.
 - Urgent or high-value enquiries notify the assigned team member and the Owner.
 - The reply goes back on the channel the enquiry came in on.
 
@@ -185,7 +185,7 @@ Each feature carries its number in the suite feature register (`project-library-
 - The AI helper helps the team set up the front desk: it writes the business profile, service descriptions and FAQs, and explains legal terms in plain language.
 - Three presets: Fast, Balanced (default) and Premium.
 - A key test in the wizard, a monthly spending ceiling, and a usage page showing actions, model and estimated spend.
-- When the key fails, the quota runs out or the model keeps failing, Mybizz-FDA falls back to draft-only and tells the Owner.
+- At the monthly spending ceiling, or when the key fails, the credit runs out or the AI keeps failing, the AI stops. Each enquiry waits in the action queue for a team member to write the reply, and the Owner is told why.
 - Prompts and AI replies are never logged; only metadata and redacted diagnostics are kept.
 - Voice transcription (f-045) runs on Groq and the spoken voice on Amazon Polly, both paid by Mybizz.
 
@@ -204,6 +204,9 @@ Each feature carries its number in the suite feature register (`project-library-
 ### f-006 Help, tooltips and in-app guidance
 - A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 - The AI (f-048) replies to each customer in the language the customer wrote in when that is English, French, German, Spanish or Italian. A customer who writes in any other language gets a reply in English.
+
+### f-026 Clause Builder, legal acknowledgement and consent records
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 ### f-007 Help button, support tickets and feedback
 - A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
@@ -302,7 +305,7 @@ The brand name, the messages, the tone of voice, the founder story and the owner
 | Google Calendar API | Optional busy-time sync for booking | Free |
 | OpenRouter | AI replies, with the client's own key | Client, directly to OpenRouter |
 | Groq | Voice transcription | Mybizz |
-| Amazon Polly | Spoken replies in the client's language | Mybizz |
+| Amazon Polly | Spoken replies in the customer's language | Mybizz |
 | Paddle | Subscription billing | Mybizz (fee per sale) |
 
 ---
@@ -335,7 +338,7 @@ The brand name, the messages, the tone of voice, the founder story and the owner
 - Mybizz-FDA enters PDLF at Step 3, new application with context. Its context is the existing material in `mb-1-fda-project-library`, read as intent.
 - PDLF Step 11 moves the context into the project library's standard structure; Step 12 designs from this concept and the rest of the context.
 - The context is this concept, `mb-1-fda-architecture-reference.md` (for the agent; the technical standard), `mb-1-fda-architecture-explainer.md` (for the developer), `authoritative-schema.md`, `DESIGN.md` and `legal-policies.md`. PDLF adds user flows, screen requirements, specifications, ADRs and policies as the Mybizz project library structure requires.
-- Every feature number of this concept, from the suite feature register, `project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md`, appears in both architecture documents.
+- Every feature number of this concept, from the suite feature register, `project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md`, is used in `mb-1-fda-architecture-reference.md`.
 - Code files never carry front matter; documents carry `title`, `doc-id` and `updated`.
 
 ---
@@ -356,7 +359,7 @@ The brand name, the messages, the tone of voice, the founder story and the owner
 |---|---|
 | A WhatsApp number is banned | Only Meta's official Cloud API is used, one to one only, with opt-out enforced |
 | The AI writes something wrong | Approve before send by default; facts only from the client's own content; nothing overwritten, and every action carries a name |
-| AI costs run away | The client's own key with a monthly ceiling and draft-only fallback |
+| AI costs run away | The client's own key with a monthly ceiling; at the ceiling the AI stops and the team writes the replies |
 | The client's phone is off, so SMS stops | Health check every 15 minutes; a high-priority item in the action queue |
 | Customer data leaks between clients | One instance and one database per client; cross-client access is impossible by design |
 | A Hetzner server fails | The server is rebuilt from the release image with no data lost, because the databases are in Ubicloud; a database failure is taken over by its standby; nightly backups in each client's R2 bucket |

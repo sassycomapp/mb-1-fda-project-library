@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-architecture-explainer"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-ebfd9d25"
 ---
 # Mybizz-FDA — Architecture Explainer
@@ -43,7 +43,7 @@ The client copies run on rented Hetzner servers in the EU.
 
 **Why Hetzner:** Hetzner costs a fraction of managed hosting, which keeps Mybizz-FDA affordable at £45 a month.
 
-**What it takes:** because Mybizz runs these servers itself, the servers update their own security patches, report their health to Mgmt, and are watched by an outside check every minute. Nightly backups of each client's data go to the client's own storage.
+**What it takes:** because Mybizz runs these servers itself, the servers update their own security patches, report their health to Mgmt, and are watched by an outside check every 5 minutes. Nightly backups of each client's data go to the client's own storage.
 
 Mgmt never logs into the servers. A small program on the server, the provisioning runner, reaches out to Mgmt and accepts only a short list of fixed jobs: start a copy, update a copy, resize, suspend, resume, remove, and report health.
 
@@ -62,7 +62,7 @@ Mgmt never logs into the servers. A small program on the server, the provisionin
 3. The copy checks that the message is genuine, ignores duplicates, and waits 12 seconds in case the customer sends several short messages in a row.
 4. If the message says STOP or similar, the customer is marked "do not contact" at once, and nothing else happens.
 5. The copy finds or creates the customer, then asks the AI to classify the enquiry and draft a reply, using only the client's own business profile, services, FAQs, saved replies and free calendar times.
-6. The copy checks every part of the AI's answer. Then, under the client's approval mode, the draft either waits in the action queue for a team member or, for simple acknowledgements, goes out by itself.
+6. The copy checks every part of the AI's answer. Then, under the client's approval mode, the draft waits in the action queue for a team member. When the client allows it, the client's own approved acknowledgement goes out at once, while the draft waits.
 7. The reply goes back on the channel the enquiry came in on, and the name of whoever approved it is recorded.
 
 **Why the AI only proposes:** the AI can be wrong. The application checks everything, the calendar decides free times, and a person approves anything that matters.
@@ -74,7 +74,7 @@ Mgmt never logs into the servers. A small program on the server, the provisionin
 - **Email by forwarding:** reading a client's Gmail directly would require Google's yearly paid security audit. Forwarding works with every mail provider and needs no audit. A client with its own domain sends replies from its own address; a client with only a free address sends from a Mybizz-FDA address, with replies coming back to the client's inbox.
 - **WhatsApp:** Meta's official service. Mybizz signs up as a Meta Tech Provider once, and each client then connects its number in a few minutes. WhatsApp is built from the start and stays switched off until Mybizz-Live Ltd is registered and verified by Meta.
 - **SMS:** the client's own phone and number send and receive, so there is no SMS provider charge. The phone is checked every 15 minutes.
-- **Website chat with voice:** a customer can speak into the chat. Groq turns the speech into text, the AI replies, and Amazon Polly reads the reply aloud in the language of the client's application, in a natural voice the client chooses. No real person's voice is ever copied.
+- **Website chat with voice:** a customer can speak into the chat. Groq turns the speech into text, the AI replies, and Amazon Polly reads the reply aloud in the customer's language, in the client's chosen voice when that is the client's business language, and in that language's standard voice otherwise. No real person's voice is ever copied.
 
 ---
 
@@ -88,7 +88,7 @@ Bookings run on the one Mybizz booking engine, on the instance's own tables, as 
 
 ## 7. AI and Its Costs
 
-- Replies run through the one Mybizz AI layer on the client's own OpenRouter key, held in the client's Vault; platform applications run the same layer on Mybizz's keys. The client sets a monthly ceiling; when the ceiling is reached, Mybizz-FDA stops sending by itself and only drafts.
+- Replies run through the one Mybizz AI layer on the client's own OpenRouter key, held in the client's Vault; platform applications run the same layer on Mybizz's keys. The client sets a monthly ceiling; when the ceiling is reached, the AI stops, and each enquiry waits for a team member to write the reply.
 - Voice uses Mybizz's own Groq key, because voice costs very little.
 - No prompt and no AI reply is ever written to a log.
 
