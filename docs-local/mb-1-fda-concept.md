@@ -182,6 +182,7 @@ Each feature carries its number in the suite feature register (`project-library-
 
 ### f-022 AI with the client's own key
 - The one Mybizz AI layer. Mybizz-FDA, an AI solution, runs it on the client's own OpenRouter key (BYOK), held in the client's Vault; platform applications run the same layer on Mybizz's keys. Mybizz does not resell AI for replies.
+- The AI helper helps the team set up the front desk: it writes the business profile, service descriptions and FAQs, and explains legal terms in plain language.
 - Three presets: Fast, Balanced (default) and Premium.
 - A key test in the wizard, a monthly spending ceiling, and a usage page showing actions, model and estimated spend.
 - When the key fails, the quota runs out or the model keeps failing, Mybizz-FDA falls back to draft-only and tells the Owner.

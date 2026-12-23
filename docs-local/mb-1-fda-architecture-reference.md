@@ -268,7 +268,7 @@ The specifications of Mybizz-FDA's own features, f-043 to f-049, are in their fe
 - Designed in [[[default:shared-features/shared-f-021/scope]]](C:/dev/project-library-global/shared-features/shared-f-021/scope.md); Mybizz-FDA uses the follow-up (f-021.1).
 
 ### f-022 AI with the client's own key
-- Designed in [[[default:shared-features/shared-f-022/scope]]](C:/dev/project-library-global/shared-features/shared-f-022/scope.md); Mybizz-FDA uses f-022.2.
+- Designed in [[[default:shared-features/shared-f-022/scope]]](C:/dev/project-library-global/shared-features/shared-f-022/scope.md); Mybizz-FDA uses f-022.2 to f-022.10 and f-022.15 (decision 47).
 
 ### f-005 Dashboard
 - Designed in [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md); the `mb-1-fda` cards, alerts and views are in its specification, sections 1.2 to 1.4.
@@ -304,7 +304,7 @@ The specifications of Mybizz-FDA's own features, f-043 to f-049, are in their fe
 | SMS | SMSGate cloud server mode with the client's Android phone |
 | Calendar | Mybizz booking engine; optional Google Calendar API busy-time sync |
 | AI replies | OpenRouter with the client's own key |
-| Voice | Groq Whisper (speech to text); Amazon Polly in the application's language, with browser SpeechSynthesis in the same language if Polly does not answer (text to speech) |
+| Voice | Groq Whisper (speech to text); Amazon Polly in the language of the reply (f-045), with browser SpeechSynthesis in the same language if Polly does not answer (text to speech) |
 | Storage | Cloudflare R2 in the client's own account |
 | Billing | Paddle, through Mgmt |
 | DNS | Cloudflare (mybizz.live) |
