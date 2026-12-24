@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-architecture-reference"
-updated: "2026-12-23"
+updated: "2026-12-25"
 doc-id: "mb-ff6bca53"
 ---
 # Mybizz-FDA — Architecture Reference
@@ -261,7 +261,7 @@ The front desk features, f-043 to f-049, are shared features. Their specificatio
 
 ### f-031 Booking
 - The one Mybizz booking engine (`project-library-global`), in its meetings-only form: `services` (meeting types, durations, `buffer_minutes`), `availability_rules`, `availability_exceptions`, `bookings` and `recurring_series` (recurring meetings: weekly, every two weeks or monthly), with `bookings.lead_id` linking each meeting to its lead.
-- Optional Google Calendar busy-time sync per team member (`calendar_connections`): Google OAuth with the `calendar.events` and `calendar.freebusy` scopes; the refresh token is in the Vault. Busy times are removed from the free times; each booking is written to the calendar (`bookings.google_event_id`); a calendar watch per team member picks up a deleted or moved event and flags the booking for the team member to reschedule or cancel, with a `booking_changed` action-queue item.
+- Optional Google Calendar busy-time sync per team member (`calendar_connections`): Google OAuth with the `calendar.app.created` and `calendar.freebusy` scopes; the refresh token is in the Vault. Busy times are removed from the free times; each booking is written to a "Mybizz bookings" calendar (`bookings.google_event_id`); a calendar watch per team member picks up a deleted or moved event and flags the booking for the team member to reschedule or cancel, with a `booking_changed` action-queue item.
 - Free times: the assigned team member's availability, or the union of the availability of every team member who delivers the service when no team member is assigned, minus bookings, busy times and buffers, in the client's time zone.
 - The AI never proposes a time; the server offers the computed times and creates the booking when the customer chooses one.
 

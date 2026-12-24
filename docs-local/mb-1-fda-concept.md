@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-concept"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-cb01f21c"
 ---
 # Mybizz-FDA — Concept
@@ -167,7 +167,7 @@ Each feature carries its number in the suite feature register (`project-library-
 
 ### f-031 Booking
 - The one Mybizz booking engine, on Mybizz-FDA's own tables, in its meetings-only form: meeting types with durations and buffers, working hours and exceptions for each team member, and bookings.
-- Each team member may connect the team member's own Google Calendar; the busy times of that calendar are taken out of the free times, and each booking is written to it.
+- Each team member may connect the team member's own Google Calendar; the busy times of that calendar are taken out of the free times, and each booking is written to a "Mybizz bookings" calendar made in that Google account.
 - The Owner sets working hours, meeting types, durations, buffers and booking links, for each team member and for the company.
 - A customer assigned to a team member is offered that team member's free times.
 - A customer not yet assigned is offered the company's free times across the team members who deliver the service; the team member who is booked becomes the assigned team member.
