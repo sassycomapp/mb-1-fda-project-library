@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-concept"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-cb01f21c"
 ---
 # Mybizz-FDA — Concept
@@ -77,7 +77,7 @@ These rules hold in every feature, every screen and every line of code. No setti
 1. **One to one only.** Mybizz-FDA never sends marketing campaigns, cold outreach or bulk messages on any channel. Every outbound message answers or follows up one customer's own conversation. Sending to a list is impossible by design, and hard hourly sending limits apply to every channel.
 2. **No payments.** Mybizz-FDA never takes payments, creates payment links, or asks for or stores card, bank or other financial details of a customer.
 3. **Approve before send by default.** A new client starts in approve-before-send mode. The AI never sends prices beyond the client's approved "from" prices, proposals, contracts, commitments or sensitive replies without a team member's approval, in any mode.
-4. **Opt-out is immediate.** When a customer replies STOP, UNSUBSCRIBE or an equivalent on any channel, or a team member marks the customer "do not contact", every automated message to that customer stops at once and the customer receives nothing further.
+4. **Opt-out is immediate.** When a customer replies STOP, UNSUBSCRIBE or an equivalent on any channel, or a team member marks the customer "do not contact", every automated message to that customer stops at once; the customer receives one confirmation and nothing further.
 5. **Nothing is overwritten.** An inbound message, an AI draft, a team member's edit and a sent message are each stored as a separate record. Nothing that was received or approved is ever changed.
 6. **Every action has a name on it.** Every approval, edit, send, booking and change records the team member who made it, or records that the AI or the system made it.
 7. **The model proposes; the application decides.** The AI suggests a classification, extracted details and a draft. Application code validates every field. Calendar logic, not the AI, decides which times are free and creates the booking.

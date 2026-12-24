@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-architecture-explainer"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-ebfd9d25"
 ---
 # Mybizz-FDA — Architecture Explainer
@@ -60,7 +60,7 @@ Mgmt never logs into the servers. A small program on the server, the provisionin
    - **WhatsApp:** Meta delivers each client's WhatsApp messages to Mybizz's relay, which checks them and passes them straight to that client's copy, keeping nothing.
    - **SMS:** the client's own Android phone, running the SMSGate app, passes each SMS to the copy.
 3. The copy checks that the message is genuine, ignores duplicates, and waits 12 seconds in case the customer sends several short messages in a row.
-4. If the message says STOP or similar, the customer is marked "do not contact" at once, and nothing else happens.
+4. If the message says STOP or similar, the customer is marked "do not contact" at once. One message confirms this, and nothing else happens.
 5. The copy finds or creates the customer, then asks the AI to classify the enquiry and draft a reply, using only the client's own business profile, services, FAQs, saved replies and free calendar times.
 6. The copy checks every part of the AI's answer. Then, under the client's approval mode, the draft waits in the action queue for a team member. When the client allows it, the client's own approved acknowledgement goes out at once, while the draft waits.
 7. The reply goes back on the channel the enquiry came in on, and the name of whoever approved it is recorded.
