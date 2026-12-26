@@ -13,7 +13,7 @@ Every feature carries the number and name it has in `mb-1-fda-concept.md` sectio
 
 | Subject | Home |
 |---|---|
-| Data tables and fields | `authoritative-schema.md` |
+| Data tables and fields | [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md) (suite rules); each feature's `schema.md` |
 | Brand and visual identity | `mybizz-brand-profile.md` (brand, in `data-mybizz-mgt/marketing`); `DESIGN.md` (look); palette colour values in `m3-custom-theme` |
 | Legal texts shown to customers | `legal-policies.md` |
 | Mybizz's legal texts accepted by clients | [[[data-mybizz-mgt:business/mybizz-fda/fda-legal-policies]]](C:/data-mybizz-mgt/business/mybizz-fda/fda-legal-policies.md) |
@@ -126,7 +126,7 @@ Scheduled tasks, in addition to those every App 3 holds:
 - One Docker container per client from the release image, named `[client-name]-fda`, started with the client's database address, the instance's `encryption_key` and its origin `https://[client-name].fda.mybizz.live`.
 - Memory: 1 GiB to start; Mgmt raises a container to 2 GiB above 80% memory use and messages the developer. Mgmt never reduces a size.
 - Caddy, the reverse proxy on each application server, gives every instance its HTTPS certificate automatically and routes `[client-name].fda.mybizz.live` to the client's container.
-- DNS: at New client, Mgmt writes the client's own record, `[client-name].fda.mybizz.live`, in Cloudflare, pointing to the application server that holds the client's container, and approves that name on the server's runner, so Caddy obtains its certificate. A client moved to another server has its record rewritten by Mgmt.
+- DNS: at New client, Mgmt writes the client's own record, `[client-name].fda.mybizz.live`, in Cloudflare, proxied through Cloudflare's web firewall, pointing to the application server that holds the client's container, and approves that name on the server's runner, so Caddy obtains its certificate. A client moved to another server has its record rewritten by Mgmt.
 
 ### 4.3 Capacity and fair use
 | Resource | Limit per client | Action at the limit |
@@ -149,7 +149,7 @@ The database limits are held by PostgreSQL on each client's database user; Mgmt 
 ### 4.5 Backups and restore
 - Each night each client instance copies its data to the client's own R2 bucket, where each copy is locked for its retention period ([[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md) rules 3 to 5).
 - Ubicloud backs up the database service continuously, kept 7 days with restore to any minute; Hetzner server backups cover the application servers.
-- Each month the test client instance restores one client backup into a scratch database, checks the row counts against the source and drops the scratch database.
+- Each month one client backup is restored into a scratch instance on that client's own server, its row counts are checked against the source and the scratch instance is removed ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 9).
 
 ---
 
@@ -188,12 +188,16 @@ On cancellation, or on day 37 of non-payment, Mgmt closes the instance, exports 
 
 ```
 client_code/
+  auth/         vault/        data/         help/         billing/
+  policies/
   layouts/      shared/       components/   dashboard/
   queue/        inbox/        contacts/     bookings/
   followups/    knowledge/    settings/     onboarding/
   webchat/
 
 server_code/
+  server_vault/      server_data/       server_help/       server_billing/
+  server_policies/
   server_shared/     server_auth/       server_channels/   server_pipeline/
   server_contacts/   server_bookings/   server_followups/  server_knowledge/
   server_ai/         server_storage/    server_dashboard/  server_settings/
@@ -220,7 +224,7 @@ The three-tier module pattern (forms, client modules, server modules, pure logic
 
 - Team members use the `m3` `NavigationRailLayout` on wide screens and `NavigationDrawerLayout` on narrow screens, with `NavigationLink` items: Action queue (home), Inbox, Contacts, Bookings, Follow-ups, Knowledge, Dashboard, Settings.
 - Every page carries the Mybizz always-available controls (f-006).
-- Customers never see the app; they see only the web form and the chat bubble on the client's website (section 11).
+- Customers never see the team app. They see the web form and chat bubble on the client's website (section 11) and the instance's public pages: Privacy Policy, Terms, booking (`/book`, `/book/{team member}`), manage-booking and holding pages.
 
 ---
 

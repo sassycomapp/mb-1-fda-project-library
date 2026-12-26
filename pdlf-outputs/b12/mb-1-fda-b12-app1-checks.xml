@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="mb-1-fda-b12-app1" tests="5" failures="0">
+  <testcase classname="b12" name="PR-01"><system-out>Ledger: rows of Steps 03 and 11 are complete; Step 12 has no gate before it</system-out></testcase>
+  <testcase classname="b12" name="DC-01"><system-out>design-doc.md section 13: every criterion has metric, threshold and method</system-out></testcase>
+  <testcase classname="b12" name="DC-02"><system-out>design-doc.md sections 1-15 in order; section 6 platform facts; 7 the 14 aspects; 14 features marked common or trade with homes and 14.0 project rules; 15 sources</system-out></testcase>
+  <testcase classname="b12" name="PR-04"><system-out>mb-sentinel-review Step 12, Medium: clear; triage_findings sentinel-12-app1</system-out></testcase>
+  <testcase classname="b12" name="PR-06"><system-out>mb-1-fda-b12-app1-gitleaks.json: no leaks found</system-out></testcase>
+</testsuite>

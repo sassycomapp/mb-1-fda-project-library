@@ -12,11 +12,11 @@ Where this project stands in PDLF. It is made from the PDLF ledger every time a 
 
 **Mybizz-FDA: 0 of 8 planned stops passed, plus the ticket groups, not set yet**
 
-**Now:** Between two steps. Step 12, Office hours, is next.
+**Now:** Step 12, Office hours.
 
 **Next stop:** after Step 16: David approves the data design.
 
-**Waiting for David:** nothing.
+**Waiting for David:** Step 12: Step 12 questions Q1 to Q4 and approval of [[[mb-1-fda-project-library:docs-local/design/app1/design-doc]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/design-doc.md).
 
 Steps 47 and 48 run in App 3's own run, and Step 49 in Mgmt's.
 
@@ -35,7 +35,7 @@ Steps 47 and 48 run in App 3's own run, and Step 49 in Mgmt's.
 | 10 | Update to Mgmt | Not required |  |
 |  | **Phase B — Discover and Define** | **WIP** |  |
 | 11 | Init | Run Completed | Build Complete (with open issues: 1) |
-| 12 | Office hours | Not started |  |
+| 12 | Office hours | WIP (waiting for David) |  |
 | 14 | CEO review | Not started |  |
 | 15 | Engineering review | Not started |  |
 | 16 | Domain modeling (Gate) | Not started |  |

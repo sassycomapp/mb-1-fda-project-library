@@ -1,0 +1,32 @@
+---
+title: "design-corrections"
+updated: "2026-12-26"
+doc-id: "mb-8aca6e02"
+---
+# Corrections to documents, from Step 12
+
+The decisions D1 to D28 of `docs-local/design/app1/design-doc.md` section 14.11, and the smaller items below, change documents outside this project library.
+
+- **Why it waits:** the documents are in other repositories, which David puts in place; no design step depends on the change, because the design doc records each decision.
+- **What releases it:** the planned stop at Step 16.
+
+| Document | Change |
+|---|---|
+| `shared-f-018`, `mb-5-mgmt-f-071` | D1, D2, D24 |
+| `shared-f-003`, `shared-f-004` | D1, D5, D9; `front_desk_high_value` (D3) |
+| `shared-f-001`, `shared-f-005` | D4 |
+| `shared-f-008`, its ADR, `spec-client-activation-runbook` | D6, D8 |
+| `shared-f-012`, `mb-5-mgmt-f-073` | D21 |
+| `shared-f-013` | D25; client-billing ADR wording on price and annual plan |
+| `shared-f-014` | parts table; own instance is an `own` client; privacy link wording |
+| `shared-f-016`, `shared-f-020` | D18, D19 |
+| `shared-f-021` | D19; parts table |
+| `shared-f-022` | D22, D23 |
+| `shared-f-026` | D17 |
+| `shared-f-031`, `shared-f-049` | D13, D15, D16 |
+| `shared-f-048` | D12 |
+| `spec-client-instance-hosting` | D20 |
+| `adr-tiers-model` | "Trial" row: Mybizz-FDA is tried on Mybizz's own front desk |
+| Feature register, `mb-5-mgmt` column | f-003.1 is built by Mgmt |
+| `mb-5-mgmt-f-080` | a reminder at 24 hours for affected clients not yet told of a breach |
+| `data-mybizz-mgt`, `fda-legal-policies.md` | D28 |
