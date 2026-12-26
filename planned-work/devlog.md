@@ -16,7 +16,7 @@ Where this project stands in PDLF. It is made from the PDLF ledger every time a 
 
 **Next stop:** after Step 16: David approves the data design.
 
-**Waiting for David:** nothing.
+**Waiting for David:** Step 11: run ts_local.sh init for App 1, and allow pypi.org and mb-1-fda-app1.mybizz.live. Done: route B items 9 to 14, 30, 32, refiling 42 to 47, items 37 to 40. Model rule from David: Sonnet wherever it can do the job.
 
 Steps 47 and 48 run in App 3's own run, and Step 49 in Mgmt's.
 
@@ -34,7 +34,7 @@ Steps 47 and 48 run in App 3's own run, and Step 49 in Mgmt's.
 | 9 | Feature for Mgmt | Not required |  |
 | 10 | Update to Mgmt | Not required |  |
 |  | **Phase B — Discover and Define** | **WIP** |  |
-| 11 | Init | WIP |  |
+| 11 | Init | WIP (waiting for David) |  |
 | 12 | Office hours | Not started |  |
 | 14 | CEO review | Not started |  |
 | 15 | Engineering review | Not started |  |
