@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-architecture-reference"
-updated: "2026-12-25"
+updated: "2026-12-26"
 doc-id: "mb-ff6bca53"
 ---
 # Mybizz-FDA — Architecture Reference
@@ -179,7 +179,7 @@ On cancellation, or on day 37 of non-payment, Mgmt closes the instance, exports 
 
 - Agents work in the local copy of App 1; the developer pushes to GitHub; Anvil syncs from GitHub.
 - Changes made in the Anvil Designer are pulled into the local copy before any agent edits code.
-- Server functions for a feature are written first; then `mb-form-builder` builds the feature's forms from the approved screen requirements; then the Anvil agent wires the forms to the server functions.
+- Server functions for a feature are written first; then `mb-form-builder` builds the feature's forms from the approved screen requirements; then Claude Code wires the forms to the server functions, and a helper reviews the wiring.
 - This workflow applies to App 1 only (section 2).
 
 ---

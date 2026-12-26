@@ -1,6 +1,6 @@
 ---
 title: "AGENTS"
-updated: "2026-12-23"
+updated: "2026-12-26"
 doc-id: "mb-a0d92845"
 ---
 # AGENTS.md — mb-1-fda project library
@@ -23,11 +23,11 @@ The project has App 1, App 2 and App 3, and is managed by `mb-5-mgmt` (`spec-fiv
 ## Rules
 
 1. **`anvil.yaml` is changed only by the `anvil-yaml` skill.** David then checks the listed changes and resolves the schema in Anvil.
-2. **Code and documents are never mixed.** Documents go here. Code goes in the app folders, and only during building, with David's permission each time.
+2. **Code and documents are never mixed.** Documents go here. Code goes in the app folders, and only during building.
 3. **No application is ever multi-tenant.** One app and one database per client, always.
-4. **The agent never commits or pushes.** David commits the documentation repositories with `commit-all.sh`, and each app folder inside that folder (`projects-learnings.md`, L6). Every PDLF step ends by asking David to run `/mb-close-out`.
+4. **The agent saves only this project's own repositories.** In a PDLF run it saves them with `pdlf-commit.sh`, and in no other way. App 2, release tags and every other commit are David's. A PDLF run closes each step itself and stops for David at its planned stops.
 5. **Search, read, apply.** Search GBrain first, then read the actual file each result points to before applying it.
-6. **Read freely, write with approval.** The agent writes only with David's approval.
+6. **Read freely, write with approval.** The agent writes only with David's approval. In a PDLF run, his `/pdlf-init` is that approval for this project's own folders.
 7. **Nothing secret is committed.** This repository is public. No key, password, token or client data is ever written here.
 8. **Every document goes in its folder.** `README.md` says what belongs in each. A document with no folder goes in `wip\` until it has one.
 9. **A skill's output goes to the skill's own place.** Inside a PDLF step, a copy also goes to `pdlf-outputs\{step}\`. Outside a PDLF step, a skill's report goes to `reports-local\{family}\`.
