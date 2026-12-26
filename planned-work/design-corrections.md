@@ -5,7 +5,7 @@ doc-id: "mb-8aca6e02"
 ---
 # Corrections to documents, from Step 12
 
-The decisions D1 to D28 of `docs-local/design/app1/design-doc.md` section 14.11, and the smaller items below, change documents outside this project library.
+The decisions D1 to D31 of `docs-local/design/app1/design-doc.md` section 14.11, and the smaller items below, change documents outside this project library.
 
 - **Why it waits:** the documents are in other repositories, which David puts in place; no design step depends on the change, because the design doc records each decision.
 - **What releases it:** the planned stop at Step 16.
@@ -24,9 +24,10 @@ The decisions D1 to D28 of `docs-local/design/app1/design-doc.md` section 14.11,
 | `shared-f-022` | D22, D23 |
 | `shared-f-026` | D17 |
 | `shared-f-031`, `shared-f-049` | D13, D15, D16 |
-| `shared-f-048` | D12 |
+| `shared-f-048`, `shared-f-044` | D12, D29, D30 |
+| `shared-f-020`, `shared-f-026`, `shared-f-003` | D30 |
 | `spec-client-instance-hosting` | D20 |
 | `adr-tiers-model` | "Trial" row: Mybizz-FDA is tried on Mybizz's own front desk |
 | Feature register, `mb-5-mgmt` column | f-003.1 is built by Mgmt |
 | `mb-5-mgmt-f-080` | a reminder at 24 hours for affected clients not yet told of a breach |
-| `data-mybizz-mgt`, `fda-legal-policies.md` | D28 |
+| `data-mybizz-mgt`, `fda-legal-policies.md` | D28, D31 |

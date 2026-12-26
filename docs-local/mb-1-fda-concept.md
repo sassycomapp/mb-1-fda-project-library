@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-concept"
-updated: "2026-12-25"
+updated: "2026-12-26"
 doc-id: "mb-cb01f21c"
 ---
 # Mybizz-FDA — Concept
@@ -77,7 +77,7 @@ These rules hold in every feature, every screen and every line of code. No setti
 1. **One to one only.** Mybizz-FDA never sends marketing campaigns, cold outreach or bulk messages on any channel. Every outbound message answers or follows up one customer's own conversation. Sending to a list is impossible by design, and hard hourly sending limits apply to every channel.
 2. **No payments.** Mybizz-FDA never takes payments, creates payment links, or asks for or stores card, bank or other financial details of a customer.
 3. **Approve before send by default.** A new client starts in approve-before-send mode. The AI never sends prices beyond the client's approved "from" prices, proposals, contracts, commitments or sensitive replies without a team member's approval, in any mode.
-4. **Opt-out is immediate.** When a customer replies STOP, UNSUBSCRIBE or an equivalent on any channel, or a team member marks the customer "do not contact", every automated message to that customer stops at once; the customer receives one confirmation and nothing further.
+4. **Opt-out is immediate.** When a customer replies STOP, UNSUBSCRIBE or an equivalent on any channel, or a team member marks the customer "do not contact", every automated message to that customer stops at once. A customer who opts out by SMS or WhatsApp receives one confirmation, one who opts out in webchat sees the confirmation on screen, and nothing further is sent; no email is sent to confirm.
 5. **Nothing is overwritten.** An inbound message, an AI draft, a team member's edit and a sent message are each stored as a separate record. Nothing that was received or approved is ever changed.
 6. **Every action has a name on it.** Every approval, edit, send, booking and change records the team member who made it, or records that the AI or the system made it.
 7. **The model proposes; the application decides.** The AI suggests a classification, extracted details and a draft. Application code validates every field. Calendar logic, not the AI, decides which times are free and creates the booking.
@@ -122,11 +122,11 @@ Each feature carries its number in the suite feature register (`project-library-
 
 ### f-020 Web form channel
 - An enquiry form that the client places on its own website by pasting one line of code once.
-- Spam protection; a link to the client's Privacy Policy beside the form.
+- Spam protection; a link to the client's Privacy Policy beside the form. The form stays off until the client has published a Privacy Policy.
 
 ### f-044 Webchat channel
 - A chat bubble that the client places on every page of its own website by pasting one line of code once.
-- The chat opens with the AI line (Hard Rule 9) and a link to the client's Privacy Policy.
+- The chat opens with the AI line (Hard Rule 9) and a link to the client's Privacy Policy. The chat stays off until the client has published a Privacy Policy.
 - The customer leaves an email address or phone number so the conversation can continue after the visit; the conversation becomes a contact and lead like any other channel.
 
 ### f-045 Voice in webchat
@@ -278,7 +278,7 @@ The brand name, the messages, the tone of voice, the founder story and the owner
 - Client instances run on Hetzner Cloud servers in the EU, each client in its own container running the Anvil App Server at the one version Mybizz pins, with its own PostgreSQL database in Mybizz's Ubicloud managed database service, which has a standby from the first client.
 - Every container runs the same release image, holding App 3, App 2 and the `m3` theme.
 - Mybizz runs the application servers itself, so the design covers operating-system security updates, container restarts, monitoring and alerts, and server rebuilds from the release image. Ubicloud runs the database's updates, failover and continuous backups, and every client's nightly backup is also held in its own R2 bucket.
-- Each instance answers over HTTPS at its own address, `[client-name].fda.mybizz.live`. Mybizz-FDA builds no website for a client; the instance's only public pages are the client's Privacy Policy and Terms, so a client needs no domain for its instance.
+- Each instance answers over HTTPS at its own address, `[client-name].fda.mybizz.live`. Mybizz-FDA builds no website for a client; the instance's only public pages are the client's Privacy Policy and Terms, the booking and manage-booking pages and the holding page, so a client needs no domain for its instance.
 
 ### 10.4 No messaging servers
 - Mybizz-FDA runs no messaging gateway, no queue server and no cache server.

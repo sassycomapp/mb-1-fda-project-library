@@ -104,19 +104,20 @@ The risks of C section 15 stand with their answers. Added (likelihood and impact
 | Ubicloud or Anvil account lost or suspended | Low | High | Rebuild from the clients' R2 copies, up to 24 h loss (spec-deployment §8) |
 | Low price leaves thin margin when a client reaches fair-use caps | Low | Medium | Per-client caps (adr-fair-use-limits) |
 | An email opt-out is missed behind a signature or quoted text | High | High | Decision D12 |
-| A form or chat collects personal data with no privacy notice | Medium | High | Open question Q2 |
+| A form or chat collects personal data with no privacy notice | Low | High | Decision D30 |
+| EU sales without an Article 27 representative | Medium | High | Decide before the first EU sign-up (Q4) |
 | Supplier behaviour not yet confirmed (Amazon SES, OpenRouter "ZDR only") | Medium | Medium | Checked before the first paying client (shared-f-018 and shared-f-022 research, section 3) |
 
 ## 12. Open Questions
 
-Questions for David, each with the recommendation the design follows until he answers; all are settled at Step 12.
+Questions put to David at Step 12, with his answers.
 
 | # | Question | Recommendation | Settled at |
 |---|---|---|---|
-| Q1 | Hard Rule 4 promises one opt-out confirmation on every channel; the shared design confirms on SMS and WhatsApp only | Keep the shared design, confirm on screen in webchat, send no email to a person who asked for none, and correct Hard Rule 4 | 12 |
-| Q2 | May the web form and webchat run before the client publishes a Privacy Policy? | No: both stay off until it is published; the wizard offers the ready clause | 12 |
-| Q3 | From day 7 of non-payment the team area is blocked, so replies needing approval wait although channels run to day 30 | Keep it and say so in Mybizz's terms | 12 |
-| Q4 | Mybizz sells to EU businesses; no document covers an EU GDPR Article 27 representative, which normally costs a fee | Settle before the first EU sign-up is accepted; it does not hold up the build | 12 |
+| Q1 | Hard Rule 4 promises one opt-out confirmation on every channel; the shared design confirms on SMS and WhatsApp only | Answered, agreed: keep the shared design, confirm on screen in webchat, send no email; Hard Rule 4 corrected (D29) | 12 |
+| Q2 | May the web form and webchat run before the client publishes a Privacy Policy? | Answered, agreed: both stay off until it is published; the wizard offers the ready clause (D30) | 12 |
+| Q3 | From day 7 of non-payment the team area is blocked, so replies needing approval wait although channels run to day 30 | Answered, agreed: keep it and say so in Mybizz's terms (D31) | 12 |
+| Q4 | Mybizz sells to EU businesses; no document covers an EU GDPR Article 27 representative, which normally costs a fee | Not decided: David asked what the law requires. EU GDPR Article 27 requires a representative where Article 3(2) applies, unless the processing is only occasional and low risk. Decision due before the first EU sign-up is accepted (`planned-work/eu-representative.md`); it does not hold up the build | 16 |
 
 ## 13. Success Criteria
 
@@ -386,6 +387,9 @@ Technical decisions that close the gaps and conflicts found. Where one changes a
 | D26 | Package set adds `auth` and the server and client modules of Vault, data, help, billing and policy pages to AR 7 |
 | D27 | `authoritative-schema.md` is the suite file in `PLG/docs-platform/`; table detail is in each feature's `schema.md` |
 | D28 | Mybizz-FDA's Data Processing Agreement names Ubicloud (database) and Cloudflare (DNS, proxy and firewall); client records are kept 10 years |
+| D29 | Webchat shows the opt-out confirmation on screen; no confirmation email is sent |
+| D30 | The web form and webchat stay off until the client has published a Privacy Policy |
+| D31 | Mybizz's terms state that replies needing approval wait while the team area is suspended for non-payment |
 
 ## 15. Canonical Sources
 
