@@ -66,16 +66,14 @@ The project has App 1, App 2 and App 3, and is managed by `mb-5-mgmt` (`spec-fiv
 
 ## Agent skills
 
-PDLF Step 11 sets up these skills and writes their files in `docs\agents\`. The rules below apply now.
-
 ### Issue tracker
 
-Tickets are local markdown files in `pdlf-tickets\`.
+Tickets are local markdown files in `pdlf-tickets\`. See `docs\agents\issue-tracker.md`.
 
 ### Triage labels
 
-The five standard labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`.
+The five standard labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs\agents\triage-labels.md`.
 
 ### Domain docs
 
-Single context: the glossary is `docs-local\GLOSSARY.md` and the decisions are in `adr-local\`; a decision about one feature is in that feature's `decisions\`.
+Single context: the glossary is `docs-local\GLOSSARY.md` and the decisions are in `adr-local\`; a decision about one feature is in that feature's `decisions\`. See `docs\agents\domain.md`.
