@@ -16,7 +16,7 @@ Where this project stands in PDLF. It is made from the PDLF ledger every time a 
 
 **Next stop:** after Step 16: David approves the data design.
 
-**Waiting for David:** Step 11: run ts_local.sh init for App 1, and allow pypi.org and mb-1-fda-app1.mybizz.live. Done: route B items 9 to 14, 30, 32, refiling 42 to 47, items 37 to 40. Model rule from David: Sonnet wherever it can do the job.
+**Waiting for David:** Step 11: cso deviation, plotly line, finding b11-app1-01, App 2 ignore-file save, web address allow. Done: items 9-14, 16, 30, 32-36 (PR-09 4 of 4 passed), 37-40, 42-47. Health check run: check 5 passes once App 2 .gitignore is saved. Left: 29 web address, 30 package version, 17 cso, 19 ....
 
 Steps 47 and 48 run in App 3's own run, and Step 49 in Mgmt's.
 
