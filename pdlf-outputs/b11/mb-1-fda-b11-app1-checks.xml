@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="checks" tests="5" failures="0" errors="0">
+  <testcase name="PR-01" classname="pdlf"><system-out>Standard folders all present; refile map (one row) applied; link check all clear.</system-out></testcase>
+  <testcase name="ST-01" classname="pdlf"><system-out>mb-1-fda-b11-app1-validate.json: valid.</system-out></testcase>
+  <testcase name="PR-06" classname="pdlf"><system-out>mb-1-fda-b11-app1-gitleaks.json and scans of all five repositories: no leaks; .env not tracked.</system-out></testcase>
+  <testcase name="PR-04" classname="pdlf"><system-out>Sentinel High: three security-global documents read; finding b11-app1-01 (App 2 push restriction) accepted by David for the build; secrets and .env points clear.</system-out></testcase>
+  <testcase name="PR-02" classname="pdlf"><system-out>Health check: all nine checks PASS after App 2 .gitignore was saved. ALL PASS.</system-out></testcase>
+</testsuite>

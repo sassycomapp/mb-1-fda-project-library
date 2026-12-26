@@ -12,11 +12,11 @@ Where this project stands in PDLF. It is made from the PDLF ledger every time a 
 
 **Mybizz-FDA: 0 of 8 planned stops passed, plus the ticket groups, not set yet**
 
-**Now:** Step 11, Init.
+**Now:** Between two steps. Step 12, Office hours, is next.
 
 **Next stop:** after Step 16: David approves the data design.
 
-**Waiting for David:** Step 11: cso deviation, plotly line, finding b11-app1-01, App 2 ignore-file save, web address allow. Done: items 9-14, 16, 30, 32-36 (PR-09 4 of 4 passed), 37-40, 42-47. Health check run: check 5 passes once App 2 .gitignore is saved. Left: 29 web address, 30 package version, 17 cso, 19 ....
+**Waiting for David:** nothing.
 
 Steps 47 and 48 run in App 3's own run, and Step 49 in Mgmt's.
 
@@ -34,7 +34,7 @@ Steps 47 and 48 run in App 3's own run, and Step 49 in Mgmt's.
 | 9 | Feature for Mgmt | Not required |  |
 | 10 | Update to Mgmt | Not required |  |
 |  | **Phase B — Discover and Define** | **WIP** |  |
-| 11 | Init | WIP (waiting for David) |  |
+| 11 | Init | Run Completed | Build Complete (with open issues: 1) |
 | 12 | Office hours | Not started |  |
 | 14 | CEO review | Not started |  |
 | 15 | Engineering review | Not started |  |
