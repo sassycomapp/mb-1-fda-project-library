@@ -18,7 +18,7 @@ The repository is public. No secret, key or client data is ever committed to it.
 | [[[mb-1-fda-project-library:docs-local/mb-1-fda-architecture-reference]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-architecture-reference.md) | The architecture decisions and facts that govern the build: the build standard |
 | [[[mb-1-fda-project-library:docs-local/mb-1-fda-architecture-explainer]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-architecture-explainer.md) | How Mybizz-FDA is built and why, in plain language |
 | [[[mb-1-fda-project-library:docs-local/design]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/DESIGN.md) | The application's design system: choices only, every value in `m3-custom-theme` |
-| [[[mb-1-fda-project-library:docs-local/legal-policies]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/legal-policies.md) | The legal policies of Mybizz-FDA |
+| [[[mb-1-fda-project-library:legal-local/legal-policies]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/legal-local/legal-policies.md) | The legal policies of Mybizz-FDA |
 
 ## Folders
 

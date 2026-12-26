@@ -1,6 +1,6 @@
 ---
 title: "legal-policies"
-updated: "2026-12-16"
+updated: "2026-12-26"
 doc-id: "mb-52e5ef6a"
 ---
 # Mybizz-FDA — Legal Policies
