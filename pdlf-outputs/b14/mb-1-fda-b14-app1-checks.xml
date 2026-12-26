@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="mb-1-fda-b14-app1" tests="5" failures="0">
+  <testcase classname="b14" name="PR-01"><system-out>Ledger: Step 12 (row 20) is complete for run app1; its receipt records David's approval of the design doc on 2026-12-26</system-out></testcase>
+  <testcase classname="b14" name="DC-03"><system-out>design-doc.md section 21 goals and non-goals; CEO review NOT in scope with a reason for each exclusion; section 16 owner, readers, writers, level, retention; section 17 UK GDPR, client's privacy law, PCI DSS SAQ A not applicable with reason; section 19 exit export; section 20 plan fit</system-out></testcase>
+  <testcase classname="b14" name="DC-01"><system-out>design-doc.md section 18 (SA criteria, each with its test) and section 22: each requirement the review added is one testable need</system-out></testcase>
+  <testcase classname="b14" name="PR-04"><system-out>mb-sentinel-review Step 14, Medium: clear; triage_findings sentinel-14-app1 and sentinel-14-app1-r2 (after D36 changed)</system-out></testcase>
+  <testcase classname="b14" name="PR-06"><system-out>mb-1-fda-b14-app1-gitleaks.json: no leaks found</system-out></testcase>
+</testsuite>

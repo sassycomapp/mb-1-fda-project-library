@@ -12,7 +12,7 @@ Where this project stands in PDLF. It is made from the PDLF ledger every time a 
 
 **Mybizz-FDA: 0 of 8 planned stops passed, plus the ticket groups, not set yet**
 
-**Now:** Between two steps. Step 14, CEO review, is next.
+**Now:** Between two steps. Step 15, Engineering review, is next.
 
 **Next stop:** after Step 16: David approves the data design.
 
@@ -36,7 +36,7 @@ Steps 47 and 48 run in App 3's own run, and Step 49 in Mgmt's.
 |  | **Phase B — Discover and Define** | **WIP** |  |
 | 11 | Init | Run Completed | Build Complete (with open issues: 1) |
 | 12 | Office hours | Run Completed | Build Complete (without open issues) |
-| 14 | CEO review | Not started |  |
+| 14 | CEO review | Run Completed | Build Complete (without open issues) |
 | 15 | Engineering review | Not started |  |
 | 16 | Domain modeling (Gate) | Not started |  |
 | 🛑 | **STOP 1: David approves the data design** | **Next stop** |  |

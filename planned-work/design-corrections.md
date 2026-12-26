@@ -31,3 +31,4 @@ The decisions D1 to D31 of `docs-local/design/app1/design-doc.md` section 14.11,
 | Feature register, `mb-5-mgmt` column | f-003.1 is built by Mgmt |
 | `mb-5-mgmt-f-080` | a reminder at 24 hours for affected clients not yet told of a breach |
 | `data-mybizz-mgt`, `fda-legal-policies.md` | D28, D31 |
+| `shared-f-048`, `shared-f-049` (Step 14) | D32, D33, D34, D35 |

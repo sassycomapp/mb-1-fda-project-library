@@ -390,6 +390,11 @@ Technical decisions that close the gaps and conflicts found. Where one changes a
 | D29 | Webchat shows the opt-out confirmation on screen; no confirmation email is sent |
 | D30 | The web form and webchat stay off until the client has published a Privacy Policy |
 | D31 | Mybizz's terms state that replies needing approval wait while the team area is suspended for non-payment |
+| D32 | Approve, edit-and-send and reject act on a draft inside one transaction and only while its status is `draft`; a second caller is told the reply is already handled, and one reply is sent once. A refused or failed send leaves the queue item open with the reason |
+| D33 | A scheduled task every 5 minutes takes up inbound messages still `received` after 5 minutes (a background task lost to a restart or failure) and processes them once more; a second failure raises an `ai_error` item, so no enquiry waits unseen |
+| D34 | A new inbound message in a conversation with a waiting draft marks that draft `superseded` and drafts one reply covering both |
+| D35 | Every time a reply waits for approval, an email goes at once to the person assigned, else `front_desk_assignee`, else every Owner (f-018 system email). It is never delayed or bundled, holds no enquiry text or customer detail, only a link, and an urgent enquiry's notice counts as it |
+| D36 | Healthcare providers that need medical certification (such as HIPAA, HDS or C5) are not served. Massage, fitness and similar businesses are served. A health detail a customer mentions is handled as Personal data; medical records are banned |
 
 ## 15. Canonical Sources
 
@@ -447,3 +452,389 @@ Read in this step. Project documents, in full: `C`, `AR`, `docs-local/mb-1-fda-a
 - data-mybizz-mgt business\mybizz-fda: business plan, operations plan, legal policies; mybizz-live adr-company-compliance, business-setup (ICO).
 - mb-5-mgmt library: f-080 scope, f-070 rule 7, f-079 ZDR, f-071 DNS (lines).
 - GBrain: two queries; readiness-audit\report-mb-1-fda (READY, no open questions).
+
+## 16. Data Inventory
+
+The client is the controller and Mybizz the processor of everything here, except rows marked "Mybizz". "Team" = Owner, Manager, Admin, Staff. "Own" = only the records f-016 rule 7, f-031 rule 10 and f-049 rule 8 give Staff. "Contact life" = kept until the person is erased (f-009) or the instance is removed. Everything also sits in the client's locked backups (7 daily for 7 days, 4 weekly for 28 days) and, at exit, in the client's bucket. Levels: spec-security-architecture section 4.
+
+| Data (tables) | Owner of the data | Readers | Writers | Level | Retention |
+|---|---|---|---|---|---|
+| Team accounts (`users`) | Client | Owner, Manager; each user own | Server (f-001) | Personal; sign-in secrets Restricted (held by Anvil, read by no role) | Deactivated, never deleted; erased on request |
+| Audit trail (`activity_log`) | Client | Owner | Server only; no role changes it | Personal | 30 days in table, 2 years in all |
+| Client's keys and Vault codes (`vault`, `vault_codes`) | Client | Server; values never shown again | Owner; server | Restricted | Until replaced or deleted |
+| Platform credentials (instance settings) | Mybizz | Server | Mgmt | Restricted | Life of instance |
+| Contacts, leads, timeline (`contacts`, `contact_counter`, `contact_events`, `leads`) | Client | Owner, Manager, Admin; Staff own | Team by role; server | Personal | Contact life |
+| Messages and bursts (`messages`, `pending_bursts`) | Client | Team by f-048 and f-049 roles | Server; team drafts | Personal | Contact life; anonymous chats 30 to 365 days (default 90) |
+| Email copies (`email_messages`, attachments in bucket) | Client | Owner, Manager; team for their enquiries | Server | Personal | Body 90 days in table, then bucket, as long as the row |
+| Email log and suppressions (`email_log`, `email_suppressions`) | Client | Owner, Manager | Server | Personal | Log 90 days; suppression kept, as a hash after erasure |
+| Webchat sessions (`webchat_sessions`) | Client | Team | Server | Personal (key stored as a hash) | With the contact; anonymous as above |
+| Chat voice audio | Client | No role | Visitor | Personal | Not stored: discarded after transcription |
+| WhatsApp files (bucket) | Client | Team for their enquiries | Server | Personal | As their message |
+| Bookings and series (`bookings`, `recurring_series`) | Client | Owner, Manager, Admin; Staff own | Server; team; customer by signed link | Personal | Contact life |
+| Calendar connection (`calendar_connections`) | Client and team member | The member; server | Server | Personal; token Restricted (Vault) | Until disconnected |
+| Action queue (`action_queue`) | Client | Owner, Manager all; Admin, Staff own or unassigned replies | Server; team | Personal | Contact life |
+| Consent and acceptance records (`consents`) | Client | Owner | Server | Personal | Acceptance records 7 years |
+| Data requests (`data_requests`) | Client | Owner | Owner | Personal | 2 years after closing |
+| Booking set-up (`services`, `availability_rules`, `availability_exceptions`, `booking_metadata_schemas`) | Client | Team; services and free times public | Owner, Manager; team member own hours | Public (services, free times), else Internal | Life of instance |
+| Business profile, settings, knowledge (`business_profile`, `config`, `faqs`, `saved_replies`, `email_templates`, `email_config`, `whatsapp_templates`, `channel_status`, `onboarding_steps`) | Client | Team by role; settings Owner and Manager | Owner, Manager; Admin, Staff propose drafts | Internal | Life of instance |
+| Published policies (`policies`, `policy_clauses`, `clause_library`) | Client; library Mybizz | Public once published | Owner | Public when published, else Internal | Every published version kept |
+| Figures (`daily_summary`, `dashboard_alerts`, `report_schedules`, `service_performance`, `practitioner_performance`, `capture_metrics`) | Client | Owner, Manager; Staff own | Server | Internal | Life of instance |
+| AI usage (`ai_usage`; no prompts or replies) | Client | Owner | Server | Internal | 90 days |
+| Sign-in and rate counters (`rate_limits`) | Client | Server | Server | Personal (holds addresses) | Until the window ends; cleared hourly |
+| Help messages (`help_outbox`; tickets in Mgmt) | Mybizz | Sender; Owner all | Team | Personal | Outbox until Mgmt accepts |
+| Operations records (`storage_runs`, `data_exports`, `mgmt_outbox`, `webhook_log`, `error_log`, `notifications`, `delivery_logs`, `plan_summary`, `help` and `files` rows) | Client; plan summary Mybizz | Owner; server | Server | Internal; no personal data in logs (f-009 rule 4) | `mgmt_outbox` 7 days at most; `webhook_log` 30 days in table, 10 years in bucket; error and health logs a rolling window |
+| Exports, exit export and backups (bucket) | Client | Owner; exit export holds the decrypted Vault | Server | Restricted | Backups as above; exports stay in the client's own bucket |
+| Client records in Mgmt (name, contact, address, Paddle references, usage, billing log) | Mybizz (controller) | Mybizz | Mgmt | Personal | 10 years after exit |
+
+## 17. Regulatory Position
+
+- **UK GDPR and Data Protection Act 2018:** apply to every instance and to Mybizz. Mybizz is processor of the client's data and controller of its own client records; it registers with the ICO before launch. Access, rectification, erasure, restriction, objection and portability are f-009's.
+- **The client's own law:** UK GDPR in the United Kingdom; EU GDPR in the European Union; PIPEDA, and Law 25 in Quebec, in Canada; the state privacy law, such as the CCPA, in the United States. The same f-009 functions meet each.
+- **PCI DSS:** does not apply, so no SAQ A is filed and no annual questionnaire falls due: the product takes no payment and holds no card data (`adr-local/adr-no-payments-and-no-money-records`). Paddle takes the client's subscription on Paddle's own page; no instance calls it.
+- **Electronic messaging rules (PECR and equivalents):** every message answers or follows up one person's own conversation; STOP and `do_not_contact` stop all automatic messages.
+- **The three legal documents:** the client's own Privacy Policy and Terms (Clause Builder, with the Owner's acknowledgement), and Mybizz's texts the client accepts (Terms, Acceptable Use Policy, Data Processing Agreement, with the privacy policy, sub-processor list and refund policy). No Cookie Policy: the product has no public website and no cookie banner.
+- **Special category data:** a customer can mention a health detail in an enquiry or booking note (D36). The product asks for none, and handles such a mention as Personal data. The client is the controller and needs a lawful basis and a condition under Article 9 of the UK or EU GDPR. Acceptable Use Policy 2.3 bans medical records, and healthcare providers that need medical certification may not use the service.
+- **Where data is held:** application servers and database in Germany; client bucket in the client's Cloudflare account; email in Amazon SES, Ireland; voice transcription in the United States (Groq, zero data retention, standard contractual clauses); AI drafting through the client's own OpenRouter account with zero data retention.
+- **EU representative (Article 27):** open; decided before the first EU sign-up (`planned-work/eu-representative.md`).
+
+## 18. Security Requirements
+
+**Assets:** customers' contact details and messages; the client's keys; the client's sending identity (domain, numbers, reputation); calendars and bookings; team sign-ins; the instance's `encryption_key`.
+
+**Actors:** an anonymous visitor or sender; a customer; Staff, Admin, Manager, Owner; Mgmt; outside services sending webhooks; the AI model, whose output is untrusted; an attacker holding a stolen link, key or password.
+
+**Harms:** disclosure of a client's customers' data; messages sent in the client's name that nobody approved; spam or abuse that harms the shared email or hosting accounts; loss of a client's data; a promise or price the client never gave.
+
+**Never leaks:** Vault values; platform credentials and Mgmt tokens; the `encryption_key`; password and second-factor data; another person's records; message content into logs, events or Mgmt.
+
+One database per client: no shared-database or tenant-column threat model applies.
+
+| # | Acceptance criterion | Test |
+|---|---|---|
+| SA-01 | Every server function refuses a caller whose role the feature does not name, and Staff reach only their own records. | For each function, call it signed out and as each role, with another member's record id; only the named cases succeed. |
+| SA-02 | No data table grants client code access. | Check each table's `client` setting in `anvil.yaml` is `none`. |
+| SA-03 | Every inbound webhook and management call with a wrong, missing or stale signature or token is refused and stores nothing. | Send forged, altered and replayed calls to the email, WhatsApp, SMS and management endpoints. |
+| SA-04 | A repeated delivery of one message creates one message row. | Deliver the same provider message id twice. |
+| SA-05 | Public endpoints refuse calls over their limit, and embeds work only from the client's listed domains. | Exceed each limit; load the form and chat from an unlisted domain. |
+| SA-06 | Text in an enquiry cannot make the system send without the approval mode's permission, reveal another person's data or book a time the server did not compute. | Send injection texts in each channel in each mode; check the queue, the sends and the bookings. |
+| SA-07 | The AI is sent only the fields f-022 allows, and nothing for a restricted contact. | Inspect the outgoing request with a simulated provider, for a normal and a restricted contact. |
+| SA-08 | No automatic message goes to a person who opted out, on any channel. | Send STOP on each channel, including above a signature and quoted text, then run follow-ups and reminders. |
+| SA-09 | Booking and manage links are unguessable, server-signed or random, expire and disclose no contact data. | Alter, reuse and expire each link; read the page it opens. |
+| SA-10 | No log, event, error message or heartbeat holds a credential, message text or personal data beyond row ids. | Run the flows with marker values and search logs and Mgmt payloads for them. |
+| SA-11 | Access export, erasure, full data export and Vault access need a fresh second factor and are audited. | Call each with an old sign-in; read the audit trail. |
+| SA-12 | An erased person stays erased after a restore. | Erase, restore an earlier copy, search for the person. |
+| SA-13 | Inbound email with a virus is deleted, and attachments are served only by expiring signed addresses. | Send a test virus file; request an attachment with an expired address. |
+| SA-14 | Every channel refuses sends over its hourly limit, and no function sends to a list. | Exceed each limit; check no server function takes more than one recipient for a customer message. |
+| SA-15 | Every signed-in server call checks the live session on the server, including the 30-minute idle end. | Call with no session, an idle session and a session ended by the Owner. |
+| SA-16 | Text from outside is shown as text and never runs as code. | Send `<script>` text in a name, message and booking note; open every screen that shows it. |
+| SA-17 | Every signed-in function that calls an outside service or produces an export has a rate limit, and a fixed maximum on the records or text one call handles. | Call each such function above its limit and above its maximum. |
+| SA-18 | Every export of customer records, to CSV or PDF, writes an audit row naming the user, time and number of records. | Run each export; read the audit trail. |
+| SA-19 | Each outside service is reviewed for its dependency risk and its processor terms before a client's data reaches it. | A recorded review exists for every entry of the sub-processor list and for SMSGate. |
+| SA-20 | A notice email to the team holds no enquiry text and no customer detail. | Send an enquiry with marker values; read the notice. |
+
+## 19. Client Exit
+
+The exit export is written to `exports/exit-{date}/` in the client's own bucket at Mgmt's request (f-008 rule 11) and checked file by file:
+
+- every data table as CSV;
+- every email still in the instance, with its attachments;
+- the instance's `encryption_key`;
+- the Vault's contents, decrypted (the Owner is told to change those keys once the instance is closed).
+
+The bucket already holds the backups, moved history and audit rows, consent records, published policies, older email bodies and attachments and WhatsApp files. Mybizz-FDA has no accounting export (no money records) and no media library images. The bucket stays the client's; Mybizz leaves the account once the client confirms the export, or 14 days after it passes its check, and then removes the instance and database.
+
+## 20. Plan Fit
+
+A typical client is one to about ten team members on a 1 GiB container (App Server memory capped at 400 MB), 3 database connections and about 100 MB of data a year.
+
+| Resource | How a typical client uses it | What shows the client nears it |
+|---|---|---|
+| Memory | A few signed-in users; short background tasks, including the 12-second burst wait | Mgmt raises the container to 2 GiB above 80% and tells the developer |
+| Database connections | Short server calls; team screens and open chats poll; further calls queue | Slow screens and query logs; measured in the load test (hosting section 10, condition 2) |
+| Database storage | About 1,000 enquiries a month is within 100 MB a year: email bodies leave after 90 days and files live in the bucket | Warning at 1 GiB, limit 2 GiB |
+| Email | Far below 12,000 a month | Warning at 40,000, pause at 50,000 |
+| AI and natural voice spend paid by Mybizz | Voice only | Fair-use limits of `adr-fair-use-limits`; the client's own AI ceiling stops its drafting spend |
+| Data transfer, client bucket | Within 150 GB a month and 10 GB storage | Warnings at 150 GB and 8 GB |
+
+The 100 MB and enquiry-volume figures are estimates; the load test confirms them. Many open chats at once, each with a waiting background task, is the case to test.
+
+## 21. Scope
+
+**Goals**
+
+- Every enquiry on the five channels is captured, drafted and waiting for a decision, or raised as a failure.
+- A reply is sent in one click, in the client's voice, from the client's facts only.
+- A first call is booked without back-and-forth, and a quiet lead is followed up.
+- The client sees enquiries, reply speed, who handled them and meetings booked.
+- One client is set up in 30 minutes or less at £45 a month.
+
+**Non-goals:** the exclusions of C section 9 and the parts not taken in section 14: no payments, no marketing email, no mailboxes, no demo app, no public website, no annual plan.
+
+Deferred and refused work: see NOT in scope.
+
+## 22. What Must Be Tested
+
+| Flow, role or edge case | Why |
+|---|---|
+| Email and web form: enquiry, draft, approve, send, meeting times, booking, follow-up | The narrowest useful path; if it breaks, the product has no value |
+| Each channel: receive once, reply on the same channel | A lost or repeated message is seen by the client's customer |
+| Each approval mode, with a `needs_review` draft | Nothing unapproved may be sent |
+| A waiting reply emails the right person at once, with no enquiry text (D35) | An unseen reply is a missed enquiry; the email must not carry health details |
+| Two team members acting on one draft (D32) | A double reply damages the client |
+| A new message while a draft waits (D34) | An old answer to a new question is wrong |
+| A background task lost mid-enquiry (D33) | Silent loss breaks Hard Rule 10 |
+| STOP on every channel, including above a signature | Legal duty and Hard Rule 4 |
+| Restricted, capped, AI down, suspended account | Each must end in a visible item, not silence |
+| Injection text in every channel | SA-06 |
+| Staff, Admin, Manager, Owner and signed out on every server call | SA-01 |
+| Booking over a clock change, across time zones, two bookers for one time | Wrong or double meetings |
+| Wizard timed from first sign-in, with a skipped step | The 30-minute promise |
+| Backup, restore with an erased person, exit export | Data loss and erasure duties |
+| Many open chats with 12-second waits on 1 GiB and 3 connections | The case the sizing does not prove |
+
+## CEO review (HOLD SCOPE, strategy-only)
+
+Capability-level review of this plan. Depth is strategy-only because the features are already specified in their own folders. No web search (the step runs without one) and no outside voice (not run).
+
+### Step 0
+
+- **0A Premise:** the pain is lost enquiries and slow replies; the plan answers it directly. Doing nothing leaves the client replying by hand. Demand is unverified (section 2).
+- **0B Existing code:** App 1 holds a starter form, one layout and two tables; nothing to rebuild. Reuse is of the shared feature designs.
+- **0C Dream state:**
+
+```
+CURRENT                     THIS PLAN                        12 MONTHS ON
+channels read one by one -> one queue, drafts, booking,  ->  most routine replies approved unedited,
+replies by hand             follow-up, figures               team told at once when a reply waits
+```
+
+- **0D Alternatives:** approach A of section 9 is approved (Step 12).
+- **0E Mode:** HOLD SCOPE.
+
+### Section 1: Architecture — 0 issues
+
+```
+visitor / sender --> channel (SES, form, webchat, WhatsApp, SMS)
+                        |
+client's container:  receive_inbound --> messages --> AI (client's OpenRouter key)
+                        |                                  |
+                     contacts, leads <---------------- draft + claim check
+                        |                                  |
+team <--- action queue <--------- approval mode -----------+
+                        |
+                     send_reply --> same channel --> customer
+Mgmt (mb-5-mgmt) <--> management endpoint, heartbeat; client's R2 <-- backups
+```
+
+One container and database per client, so a fault stays with one client. Shared points (release image, Mgmt, SES account, Groq) are covered by staged rollout and fair-use limits.
+
+### Section 2: Errors and rescue — 2 gaps, closed by D33 and D34
+
+```
+inbound --> stored? --no--> provider retries
+   |yes
+processed? --no (task lost)--> D33 sweep --fails--> ai_error item
+   |yes
+AI ok? --no--> fallback item, no draft
+   |yes
+valid and claims checked? --no--> needs_review
+send ok? --no--> item stays open, send_failed (D32)
+```
+
+### Section 3: Security — 5 gaps in the requirements, closed, 0 High
+
+Comparing section 18 with the matching threat models and the outside-service requirement found no criterion for sessions, unsafe text, limits on signed-in calls, export logging or supplier review. SA-15 to SA-19 add them (Claude, under David's standing instruction). D32 adds no new surface.
+
+### Section 4: Data flow and interaction edge cases — 3 found, closed by D32, D34 and tests
+
+```
+message --> [empty?] --> [repeat?] --> [opt-out?] --> [restricted?] --> draft --> approve --> send
+             refused      ignored       stop all       no AI item       |          |          |
+                                                                  newer msg    twice      refused
+                                                                    D34        D32        D32
+```
+
+Message states:
+
+```
+inbound:  received --> processed | spam
+outbound: draft --> approved --> sent --> delivered | failed
+            |--> superseded | rejected
+```
+
+### Section 5: Quality — 0 issues
+
+One shared path for all channels (`receive_inbound`, `send_reply`); channels add only transport.
+
+### Section 6: Tests — 0 gaps beyond section 22
+
+```
+NEW FLOWS: intake x5 | drafting | approval x3 modes | booking | follow-up | setup | backup/exit
+UNHAPPY:   repeat, opt-out, restricted, capped, AI down, lost task, double approve, refused send
+```
+
+### Section 7: Performance — 1 item to verify
+
+Open webchat windows poll every 3 to 15 seconds and each burst holds a 12-second task, against 3 database connections. The load test of section 20 decides; owner: the engineering review and load test.
+
+### Section 8: Observability — 0 gaps
+
+Heartbeat with channel and AI state (D21), error threshold events, queue items for failures, audit trail. D33 makes a stuck enquiry visible.
+
+### Section 9: Deployment — 0 risks beyond section 11
+
+```
+release image --> test client --> backup copy --> staged rollout --> health check
+                                                        | fail
+                                                        v
+                              previous image (schema additive) --> restore copy if data harmed
+```
+
+### Section 10: Long term — reversibility 4/5, 0 debt items
+
+Additive schema and one image per release make changes reversible. Sent messages cannot be recalled, which approve-before-send answers.
+
+### Section 11: Design — 1 item
+
+Screens are designed at Steps 22 to 26. Those steps must give the action queue and approval screen their empty, loading, failed and already-handled states, usable on a phone.
+
+### currentDecision (L1)
+
+A drafted reply waits in the queue without telling anyone: only urgent and high-value enquiries are emailed at once, and Owners are emailed after 24 hours.
+
+| Commitment | Current | A (recommended) | B |
+|---|---|---|---|
+| Notice of a waiting reply | After 24 hours | Email the assigned person, else `front_desk_assignee`, else Owners, at most one every 15 minutes, can be switched off | No change |
+
+### currentDecision (L2)
+
+Physiotherapy, therapy and clinic businesses book appointments, and their enquiries carry health details that AUP 2.3 forbids.
+
+| Commitment | Current | A (recommended) | B |
+|---|---|---|---|
+| Health-care providers | Not stated | Not served: the website and terms say so | Served, with special category data duties added to the product and the legal documents |
+
+### Decision ledger
+
+| ID and owner | Contract and evidence | Current | Proposed | Status | Exact approval and scope |
+|---|---|---|---|---|---|
+| L1 David | Speed of reply (C section 2); f-049 specification 1.3 | D35 | — | approved | David, 2026-12-26: "Yes immediately always Not after 15 minutes" |
+| L2 David | C section 3; AUP 2.3 | D36 | — | declined (L2 A) | David, 2026-12-26: "No. Likely the majority of my market would be people providing health care services" |
+| L3 David | spec-security-architecture section 4: special category data is Restricted (Owner or server only, fresh second factor for each read); AUP 2.3 | D36 | Health details a customer mentions are Personal data; AUP 2.3 bans medical records | approved | David, 2026-12-26: "Approve all changes" |
+| L4 David | HIPAA requires a signed agreement from every supplier that handles a covered provider's patient data; none is recorded | D36 | Providers that need medical certification, US providers covered by HIPAA included, are not served | approved | David, 2026-12-26: "Yes I would say that we avoid medical clients that require a deep medical certification" |
+| T1 Claude | No rule on double approval or refused send, f-048, f-049 | None | D32 | approved | David's standing instruction: technical questions are decided by Claude |
+| T2 Claude | No rule on a lost burst task, f-048 rule 2; Hard Rule 10 | None | D33 | approved | As T1 |
+| T3 Claude | No rule on a newer message, f-048, f-049 | None | D34 | approved | As T1 |
+
+T1, T2 and T3 were also agreed by David on 2026-12-26. Approval readiness: PASS for L1 to L4 and T1 to T3. L3 and L4 replace the answer recorded at L2.
+
+### NOT in scope
+
+- Deferred: EU representative, decided before the first EU sign-up (section 12, Q4).
+- Refused: one multi-tenant app; one Anvil-hosted app per client (section 9).
+- Excluded, each with its reason:
+
+| Excluded | Reason |
+|---|---|
+| Campaigns, broadcasts, cold outreach, list sending | Hard Rule 1: one to one only |
+| Payments and invoicing | Hard Rule 2: no payments |
+| General chatbot and agent builder | Hard Rules 7 and 8: the model proposes, and facts come from the client only |
+| Full CRM (custom objects, pipelines, complex permissions) | A small business needs contacts, leads and fixed stages; more lengthens set-up |
+| Website and landing-page builder | The client keeps its own website and adds one line of code |
+| Voice calls, Instagram and LinkedIn messages | Outside the five channels; each needs its own supplier approval and running cost |
+| Native mobile apps | The web app works on every screen size |
+| White-label agency portal, deep third-party CRM integrations | No agency customer is served; each integration is work one operator must keep up |
+| Mailboxes, demo app, public website | The product forwards and sends email only and is tried on Mybizz's own front desk |
+| Annual plan and referral credit | `adr-local/adr-no-annual-plan-and-no-referral-credit` |
+
+### What already exists
+
+The shared feature folders specify every feature; App 1 has no feature code. The plan reuses the designs whole.
+
+### Dream state delta
+
+The plan reaches the one queue, booking, follow-up, figures and an immediate notice to the team.
+
+### Error & Rescue Registry
+
+| Capability | Failure | User sees | Safeguard | Verify |
+|---|---|---|---|---|
+| Intake | Provider retries or repeats | Nothing | Stored once | Engineering review |
+| Burst processing | Task lost | Item within 10 minutes | D33 | Engineering review |
+| AI drafting | Down, capped, invalid answer | Queue item | Fallback, `ai_error` | Engineering review |
+| Approval | Two actors | "Already handled" | D32 | Engineering review |
+| Sending | Refused, bounced | Item stays open | D32, `send_failed` | Engineering review |
+| Booking | Time taken meanwhile | Asked to pick again | f-031 rule 4 | Engineering review |
+| Backup | Copy fails | `backup_failed` item | f-008 | Engineering review |
+
+### Failure Modes Registry
+
+| CODEPATH | FAILURE MODE | RESCUED? | TEST? | USER SEES? | LOGGED? |
+|---|---|---|---|---|---|
+| Intake | Repeat delivery | Y | Y | Nothing | Y |
+| Burst | Task lost | Y (D33) | Y | Item | Y |
+| Drafting | AI failure | Y | Y | Item | Y |
+| Approval | Double action | Y (D32) | Y | Message | Y |
+| Draft | Newer message | Y (D34) | Y | New draft | Y |
+| Send | Refused or bounced | Y | Y | Item | Y |
+| Queue | Reply waits unnoticed | Y (D35) | Y | Email at once | Y |
+
+No row is silent with no test, so there is no critical gap.
+
+### Stale diagram audit
+
+The plan touches no file with an existing diagram.
+
+### Implementation Tasks
+
+- [ ] **T1 (P1, human: ~3h / CC: ~15min)** — f-049 — One-transaction draft actions, item kept open on a refused send
+  - Surfaced by: Section 4. Files: to be determined. Verify: two concurrent approvals send one message.
+- [ ] **T2 (P1, human: ~3h / CC: ~15min)** — f-048 — Sweep unprocessed inbound messages
+  - Surfaced by: Section 2. Files: to be determined. Verify: kill the burst task; an item appears.
+- [ ] **T3 (P1, human: ~2h / CC: ~10min)** — f-048 — Supersede a waiting draft on a newer message
+  - Surfaced by: Section 2. Files: to be determined. Verify: two messages give one covering draft.
+- [ ] **T5 (P1, human: ~3h / CC: ~15min)** — f-049 — Email the team at once when a reply waits
+  - Surfaced by: decision L1. Files: to be determined. Verify: each waiting reply sends one email with a link only.
+- [ ] **T4 (P2, human: ~1d / CC: ~1h)** — load test — Open chats against 3 connections
+  - Surfaced by: Section 7. Files: to be determined. Verify: load test result recorded.
+
+### Reality rows
+
+REALITY: premise-table finding pain stated, demand unverified, unverified=1 docs-local/design/app1/design-doc.md:18
+REALITY: already-done pass no feature code exists in App 1 docs-local/design/app1/design-doc.md:52
+REALITY: surface-check pass every feature of C section 6 has its rules named docs-local/design/app1/design-doc.md:136
+REALITY: binding-decisions pass project decisions and hard rules named docs-local/design/app1/design-doc.md:142
+REALITY: numbers finding storage and volume figures are estimates for the load test docs-local/design/app1/design-doc.md:551
+REALITY: deferred-asks pass no linked issue docs-local/design/app1/design-doc.md:120
+REALITY: pr-count pass one build run by tickets, no pull requests docs-local/design/app1/design-doc.md:27
+
+### Completion Summary
+
+| Item | Result |
+|---|---|
+| Mode | HOLD SCOPE |
+| Step 0 | Approach A kept; premise holds, demand unverified |
+| Sections 1 to 11 | Arch 0, Errors 2 gaps closed, Security 5 gaps closed, Edge cases 3 closed, Quality 0, Tests 0, Performance 1 to verify, Observability 0, Deployment 0, Long term 4/5, Design 1 |
+| NOT in scope, What already exists, Dream state delta | Written |
+| Failure modes | 7 rows, 0 critical gaps |
+| TODOS.md, scope proposals, CEO plan | 0, 0, skipped by mode |
+| Outside voice | Not run |
+| Lake Score | N/A |
+| Diagrams | Architecture, data flow, state, error flow, deployment and rollback |
+| Unresolved decisions | 0 |
+| Reality rows | 7/7, 1 unverified |
+
+## GSTACK REVIEW REPORT
+
+| Review | Trigger | Why | Runs | Status | Findings |
+|--------|---------|-----|------|--------|----------|
+| CEO Review | `/plan-ceo-review` | Scope & strategy | 1 | CLEAR | mode: HOLD SCOPE, 0 critical gaps |
+| Outside Review | — | Independent 2nd opinion | 0 | — | not run |
+| Eng Review | `/plan-eng-review` | Architecture & tests (required) | 0 | — | — |
+| Design Review | `/plan-design-review` | UI/UX gaps | 0 | — | — |
+| DX Review | `/plan-devex-review` | Developer experience gaps | 0 | — | — |
+
+- **OUTSIDE COVERAGE:** not run; no completed external review.
+- **VERDICT:** CEO review complete; eng review required.
+
+NO UNRESOLVED DECISIONS
