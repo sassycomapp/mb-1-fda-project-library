@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="mb-1-fda-c17-app1" tests="13" failures="0" timestamp="2026-12-27T09:55:00">
+  <testcase name="PR-01"><system-out>Entry record in the ledger; Step 16 complete for run app1 (mb-1-fda-b16-app1-receipt.md); gate domain-locked passed (gates id 3).</system-out></testcase>
+  <testcase name="Theme copies current"><system-out>tests/component-inventory.yaml equals the theme inventory; the theme keys of tests/ts-config.yaml equal the template's.</system-out></testcase>
+  <testcase name="Scanner settings"><system-out>application_schema names docs-local/application-schema.md; core_tables holds the 13 tables with metadata (tests/ts-config.yaml).</system-out></testcase>
+  <testcase name="ST-01"><system-out>anvil --json validate anvil.yaml: valid, at app commit 7393d87.</system-out></testcase>
+  <testcase name="ST-06"><system-out>mb-1-fda-c17-app1-ts-scan.xml: table checks passed.</system-out></testcase>
+  <testcase name="ST-07"><system-out>mb-1-fda-c17-app1-ts-scan.xml: table checks passed; the columns flagged for review (ai_usage token counts, bookings.manage_token, calendar_connections.sync_token, vault_codes.secret, reset_token_hash) hold no credential.</system-out></testcase>
+  <testcase name="ST-15"><system-out>mb-1-fda-c17-app1-ts-scan.xml: table checks passed.</system-out></testcase>
+  <testcase name="Data inventory"><system-out>Each kind of data has its table and each retention period has a date column (application-schema.md).</system-out></testcase>
+  <testcase name="Schema match"><system-out>mb-1-fda-c17-app1-anvil-db-schema.yaml equals application-schema.md: 55 tables, 708 columns, no difference.</system-out></testcase>
+  <testcase name="Additions only after go-live"><system-out>production-released has not passed; the difference list holds additions only (mb-1-fda-c17-app1-schema-diff.md).</system-out></testcase>
+  <testcase name="Applied"><system-out>David confirmed every table listed once and no schema mismatch. The difference list has no removal or type change.</system-out></testcase>
+  <testcase name="Secret scan"><system-out>mb-1-fda-c17-app1-gitleaks.json: no leaks.</system-out></testcase>
+  <testcase name="PR-04"><system-out>mb-sentinel-review at High: clear (triage finding mb-1-fda-app1-s17-001).</system-out></testcase>
+</testsuite>

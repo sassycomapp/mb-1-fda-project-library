@@ -12,7 +12,7 @@ Where this project stands in PDLF. It is made from the PDLF ledger every time a 
 
 **Mybizz-FDA: 1 of 8 planned stops passed, plus the ticket groups, not set yet**
 
-**Now:** Between two steps. Step 17, Create Anvil Data Tables, is next.
+**Now:** Between two steps. Step 18, Pull to local, is next.
 
 **Next stop:** after Step 21: David approves the concept.
 
@@ -40,8 +40,8 @@ Steps 47 and 48 run in App 3's own run, and Step 49 in Mgmt's.
 | 15 | Engineering review | Run Completed | Build Complete (without open issues) |
 | 16 | Domain modeling (Gate) | Run Completed | Build Complete (without open issues) |
 | 🛑 | **STOP 1: David approves the data design** | **Passed** |  |
-|  | **Phase C — Design and Plan** | **Not started** |  |
-| 17 | Create Anvil Data Tables | Not started |  |
+|  | **Phase C — Design and Plan** | **WIP** |  |
+| 17 | Create Anvil Data Tables | Run Completed | Build Complete (without open issues) |
 | 18 | Pull to local | Not started |  |
 | 19 | Tickets | Not started |  |
 | 20 | Design system | Not started |  |

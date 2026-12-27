@@ -34,3 +34,21 @@ The decisions D1 to D31 of `docs-local/design/app1/design-doc.md` section 14.11,
 | `shared-f-048`, `shared-f-049` (Step 14) | D32, D33, D34, D35 |
 | `shared-f-016`, `shared-f-017`, `shared-f-048` (Step 15) | D37: `service_id` link on `leads` and quotes becomes a string `service_key` |
 | `shared-f-048`, `shared-f-049`, `spec-client-instance-hosting` (Step 15) | D38 to D41 |
+
+## Table changes, Step 17
+
+In place in `project-library-global` since Step 17, approved by David; he saves that repository with `commit-all` at the stop:
+
+| Decision | Files | Change |
+|---|---|---|
+| D19 (table part) | `shared-f-016` schema; `shared-f-021` schema and specification | `leads.followup_due_at` times follow-ups |
+| D37 (leads) | `shared-f-016` schema and specification; `shared-f-048` specification | `leads.service_key`, a string with no link |
+| D40 (table part) | `shared-f-048` schema | `messages.claimed_at` |
+
+Remaining, none of them changing a Mybizz-FDA table:
+
+- every other row of the table above, in full;
+- D19 beyond the follow-up column, and D18;
+- D37 for quotes (`quote_items.service_id`, `shared-f-017`), a feature Mybizz-FDA does not take;
+- D38 to D40 behaviour wording in `shared-f-048` and `shared-f-049`.
+
