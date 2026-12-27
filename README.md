@@ -1,6 +1,6 @@
 ---
 title: "README"
-updated: "2026-12-26"
+updated: "2026-12-27"
 doc-id: "mb-626eece5"
 ---
 # Mybizz-FDA (mb-1-fda) — Project Library
@@ -8,6 +8,12 @@ doc-id: "mb-626eece5"
 The project library of Mybizz-FDA (`mb-1-fda`), the Mybizz Front Desk Assistant, an AI front desk for consulting businesses and service businesses. It holds every document, decision and PDLF record of the project, and is the GBrain source `mb-1-fda-project-library`. It holds no application code: the code is in `mb-1-fda-app1`, `mb-1-fda-app2`, `mb-1-fda-app3` and `mb-1-fda-deploy`, in the folders beside it.
 
 The repository is public. No secret, key or client data is ever committed to it.
+
+## Required reading
+
+- [[[mb-1-fda-project-library:mb-1-fda-config]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/mb-1-fda-config.md)
+- [[[mb-1-fda-project-library:agents]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/AGENTS.md)
+- [[[mb-1-fda-project-library:mb-1-fda-explainer]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/mb-1-fda-explainer.md)
 
 ## Start here
 
