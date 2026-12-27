@@ -1,0 +1,101 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "Enquiry to booking",
+  "quality_profile": "showcase"
+ },
+ "lanes": [
+  {
+   "id": "p",
+   "label": "Visitor and team"
+  },
+  {
+   "id": "a",
+   "label": "Application"
+  }
+ ],
+ "mainPath": [
+  "n0",
+  "n1",
+  "n2",
+  "n3",
+  "n4",
+  "n5"
+ ],
+ "nodes": [
+  {
+   "id": "n0",
+   "lane": "p",
+   "col": 0,
+   "type": "frontend",
+   "label": "Send enquiry"
+  },
+  {
+   "id": "n1",
+   "lane": "a",
+   "col": 1,
+   "type": "backend",
+   "label": "Draft reply"
+  },
+  {
+   "id": "n2",
+   "lane": "p",
+   "col": 2,
+   "type": "frontend",
+   "label": "Approve"
+  },
+  {
+   "id": "n3",
+   "lane": "a",
+   "col": 3,
+   "type": "backend",
+   "label": "Send reply"
+  },
+  {
+   "id": "n4",
+   "lane": "p",
+   "col": 4,
+   "type": "frontend",
+   "label": "Book a time"
+  },
+  {
+   "id": "n5",
+   "lane": "a",
+   "col": 5,
+   "type": "backend",
+   "label": "Confirm"
+  }
+ ],
+ "edges": [
+  {
+   "from": "n0",
+   "to": "n1"
+  },
+  {
+   "from": "n1",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "to": "n5"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "slate",
+   "title": "Not drawn",
+   "items": [
+    "Opt-out, follow-up, other channels"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "Export all data",
+  "quality_profile": "showcase"
+ },
+ "lanes": [
+  {
+   "id": "p",
+   "label": "Owner"
+  },
+  {
+   "id": "a",
+   "label": "Application"
+  }
+ ],
+ "mainPath": [
+  "n0",
+  "n1",
+  "n2",
+  "n3"
+ ],
+ "nodes": [
+  {
+   "id": "n0",
+   "lane": "p",
+   "col": 0,
+   "type": "frontend",
+   "label": "Sign in again"
+  },
+  {
+   "id": "n1",
+   "lane": "p",
+   "col": 1,
+   "type": "frontend",
+   "label": "Start export"
+  },
+  {
+   "id": "n2",
+   "lane": "a",
+   "col": 2,
+   "type": "backend",
+   "label": "Build files"
+  },
+  {
+   "id": "n3",
+   "lane": "p",
+   "col": 3,
+   "type": "frontend",
+   "label": "Download"
+  }
+ ],
+ "edges": [
+  {
+   "from": "n0",
+   "to": "n1"
+  },
+  {
+   "from": "n1",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "to": "n3"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "slate",
+   "title": "Not drawn",
+   "items": [
+    "Data requests, plan and billing"
+   ]
+  }
+ ]
+}

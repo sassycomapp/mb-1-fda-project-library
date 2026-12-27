@@ -1,0 +1,77 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "Choose the page layout",
+  "quality_profile": "showcase"
+ },
+ "lanes": [
+  {
+   "id": "p",
+   "label": "Person"
+  },
+  {
+   "id": "a",
+   "label": "Application"
+  }
+ ],
+ "mainPath": [
+  "n0",
+  "n1",
+  "n2",
+  "n3"
+ ],
+ "nodes": [
+  {
+   "id": "n0",
+   "lane": "p",
+   "col": 0,
+   "type": "frontend",
+   "label": "Open a page"
+  },
+  {
+   "id": "n1",
+   "lane": "a",
+   "col": 1,
+   "type": "backend",
+   "label": "Pick layout"
+  },
+  {
+   "id": "n2",
+   "lane": "a",
+   "col": 2,
+   "type": "backend",
+   "label": "Apply palette"
+  },
+  {
+   "id": "n3",
+   "lane": "p",
+   "col": 3,
+   "type": "frontend",
+   "label": "See page"
+  }
+ ],
+ "edges": [
+  {
+   "from": "n0",
+   "to": "n1"
+  },
+  {
+   "from": "n1",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "to": "n3"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "slate",
+   "title": "Not drawn",
+   "items": [
+    "Error and blank layouts, light and dark"
+   ]
+  }
+ ]
+}

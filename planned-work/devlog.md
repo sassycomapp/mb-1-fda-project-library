@@ -10,9 +10,9 @@ Where this project stands in PDLF. It is made from the PDLF ledger every time a 
 
 ## Run `app1` — New application with context
 
-**Mybizz-FDA: 1 of 8 planned stops passed, plus the ticket groups, not set yet**
+**Mybizz-FDA: 1 of 15 planned stops passed**
 
-**Now:** Between two steps. Step 19, Tickets, is next.
+**Now:** Between two steps. Step 20, Design system, is next.
 
 **Next stop:** after Step 21: David approves the concept.
 
@@ -43,7 +43,7 @@ Steps 47 and 48 run in App 3's own run, and Step 49 in Mgmt's.
 |  | **Phase C — Design and Plan** | **WIP** |  |
 | 17 | Create Anvil Data Tables | Run Completed | Build Complete (without open issues) |
 | 18 | Pull to local | Run Completed | Build Complete (without open issues) |
-| 19 | Tickets | Not started |  |
+| 19 | Tickets | Run Completed | Build Complete (without open issues) |
 | 20 | Design system | Not started |  |
 | 21 | Concept check (Gate) | Not started |  |
 | 🛑 | **STOP 2: David approves the concept** | **Next stop** |  |
@@ -67,22 +67,35 @@ Steps 47 and 48 run in App 3's own run, and Step 49 in Mgmt's.
 | 38 | Quality testing | Not started |  |
 | 38A | Package check | Not started |  |
 | 39 | Triage (Gate) | Not started |  |
-| 🛑 | **One STOP for each group of tickets: David tries the finished features and approves the group** | **Not set yet** |  |
+|  | Tickets 01 to 06: Sign in with a second factor, invite a team member, change language, use tooltips and help videos, read the audit trail | Not started |  |
+| 🛑 | **STOP 5: David tries the finished features and approves the group** | **Not reached** |  |
+|  | Tickets 07 to 11: Fill in the business profile, change the colours, store a key in the Vault. The management link and storage have no screen | Not started |  |
+| 🛑 | **STOP 6: David tries the finished features and approves the group** | **Not reached** |  |
+|  | Tickets 12 to 16: Add and import contacts and leads, set services and opening hours, publish the Privacy Policy | Not started |  |
+| 🛑 | **STOP 7: David tries the finished features and approves the group** | **Not reached** |  |
+|  | Tickets 17 to 21: Book a time as a visitor, receive the emails, reschedule, see the calendar, connect Google Calendar | Not started |  |
+| 🛑 | **STOP 8: David tries the finished features and approves the group** | **Not reached** |  |
+|  | Tickets 22 to 28: Send a web form enquiry, read the drafted reply, approve it, book from the reply, see the follow-up | Not started |  |
+| 🛑 | **STOP 9: David tries the finished features and approves the group** | **Not reached** |  |
+|  | Tickets 29 to 33: Enquire by email, webchat, voice, WhatsApp and SMS | Not started |  |
+| 🛑 | **STOP 10: David tries the finished features and approves the group** | **Not reached** |  |
+|  | Tickets 34 to 41: See the dashboard, ask for help, export everything, erase a person, see the plan, run the setup wizard | Not started |  |
+| 🛑 | **STOP 11: David tries the finished features and approves the group** | **Not reached** |  |
 |  | **Phases F and G — Ship and Monitor, Platform and Launch** | **Not started** |  |
 | 41 | Release readiness | Not started |  |
-| 🛑 | **STOP 5: David reads the result of the release check** | **Not reached** |  |
+| 🛑 | **STOP 12: David reads the result of the release check** | **Not reached** |  |
 | 50 | Platform of the product | Not started |  |
 | 42 | Release to App 2 | Not started |  |
 | 51 | Test client instance | Not started |  |
-| 🛑 | **STOP 6: David sees the release working on the test client** | **Not reached** |  |
+| 🛑 | **STOP 13: David sees the release working on the test client** | **Not reached** |  |
 | 42A | Release regression | Not started |  |
 | 43 | Client instance check | Not started |  |
 | 52 | Launch conditions | Not started |  |
 | 44 | Release (Gate) | Not started |  |
-| 🛑 | **STOP 7: David approves the release** | **Not reached** |  |
+| 🛑 | **STOP 14: David approves the release** | **Not reached** |  |
 | 45 | Production check | Not started |  |
 | 46 | Learning (Gate) | Not started |  |
-| 🛑 | **STOP 8: David closes the run** | **Not reached** |  |
+| 🛑 | **STOP 15: David closes the run** | **Not reached** |  |
 | 47 | Client app (App 3) | Not required |  |
 | 48 | Release image definition | Not required |  |
 | 49 | Platform of Mybizz | Not required |  |

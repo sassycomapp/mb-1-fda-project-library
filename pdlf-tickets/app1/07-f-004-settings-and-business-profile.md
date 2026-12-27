@@ -1,0 +1,35 @@
+---
+title: "07: Settings and business profile"
+status: open
+labels: [ready-for-agent]
+created: 2026-12-27
+doc-id: "mb-b8dac634"
+updated: "2026-12-27"
+---
+
+## Description
+
+The Settings hub with one tab per feature in the product's order, the business profile and logo, the language tab, and settings kept as keys. Builds the `register_step` seam the setup wizard reads.
+
+- **Feature:** f-004; folder `shared-features\shared-f-004\`
+- **Forms:** settings.SettingsForm, settings.BusinessProfileTab, settings.LanguageTab. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
+- **Server functions:** get_settings_tabs, get_business_profile, update_business_profile, upload_logo
+- **Tables:** business_profile, config
+- **Depends on:** 06
+
+### Acceptance tests
+
+f-004-AT-01, f-004-AT-02, f-004-AT-03, f-004-AT-04, f-004-AT-05, f-004-AT-06, f-004-AT-09, f-004-AT-10, f-004-AT-11, f-004-AT-12, f-004-AT-14, f-004-AT-15, f-004-AT-17, f-004-AT-18
+
+Plus the catalogue tests of the test plan that apply to the paths touched: ST-01 to ST-15, LG-01 to LG-07, SC-01 to SC-07, SC-09, SC-12, SC-13 and BR-01 to BR-07.
+
+### Security criteria
+
+- B2 every server function states its access rule; tables are `client: none`; identity comes from the session; row ownership checked.
+- B12 role changes: server role checks, rank limits, fresh second factor, audit row, one Owner always.
+
+### From the plan
+
+Common. Data: business profile and settings, kept for the life of the instance. Every save audited, never a credential. Export duty: CSV (ticket 36).
+
+## Comments

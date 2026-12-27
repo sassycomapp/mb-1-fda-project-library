@@ -1,0 +1,77 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "See the figures",
+  "quality_profile": "showcase"
+ },
+ "lanes": [
+  {
+   "id": "p",
+   "label": "Owner or Manager"
+  },
+  {
+   "id": "a",
+   "label": "Application"
+  }
+ ],
+ "mainPath": [
+  "n0",
+  "n1",
+  "n2",
+  "n3"
+ ],
+ "nodes": [
+  {
+   "id": "n0",
+   "lane": "p",
+   "col": 0,
+   "type": "frontend",
+   "label": "Open dashboard"
+  },
+  {
+   "id": "n1",
+   "lane": "a",
+   "col": 1,
+   "type": "backend",
+   "label": "Read summaries"
+  },
+  {
+   "id": "n2",
+   "lane": "p",
+   "col": 2,
+   "type": "frontend",
+   "label": "Open analytics"
+  },
+  {
+   "id": "n3",
+   "lane": "p",
+   "col": 3,
+   "type": "frontend",
+   "label": "Export"
+  }
+ ],
+ "edges": [
+  {
+   "from": "n0",
+   "to": "n1"
+  },
+  {
+   "from": "n1",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "to": "n3"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "slate",
+   "title": "Not drawn",
+   "items": [
+    "Alerts, scheduled reports"
+   ]
+  }
+ ]
+}

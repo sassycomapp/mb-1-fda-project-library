@@ -1,0 +1,36 @@
+---
+title: "23: Knowledge and saved replies"
+status: open
+labels: [ready-for-agent]
+created: 2026-12-27
+doc-id: "mb-8721e02b"
+updated: "2026-12-27"
+---
+
+## Description
+
+FAQs and saved replies with approval, prohibited claims, the knowledge pack the drafting reads, and Admin and Staff drafts.
+
+- **Feature:** f-043; folder `shared-features\shared-f-043\`
+- **Forms:** knowledge.KnowledgeForm. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
+- **Server functions:** list_faqs, list_saved_replies, save_faq, save_saved_reply, approve_faq, archive_faq, approve_saved_reply, archive_saved_reply, save_to_faqs, insert_saved_reply, preview_knowledge
+- **Tables:** faqs, saved_replies
+- **Depends on:** 15, 22
+
+### Acceptance tests
+
+f-043-AT-01, f-043-AT-02, f-043-AT-04, f-043-AT-05, f-043-AT-06, f-043-AT-07, f-043-AT-08, f-043-AT-09, f-043-AT-10, f-043-AT-11, f-043-AT-12, f-043-AT-13, f-043-AT-14, f-043-AT-15, f-043-AT-16, f-043-AT-17, f-043-AT-18, f-043-AT-19
+
+Plus the catalogue tests of the test plan that apply to the paths touched: ST-01 to ST-15, LG-01 to LG-07, SC-01 to SC-07, SC-09, SC-12, SC-13 and BR-01 to BR-07.
+
+### Security criteria
+
+- B2 every server function states its access rule; tables are `client: none`; identity comes from the session; row ownership checked.
+- B8 AI provider: minimum context, spend cap, claim check, human approval of every reply.
+- B13 text to AI: message text marked as data, AI has no tools and no write access, output checked, a person approves.
+
+### From the plan
+
+Common. Data: internal, life of instance. Export duty: CSV (ticket 36).
+
+## Comments

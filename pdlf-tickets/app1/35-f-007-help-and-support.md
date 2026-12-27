@@ -1,0 +1,35 @@
+---
+title: "35: Help and support"
+status: open
+labels: [ready-for-agent]
+created: 2026-12-27
+doc-id: "mb-c7461e5b"
+updated: "2026-12-27"
+---
+
+## Description
+
+The Help button, support messages and tickets held by Mgmt, and feedback.
+
+- **Feature:** f-007; folder `shared-features\shared-f-007\`
+- **Forms:** help.HelpForm. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
+- **Server functions:** send_help_message, list_my_tickets, get_ticket, reply_to_ticket
+- **Tables:** help_outbox
+- **Depends on:** 10
+
+### Acceptance tests
+
+f-007-AT-01, f-007-AT-02, f-007-AT-03, f-007-AT-04, f-007-AT-05, f-007-AT-06, f-007-AT-07, f-007-AT-08, f-007-AT-09, f-007-AT-10, f-007-AT-11, f-007-AT-12, f-007-AT-14, f-007-AT-15, f-007-AT-16, f-007-AT-17
+
+Plus the catalogue tests of the test plan that apply to the paths touched: ST-01 to ST-15, LG-01 to LG-07, SC-01 to SC-07, SC-09, SC-12, SC-13 and BR-01 to BR-07.
+
+### Security criteria
+
+- B2 every server function states its access rule; tables are `client: none`; identity comes from the session; row ownership checked.
+- B10 Mgmt link: bearer token and timestamp, idempotency key, named actions only, every call audited.
+
+### From the plan
+
+Common. Data: outbox until Mgmt accepts; tickets are Mybizz's. Open to Owners while suspended.
+
+## Comments

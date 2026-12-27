@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="mb-1-fda-c19-app1" tests="5" failures="0" timestamp="2026-12-27T12:00:00">
+  <testcase name="PR-01"><system-out>Step 18 complete for run app1 in the ledger.</system-out></testcase>
+  <testcase name="DC-10"><system-out>pdlf-tickets/app1: 41 tickets; every dependency points to a lower number; all 29 features have a ticket (ticket-list.md); layouts and shared components are tickets 01 to 04; each ticket names its acceptance tests, security criteria and forms. Data Inventory: tickets 05 to 07, 09 to 12, 15 to 18, 21 to 26, 30 to 38. Client Exit: 36. Security Decisions: 05, 06, 09, 10, 11, 17.</system-out></testcase>
+  <testcase name="Ticket names and size"><system-out>Names hold small letters, digits and hyphens; the most forms on one ticket is 5.</system-out></testcase>
+  <testcase name="PR-04"><system-out>mb-sentinel-review at Medium: clear (triage finding mb-1-fda-app1-s19-001).</system-out></testcase>
+  <testcase name="Secret scan"><system-out>gitleaks on pdlf-tickets, pdlf-outputs/c19 and docs-local: no leaks (mb-1-fda-c19-app1-gitleaks.json).</system-out></testcase>
+</testsuite>
