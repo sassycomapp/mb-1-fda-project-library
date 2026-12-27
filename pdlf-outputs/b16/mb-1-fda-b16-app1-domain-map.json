@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": { "title": "Mybizz-FDA domain map", "quality_profile": "showcase" },
+  "components": [
+    { "id": "lead", "type": "database", "label": "Lead", "sublabel": "common", "pos": [40, 140], "size": [130, 60] },
+    { "id": "contact", "type": "database", "label": "Contact", "sublabel": "common", "pos": [260, 140], "size": [130, 60] },
+    { "id": "knowledge", "type": "database", "label": "Knowledge", "sublabel": "common", "pos": [480, 140], "size": [130, 60] },
+    { "id": "channel", "type": "external", "label": "Channel", "sublabel": "common", "pos": [40, 300], "size": [130, 60] },
+    { "id": "message", "type": "messagebus", "label": "Message", "sublabel": "common", "pos": [260, 300], "size": [130, 60] },
+    { "id": "draft", "type": "backend", "label": "Draft reply", "sublabel": "common", "pos": [480, 300], "size": [130, 60] },
+    { "id": "item", "type": "security", "label": "Action item", "sublabel": "common", "pos": [700, 300], "size": [130, 60] },
+    { "id": "member", "type": "external", "label": "Team member", "sublabel": "common", "pos": [920, 300], "size": [130, 60] },
+    { "id": "service", "type": "database", "label": "Service", "sublabel": "trade", "pos": [480, 460], "size": [130, 60] },
+    { "id": "booking", "type": "backend", "label": "Booking", "sublabel": "trade", "pos": [700, 460], "size": [130, 60] },
+    { "id": "availability", "type": "database", "label": "Availability", "sublabel": "trade", "pos": [920, 460], "size": [130, 60] }
+  ],
+  "connections": [
+    { "id": "a", "from": "channel", "to": "message", "variant": "emphasis" },
+    { "id": "b", "from": "message", "to": "draft", "variant": "emphasis" },
+    { "id": "c", "from": "draft", "to": "item", "variant": "emphasis" },
+    { "id": "d", "from": "item", "to": "member", "variant": "emphasis" },
+    { "id": "e", "from": "contact", "to": "message", "fromSide": "bottom", "toSide": "top" },
+    { "id": "f", "from": "contact", "to": "lead", "fromSide": "left", "toSide": "right" },
+    { "id": "g", "from": "knowledge", "to": "draft", "fromSide": "bottom", "toSide": "top" },
+    { "id": "h", "from": "booking", "to": "item", "fromSide": "top", "toSide": "bottom" },
+    { "id": "i", "from": "service", "to": "booking" },
+    { "id": "j", "from": "availability", "to": "booking", "fromSide": "left", "toSide": "right" },
+    { "id": "k", "from": "member", "to": "availability", "fromSide": "bottom", "toSide": "top" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Main line", "items": ["A channel brings in a message", "A draft reply is written for it", "An action item puts it before a team member"] },
+    { "dot": "rose", "title": "Also linked", "items": ["A booking belongs to a lead", "A booking is made with a team member", "Availability and bookings give the free slots"] }
+  ]
+}

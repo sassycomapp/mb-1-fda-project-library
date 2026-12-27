@@ -105,7 +105,7 @@ The risks of C section 15 stand with their answers. Added (likelihood and impact
 | Low price leaves thin margin when a client reaches fair-use caps | Low | Medium | Per-client caps (adr-fair-use-limits) |
 | An email opt-out is missed behind a signature or quoted text | High | High | Decision D12 |
 | A form or chat collects personal data with no privacy notice | Low | High | Decision D30 |
-| EU sales without an Article 27 representative | Medium | High | Decide before the first EU sign-up (Q4) |
+| EU sales without an Article 27 representative | Medium | High | The application is built for EU clients; David takes legal advice at the appropriate time (`planned-work/eu-representative.md`) |
 | Supplier behaviour not yet confirmed (Amazon SES, OpenRouter "ZDR only") | Medium | Medium | Checked before the first paying client (shared-f-018 and shared-f-022 research, section 3) |
 
 ## 12. Open Questions
@@ -117,7 +117,6 @@ Questions put to David at Step 12, with his answers.
 | Q1 | Hard Rule 4 promises one opt-out confirmation on every channel; the shared design confirms on SMS and WhatsApp only | Answered, agreed: keep the shared design, confirm on screen in webchat, send no email; Hard Rule 4 corrected (D29) | 12 |
 | Q2 | May the web form and webchat run before the client publishes a Privacy Policy? | Answered, agreed: both stay off until it is published; the wizard offers the ready clause (D30) | 12 |
 | Q3 | From day 7 of non-payment the team area is blocked, so replies needing approval wait although channels run to day 30 | Answered, agreed: keep it and say so in Mybizz's terms (D31) | 12 |
-| Q4 | Mybizz sells to EU businesses; no document covers an EU GDPR Article 27 representative, which normally costs a fee | Not decided: David asked what the law requires. EU GDPR Article 27 requires a representative where Article 3(2) applies, unless the processing is only occasional and low risk. Decision due before the first EU sign-up is accepted (`planned-work/eu-representative.md`); it does not hold up the build | 16 |
 
 ## 13. Success Criteria
 
@@ -286,7 +285,7 @@ Every feature of C section 6, with the rules, specification sections, tables, te
 
 ### f-031 Booking and scheduling — trade
 - Home: shared-features/shared-f-031. Parts used: f-031.1, .2, .6. Not .3, .4, .5.
-- Rules: 1 server computes free times; 2 assigned member first, becomes assigned; 3 meeting types, video links; 4 no double booking; 5 statuses, never deleted; 6 free booking confirmed at once; 7 invite, manage link, two reminders; 8 reschedule or cancel by link; 10 calendar, Staff own only; 11 optional Google busy-time sync; 14 recurring, at most 12 months; 16 acceptance, source, contact.
+- Rules: 1 server computes slots; 2 assigned member first, becomes assigned; 3 meeting types, video links; 4 no double booking; 5 statuses, never deleted; 6 free booking confirmed at once; 7 invite, manage link, two reminders; 8 reschedule or cancel by link; 10 calendar, Staff own only; 11 optional Google busy-time sync; 14 recurring, at most 12 months; 16 acceptance, source, contact.
   - Not: 9 (refunds; no payments), 12 (.3), 13 (.4), 15 (price rules of other products). Also not: room/equipment/places wording in 1 and 4, paid path in 6 and 14, portal in 8.
 - Specification: 1.1 Set-up; 1.2 Free times; 1.3 Booking (no payment, f-037, voice form, "Create your account"); 1.5 Statuses; 1.6 Reschedule and cancel (manage link only, no refunds); 1.7 Reminders; 1.8 Google Calendar; 1.9 step 3 Recurring; 1.11 The calendar; 1.12 Figures (summaries, f-012 usage, f-016, f-009, f-003 `team` check, f-021 events, f-026; not f-023, f-025, f-029, f-036, f-037, sample rows; of the assists only service_description); 2 to 6. Not 1.4, 1.10, 1.9 steps 1 and 2.
 - Tables: services, availability_rules, availability_exceptions, booking_metadata_schemas, bookings, service_performance, practitioner_performance, calendar_connections, recurring_series. Not group_sessions, resources. Link columns to tables mb-1-fda does not apply are left out (authoritative-schema.md rule).
@@ -301,7 +300,7 @@ Every feature of C section 6, with the rules, specification sections, tables, te
 - Tables: faqs, saved_replies (reads business_profile, services).
 - Tests: AT-01, 02, 04 to 19. Not 03.
 - Decisions: none in folder (suite 17, 26).
-- Marking note: reads f-031 `services` and free times (trade). Under adr-common-and-trade-modules decision 4, mb-1-fda records this plug-in point in its own ADR.
+- Marking note: reads f-031 `services` and slots (trade). Under adr-common-and-trade-modules decision 4, mb-1-fda records this plug-in point in its own ADR.
 
 ### f-044 Webchat channel — common
 - Home: shared-features/shared-f-044. Parts: .1, .2, .3 (all).
@@ -482,7 +481,7 @@ The client is the controller and Mybizz the processor of everything here, except
 | Action queue (`action_queue`) | Client | Owner, Manager all; Admin, Staff own or unassigned replies | Server; team | Personal | Contact life |
 | Consent and acceptance records (`consents`) | Client | Owner | Server | Personal | Acceptance records 7 years |
 | Data requests (`data_requests`) | Client | Owner | Owner | Personal | 2 years after closing |
-| Booking set-up (`services`, `availability_rules`, `availability_exceptions`, `booking_metadata_schemas`) | Client | Team; services and free times public | Owner, Manager; team member own hours | Public (services, free times), else Internal | Life of instance |
+| Booking set-up (`services`, `availability_rules`, `availability_exceptions`, `booking_metadata_schemas`) | Client | Team; services and slots public | Owner, Manager; team member own hours | Public (services, slots), else Internal | Life of instance |
 | Business profile, settings, knowledge (`business_profile`, `config`, `faqs`, `saved_replies`, `email_templates`, `email_config`, `whatsapp_templates`, `channel_status`, `onboarding_steps`) | Client | Team by role; settings Owner and Manager | Owner, Manager; Admin, Staff propose drafts | Internal | Life of instance |
 | Published policies (`policies`, `policy_clauses`, `clause_library`) | Client; library Mybizz | Public once published | Owner | Public when published, else Internal | Every published version kept |
 | Figures (`daily_summary`, `dashboard_alerts`, `report_schedules`, `service_performance`, `practitioner_performance`, `capture_metrics`) | Client | Owner, Manager; Staff own | Server | Internal | Life of instance |
@@ -613,7 +612,7 @@ App 1's `anvil.yaml` holds two tables, `users` and `files`, both `client: none`,
 | Table ownership | One feature owns each table and is the only writer of it; other features call its server functions (`lead` and `contact` writes through f-016, messages through f-048, items through f-049, bookings through f-031) |
 | Create flows | Enquiries are created by the server only, from a verified channel call; team records are created by a server function after role and field checks; bookings by f-031 in one transaction |
 | Edit flows | Forms send changed fields to a server function; no live row is writable from the browser; drafts are edited as a copy and sent with D32's one transaction |
-| Shape | Server functions return rows or model objects, or a restricted view where the row holds a column the role may not see (`users`, `vault`, `calendar_connections`, `config`, `bookings` link tokens); dicts for computed values (free times, figures) and provider payloads |
+| Shape | Server functions return rows or model objects, or a restricted view where the row holds a column the role may not see (`users`, `vault`, `calendar_connections`, `config`, `bookings` link tokens); dicts for computed values (slots, figures) and provider payloads |
 | Behaviour | Row rules (state changes, derived values) on model classes; rules across tables and every outside call in server modules; pure rules in pure modules |
 | Trust | Identity, role, ownership, amounts and times come from the server; every argument from a browser, webhook or AI answer is checked |
 
@@ -641,7 +640,7 @@ Packages are those of architecture reference section 7 with D26. Each server pac
 | `server_pipeline/routing` | Approval mode, review marks and restriction deciding send, queue or block (`decide`) |
 | `server_pipeline/claims` | Checking a draft against the knowledge pack |
 | `server_auth/access` | Which role reaches which row |
-| `server_bookings/free_times` | Free times, time zones, clock changes |
+| `server_bookings/free_times` | Slots, time zones, clock changes |
 | `server_followups/due` | Which lead is due a follow-up |
 | `server_shared/limits` | Rate and hourly send limit arithmetic |
 | `server_shared/links` | Signing and checking booking and confirmation links (D13) |

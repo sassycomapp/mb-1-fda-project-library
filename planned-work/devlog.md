@@ -10,11 +10,11 @@ Where this project stands in PDLF. It is made from the PDLF ledger every time a 
 
 ## Run `app1` — New application with context
 
-**Mybizz-FDA: 0 of 8 planned stops passed, plus the ticket groups, not set yet**
+**Mybizz-FDA: 1 of 8 planned stops passed, plus the ticket groups, not set yet**
 
-**Now:** Between two steps. Step 16, Domain modeling, is next.
+**Now:** Between two steps. Step 17, Create Anvil Data Tables, is next.
 
-**Next stop:** after Step 16: David approves the data design.
+**Next stop:** after Step 21: David approves the concept.
 
 **Waiting for David:** nothing.
 
@@ -33,20 +33,20 @@ Steps 47 and 48 run in App 3's own run, and Step 49 in Mgmt's.
 | 8 | Create Mgmt | Not required |  |
 | 9 | Feature for Mgmt | Not required |  |
 | 10 | Update to Mgmt | Not required |  |
-|  | **Phase B — Discover and Define** | **WIP** |  |
+|  | **Phase B — Discover and Define** | **Finished** |  |
 | 11 | Init | Run Completed | Build Complete (with open issues: 1) |
 | 12 | Office hours | Run Completed | Build Complete (without open issues) |
 | 14 | CEO review | Run Completed | Build Complete (without open issues) |
 | 15 | Engineering review | Run Completed | Build Complete (without open issues) |
-| 16 | Domain modeling (Gate) | Not started |  |
-| 🛑 | **STOP 1: David approves the data design** | **Next stop** |  |
+| 16 | Domain modeling (Gate) | Run Completed | Build Complete (without open issues) |
+| 🛑 | **STOP 1: David approves the data design** | **Passed** |  |
 |  | **Phase C — Design and Plan** | **Not started** |  |
 | 17 | Create Anvil Data Tables | Not started |  |
 | 18 | Pull to local | Not started |  |
 | 19 | Tickets | Not started |  |
 | 20 | Design system | Not started |  |
 | 21 | Concept check (Gate) | Not started |  |
-| 🛑 | **STOP 2: David approves the concept** | **Not reached** |  |
+| 🛑 | **STOP 2: David approves the concept** | **Next stop** |  |
 | 22 | Screen requirements | Not started |  |
 | 23 | Design review | Not started |  |
 | 26 | Screens approved (Gate) | Not started |  |

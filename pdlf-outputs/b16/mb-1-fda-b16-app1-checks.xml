@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="mb-1-fda-b16-app1" tests="6" failures="0" timestamp="2026-12-27T09:00:00">
+  <testcase name="PR-03"><system-out>gates row domain-locked passed, approved 2026-12-27 07:03:46+00, written by David's pdlf-gate.sh.</system-out></testcase>
+  <testcase name="PR-01"><system-out>Entry record in the ledger; Step 15 complete for run app1 (mb-1-fda-b15-app1-receipt.md).</system-out></testcase>
+  <testcase name="DC-09"><system-out>GLOSSARY.md: Service, Booking, Availability rule, Availability exception, Slot, Recurring series, each with one meaning, marked trade, held by the f-031 tables of design-doc.md 23.3; front desk terms in the common glossary; "multi-tenant" only in statements that the model is not one; the plan and test plan reworded to "slots" and "booking"; access matrix parses.</system-out></testcase>
+  <testcase name="PR-05"><system-out>ts_report.py --check passes for the b11, b12, b14 and b15 receipts.</system-out></testcase>
+  <testcase name="PR-06"><system-out>mb-1-fda-b16-app1-gitleaks.json: no leaks in the project library.</system-out></testcase>
+  <testcase name="PR-04"><system-out>Sentinel Low/Medium: clear (finding b16-app1-sentinel). Earlier finding b11-app1-01 accepted by David.</system-out></testcase>
+</testsuite>

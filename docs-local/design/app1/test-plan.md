@@ -510,13 +510,13 @@ No rooms, payment or portal clauses.
 
 | Test | Starting state | Action | Passes when |
 |---|---|---|---|
-| f-031-AT-01 | A practitioner 09:00–17:00, a 60-minute service with 15 minutes buffer, a booking 10:00–11:00, an exception 14:00–15:00 | Ask free times for the day | No time overlaps 10:00–11:15 or 14:00–15:00; none ends after 17:00 |
+| f-031-AT-01 | A practitioner 09:00–17:00, a 60-minute service with 15 minutes buffer, a booking 10:00–11:00, an exception 14:00–15:00 | Ask for slots for the day | No time overlaps 10:00–11:15 or 14:00–15:00; none ends after 17:00 |
 | f-031-AT-02 | Minimum notice 2 hours, window 90 days | Ask times for now + 1 hour and for day 91 | Neither is offered |
 | f-031-AT-03 | Two practitioners, one with three bookings that day | Book "any available" | The practitioner with fewer bookings is booked |
 | f-031-AT-04 | Mybizz-FDA, a lead assigned to Ana | Open the booking page from the lead | Ana's times are offered first; booking moves the lead to `meeting_booked` |
 | f-031-AT-05 | `at_customer` with 30 minutes travel | Ask times around a 12:00 booking | No time lies within 30 minutes of it |
 | f-031-AT-06 | A video service, practitioner with Google connected | Book | The confirmation carries a Google Meet link |
-| f-031-AT-07 | Two customers choose the same slot | Both confirm at once | One booking succeeds; the other gets `slot_taken` with the nearest free times |
+| f-031-AT-07 | Two customers choose the same slot | Both confirm at once | One booking succeeds; the other gets `slot_taken` with the nearest slots |
 | f-031-AT-08 | A `confirmed` booking | Delete it through any function | No function deletes; only cancel exists |
 | f-031-AT-09 | A free consultation | Book | `confirmed` at once; confirmation with `.ics` and manage link |
 | f-031-AT-13 | A booking tomorrow at 10:00 | Run the reminder task at 10:00 today and at 09:00 tomorrow, twice each | One 24-hour and one 1-hour reminder, each once |
@@ -525,14 +525,14 @@ No rooms, payment or portal clauses.
 | f-031-AT-16 | A manage link | Use it after the start, and 21 times in an hour | `not_found` after the start; `rate_limited` on the 21st |
 | f-031-AT-20 | A Staff practitioner | Call `get_calendar_items` for another practitioner | Only the Staff member's own items return |
 | f-031-AT-21 | The calendar open in week view | Change a booking elsewhere | The calendar shows it within 60 seconds; each navigation is one server call |
-| f-031-AT-22 | Google connected with a busy event 13:00–14:00 | Ask free times; then delete the Mybizz event in Google | 13:00–14:00 is not offered; the booking is flagged for the team member |
+| f-031-AT-22 | Google connected with a busy event 13:00–14:00 | Ask for slots; then delete the Mybizz event in Google | 13:00–14:00 is not offered; the booking is flagged for the team member |
 | f-031-AT-23 | — | Inspect what the sync reads | Only free/busy and its own events |
 | f-031-AT-24 | A calendar connection in progress | Send the relay a `state` with a changed instance address, an expired `state`, and a used nonce | Each is refused; no code reaches an instance; no token is stored |
 | f-031-AT-28 | A weekly series for 8 weeks, one week clashing | Create it | 7 bookings created; the clash is listed to move |
 | f-031-AT-30 | A booking from a LinkedIn landing page link | Book | `source_detail` holds the `utm_*` values; the contact exists |
 | f-031-AT-31 | Terms published | Book as a visitor | The acceptance box is shown and recorded |
 | f-031-AT-32 | A booking marked completed | Complete it | `booking_completed` is fired once with service name and team member; the on-the-day amount is invoiced |
-| f-031-AT-36 | A confirmed appointment | Repeat it with an end date 13 months ahead | Refused `invalid` |
+| f-031-AT-36 | A confirmed booking | Repeat it with an end date 13 months ahead | Refused `invalid` |
 | f-031-AT-38 | A connected team member with a private event in the main calendar | Inspect the granted scopes and the requests to Google | Only `calendar.freebusy` and `calendar.app.created`; no details of the private event are read |
 
 ### f-043
