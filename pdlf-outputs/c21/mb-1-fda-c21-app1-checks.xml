@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="mb-1-fda Step 21 app1" tests="5" failures="0">
+<testsuite name="mb-1-fda Step 21 app1" tests="6" failures="0">
   <testcase name="PR-01"><system-out>Ledger: entry row (step 03) complete and step 20 complete for run app1.</system-out></testcase>
   <testcase name="DC-11"><system-out>Evidence: mb-1-fda-c21-app1-concept-check.md. Every feature and every pair of concept documents named; first concept compared, every difference decided; features equal the register's; fixed checks pass; 47 contradictions corrected on David's decision, none remains.</system-out></testcase>
   <testcase name="PR-05"><system-out>ts_report.py --check: the receipts of c17, c18, c19 and c20 match their evidence.</system-out></testcase>
   <testcase name="PR-04"><system-out>Sentinel ran at Medium on the report: clear. Ledger triage_findings row mb-1-fda-app1-s21-001.</system-out></testcase>
   <testcase name="PR-06"><system-out>Evidence: mb-1-fda-c21-app1-gitleaks.json. No leaks found in the project library's working tree.</system-out></testcase>
+  <testcase name="PR-03"><system-out>Ledger gates row id 4: concept-locked passed, approved 2026-12-27 15:10:14 UTC, written by David with pdlf-gate.sh.</system-out></testcase>
 </testsuite>

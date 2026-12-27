@@ -10,11 +10,11 @@ Where this project stands in PDLF. It is made from the PDLF ledger every time a 
 
 ## Run `app1` — New application with context
 
-**Mybizz-FDA: 1 of 15 planned stops passed**
+**Mybizz-FDA: 2 of 15 planned stops passed**
 
-**Now:** Step 21, Concept check.
+**Now:** Between two steps. Step 22, Screen requirements, is next.
 
-**Next stop:** after Step 21: David approves the concept.
+**Next stop:** after Step 26: David approves the screens.
 
 **Waiting for David:** nothing.
 
@@ -45,12 +45,12 @@ Steps 47 and 48 run in App 3's own run, and Step 49 in Mgmt's.
 | 18 | Pull to local | Run Completed | Build Complete (without open issues) |
 | 19 | Tickets | Run Completed | Build Complete (without open issues) |
 | 20 | Design system | Run Completed | Build Complete (without open issues) |
-| 21 | Concept check (Gate) | WIP |  |
-| 🛑 | **STOP 2: David approves the concept** | **Next stop** |  |
+| 21 | Concept check (Gate) | Run Completed | Build Complete (without open issues) |
+| 🛑 | **STOP 2: David approves the concept** | **Passed** |  |
 | 22 | Screen requirements | Not started |  |
 | 23 | Design review | Not started |  |
 | 26 | Screens approved (Gate) | Not started |  |
-| 🛑 | **STOP 3: David approves the screens** | **Not reached** |  |
+| 🛑 | **STOP 3: David approves the screens** | **Next stop** |  |
 |  | **Phase D — Scaffold and Assemble** | **Not started** |  |
 | 31 | Scaffold plan | Not started |  |
 | 32 | Create the scaffold | Not started |  |
