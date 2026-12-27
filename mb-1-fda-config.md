@@ -7,7 +7,7 @@ doc-id: "mb-ef85a726"
 
 ## Identity
 
-- Project: Mybizz-FDA, slug `mb-1-fda`; documentation repository; status: PDLF run `app1`, passed gate `domain-locked`, next Step 17.
+- Project: Mybizz-FDA, slug `mb-1-fda`; documentation repository; status: PDLF run `app1`, passed gate `concept-locked`, next Step 22.
 
 ## Repositories
 
