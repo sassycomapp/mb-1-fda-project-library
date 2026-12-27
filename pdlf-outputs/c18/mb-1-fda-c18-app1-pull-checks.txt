@@ -1,0 +1,5 @@
+Pull: PULLED: mb-1-fda-app1 is at 7393d87
+git status --short: []
+master: 7393d87b875d4c5cbb63f7979d897b75fac24e1f
+origin/master: 7393d87b875d4c5cbb63f7979d897b75fac24e1f
+git diff --name-only 7393d87 master: []

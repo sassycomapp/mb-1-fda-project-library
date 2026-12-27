@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="mb-1-fda-c18-app1" tests="8" failures="0" timestamp="2026-12-27T10:09:20">
+  <testcase name="PR-01"><system-out>Entry record in the ledger (step 03); Step 17 complete for run app1 (steps id 24).</system-out></testcase>
+  <testcase name="Clean"><system-out>mb-1-fda-c18-app1-pull-checks.txt: git status prints nothing.</system-out></testcase>
+  <testcase name="Level"><system-out>mb-1-fda-c18-app1-pull-checks.txt: master equals origin/master after the pull.</system-out></testcase>
+  <testcase name="Expected change"><system-out>mb-1-fda-c18-app1-schema-match.txt: db_schema in anvil.yaml equals application-schema.md in table, column and type: 55 tables, 708 columns, 0 differences.</system-out></testcase>
+  <testcase name="Nothing else"><system-out>mb-1-fda-c18-app1-pull-checks.txt: no file differs between Step 17's recorded commit 7393d87 and master.</system-out></testcase>
+  <testcase name="Validates"><system-out>mb-1-fda-c18-app1-st01-validate.json: anvil --json validate reports valid.</system-out></testcase>
+  <testcase name="PR-10"><system-out>mb-1-fda-c18-app1-pull-checks.txt and mb-1-fda-c18-app1-st01-validate.json: no unexpected file changed and the app validates.</system-out></testcase>
+  <testcase name="Secret scan"><system-out>mb-1-fda-c18-app1-gitleaks.json: no leaks.</system-out></testcase>
+</testsuite>
