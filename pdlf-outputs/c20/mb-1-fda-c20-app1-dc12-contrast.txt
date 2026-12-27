@@ -1,0 +1,9 @@
+DC-12 contrast computation, theme file m3-custom-theme/theme/assets/m3x/palettes.css (commit a79f95f5)
+Text pairs 4.5:1, control pairs (outline on each surface) 3:1. Status colours are computed for information: they carry no text or control (DESIGN.md, Status colours).
+palette/mode sets 16 pairs checked 768 failures 0 missing 0
+
+status-success #2DB52D below 4.5 {'light': (56, 2.09)}
+status-success #2DB52D below 3.0 {'light': (56, 2.09)}
+status-pending #FF6600 below 4.5 {'light': (56, 2.27), 'dark': (8, 4.18)}
+status-pending #FF6600 below 3.0 {'light': (56, 2.27)}
+DESIGN.md holds no colour, font size or spacing value

@@ -12,7 +12,7 @@ Where this project stands in PDLF. It is made from the PDLF ledger every time a 
 
 **Mybizz-FDA: 1 of 15 planned stops passed**
 
-**Now:** Between two steps. Step 20, Design system, is next.
+**Now:** Between two steps. Step 21, Concept check, is next.
 
 **Next stop:** after Step 21: David approves the concept.
 
@@ -44,7 +44,7 @@ Steps 47 and 48 run in App 3's own run, and Step 49 in Mgmt's.
 | 17 | Create Anvil Data Tables | Run Completed | Build Complete (without open issues) |
 | 18 | Pull to local | Run Completed | Build Complete (without open issues) |
 | 19 | Tickets | Run Completed | Build Complete (without open issues) |
-| 20 | Design system | Not started |  |
+| 20 | Design system | Run Completed | Build Complete (without open issues) |
 | 21 | Concept check (Gate) | Not started |  |
 | 🛑 | **STOP 2: David approves the concept** | **Next stop** |  |
 | 22 | Screen requirements | Not started |  |

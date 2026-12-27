@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="mb-1-fda Step 20 app1" tests="3" failures="0">
+  <testcase name="PR-01"><system-out>Ledger: entry row (step 03) complete and step 19 complete for run app1.</system-out></testcase>
+  <testcase name="DC-12"><system-out>Evidence: mb-1-fda-c20-app1-dc12-contrast.txt. 768 text and control pairs, 8 palettes in light and dark, 0 failures; excluded components named; no value defined in DESIGN.md.</system-out></testcase>
+  <testcase name="PR-06"><system-out>Evidence: mb-1-fda-c20-app1-gitleaks.json.</system-out></testcase>
+</testsuite>
