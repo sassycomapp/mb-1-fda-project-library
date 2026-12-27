@@ -19,7 +19,7 @@ Cards, activity feed, alerts, analytics views, PDF and CSV export and scheduled 
 
 ### Acceptance tests
 
-f-005-AT-01, f-005-AT-02, f-005-AT-03, f-005-AT-04, f-005-AT-05, f-005-AT-08, f-005-AT-09, f-005-AT-10, f-005-AT-11, f-005-AT-12, f-005-AT-13, f-005-AT-14, f-005-AT-15, f-005-AT-16, f-005-AT-17, f-005-AT-18, f-005-AT-19, f-005-AT-20, f-005-AT-21
+f-005-AT-01, f-005-AT-02, f-005-AT-03, f-005-AT-04, f-005-AT-05, f-005-AT-08, f-005-AT-09, f-005-AT-10, f-005-AT-11, f-005-AT-12, f-005-AT-13, f-005-AT-14, f-005-AT-15, f-005-AT-16, f-005-AT-17, f-005-AT-18, f-005-AT-19, f-005-AT-20, f-005-AT-21, f-026-AT-25, f-049-AT-19
 
 Plus the catalogue tests of the test plan that apply to the paths touched: ST-01 to ST-15, LG-01 to LG-07, SC-01 to SC-07, SC-09, SC-12, SC-13 and BR-01 to BR-07.
 

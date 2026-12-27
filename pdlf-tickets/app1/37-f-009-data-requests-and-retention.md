@@ -19,7 +19,7 @@ Data requests: find the person, access export, erasure across every feature's ha
 
 ### Acceptance tests
 
-f-009-AT-08, f-009-AT-09, f-009-AT-10, f-009-AT-11, f-009-AT-12, f-009-AT-13, f-009-AT-14, f-009-AT-16, f-009-AT-17, f-009-AT-18, f-009-AT-19, f-009-AT-20
+f-009-AT-08, f-009-AT-09, f-009-AT-10, f-009-AT-11, f-009-AT-12, f-009-AT-13, f-009-AT-14, f-009-AT-16, f-009-AT-17, f-009-AT-18, f-009-AT-19, f-009-AT-20, f-016-AT-19, f-018-AT-19, f-048-AT-24
 
 Plus the catalogue tests of the test plan that apply to the paths touched: ST-01 to ST-15, LG-01 to LG-07, SC-01 to SC-07, SC-09, SC-12, SC-13 and BR-01 to BR-07.
 

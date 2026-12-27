@@ -19,7 +19,7 @@ One intake module for every channel: store first, ignore repeats in one transact
 
 ### Acceptance tests
 
-f-048-AT-01, f-048-AT-02, f-048-AT-03, f-048-AT-04, f-048-AT-05, f-048-AT-06, f-048-AT-07, f-048-AT-08, f-048-AT-09, f-048-AT-12, f-048-AT-13, f-048-AT-14, f-048-AT-15, f-048-AT-16, f-048-AT-17, f-048-AT-18, f-048-AT-20, f-048-AT-21, f-048-AT-22, f-048-AT-23, f-048-AT-26
+f-048-AT-01, f-048-AT-03, f-048-AT-04, f-048-AT-05, f-048-AT-06, f-048-AT-07, f-048-AT-08, f-048-AT-09, f-048-AT-12, f-048-AT-13, f-048-AT-14, f-048-AT-15, f-048-AT-16, f-048-AT-17, f-048-AT-18, f-048-AT-20, f-048-AT-26, f-043-AT-07, f-043-AT-17
 
 Plus the catalogue tests of the test plan that apply to the paths touched: ST-01 to ST-15, LG-01 to LG-07, SC-01 to SC-07, SC-09, SC-12, SC-13 and BR-01 to BR-07.
 

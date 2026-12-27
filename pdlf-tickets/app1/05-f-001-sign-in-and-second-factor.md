@@ -9,11 +9,11 @@ updated: "2026-12-27"
 
 ## Description
 
-Sign-in with email and password, the required second factor, set-password from an invitation, password reset, sessions and limits. Builds the `send_email` seam for system emails (with the test fake of the email adapter), `check_rate`, and the audit write the later tickets use. Sets the sign-in settings of the app.
+Sign-in with email and password, the required second factor, set-password from an invitation, password reset, sessions and limits. Builds the `send_email` seam for system emails (with the test fake of the email adapter), `check_rate`, and the audit write the later tickets use. Also builds the seams later features complete: `register_personal_data` and `is_restricted` (ticket 37), `register_summary` and `register_alert` (ticket 34), `raise_item`, `register_event` and `fire_event` (ticket 26), `reset_followup` (ticket 28) and `is_live` (ticket 40). Sets the sign-in settings of the app.
 
 - **Feature:** f-001; folder `shared-features\shared-f-001\`
 - **Forms:** auth.LoginForm, auth.SetPasswordForm. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
-- **Server functions:** set_password, get_my_account
+- **Server functions:** set_password, get_my_account, register_personal_data, register_summary, register_alert, raise_item, register_event, fire_event, reset_followup, is_restricted, is_live (server only, seams)
 - **Tables:** users, rate_limits, activity_log
 - **Depends on:** 01, 02
 

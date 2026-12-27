@@ -9,11 +9,11 @@ updated: "2026-12-27"
 
 ## Description
 
-The Owner's setup wizard in the product's step order with save, skip and resume, each feature's check, going live and the holding page. `request_domain_records` and `check_domain_records` are not built (D1: Settings, Email).
+The Owner's setup wizard in the product's step order with save, skip and resume, each feature's check, going live and the holding page. `request_domain_records` and `check_domain_records` belong to ticket 17 (D1: Settings, Email), not to the wizard.
 
 - **Feature:** f-003.2; folder `shared-features\shared-f-003\`
 - **Forms:** onboarding.WizardForm, public_pages.HoldingForm. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
-- **Server functions:** get_wizard, complete_step, skip_step
+- **Server functions:** get_wizard, complete_step, skip_step, create_wizard_steps (management action)
 - **Tables:** onboarding_steps, business_profile
 - **Depends on:** 07 to 23, 26 to 33
 
@@ -27,6 +27,7 @@ Plus the catalogue tests of the test plan that apply to the paths touched: ST-01
 
 - B2 every server function states its access rule; tables are `client: none`; identity comes from the session; row ownership checked.
 - B3 sign-in: second factor, lock after 5 failures, 30-minute idle end, fresh second factor for high-value actions.
+- B10 Mgmt link: Bearer token compared in constant time, TLS, named actions only, every call audited, rate limited.
 
 ### From the plan
 

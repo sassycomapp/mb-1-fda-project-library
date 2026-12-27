@@ -26,10 +26,10 @@ Plus the catalogue tests of the test plan that apply to the paths touched: ST-01
 ### Security criteria
 
 - B1 public input: server validation, limit per address (D41), allowed domains, escaped output, signed links with expiry.
-- B8 AI provider: minimum context, spend cap, claim check, human approval of every reply.
+- B8 AI provider: minimum context, spend cap, claim check, a person approves every reply the AI writes.
 
 ### From the plan
 
-Common. Visitor audio is not stored: discarded after transcription. Voice cap counts with the AI ceiling.
+Common. Visitor audio is not stored: discarded after transcription. Voice is paid by Mybizz and limited by the fair-use limits; the client's AI ceiling covers drafting only.
 
 ## Comments

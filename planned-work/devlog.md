@@ -12,7 +12,7 @@ Where this project stands in PDLF. It is made from the PDLF ledger every time a 
 
 **Mybizz-FDA: 1 of 15 planned stops passed**
 
-**Now:** Between two steps. Step 21, Concept check, is next.
+**Now:** Step 21, Concept check.
 
 **Next stop:** after Step 21: David approves the concept.
 
@@ -45,7 +45,7 @@ Steps 47 and 48 run in App 3's own run, and Step 49 in Mgmt's.
 | 18 | Pull to local | Run Completed | Build Complete (without open issues) |
 | 19 | Tickets | Run Completed | Build Complete (without open issues) |
 | 20 | Design system | Run Completed | Build Complete (without open issues) |
-| 21 | Concept check (Gate) | Not started |  |
+| 21 | Concept check (Gate) | WIP |  |
 | 🛑 | **STOP 2: David approves the concept** | **Next stop** |  |
 | 22 | Screen requirements | Not started |  |
 | 23 | Design review | Not started |  |
@@ -71,7 +71,7 @@ Steps 47 and 48 run in App 3's own run, and Step 49 in Mgmt's.
 | 🛑 | **STOP 5: David tries the finished features and approves the group** | **Not reached** |  |
 |  | Tickets 07 to 11: Fill in the business profile, change the colours, store a key in the Vault. The management link and storage have no screen | Not started |  |
 | 🛑 | **STOP 6: David tries the finished features and approves the group** | **Not reached** |  |
-|  | Tickets 12 to 16: Add and import contacts and leads, set services and opening hours, publish the Privacy Policy | Not started |  |
+|  | Tickets 12 to 16: Add and import contacts and leads, set services and availability, publish the Privacy Policy | Not started |  |
 | 🛑 | **STOP 7: David tries the finished features and approves the group** | **Not reached** |  |
 |  | Tickets 17 to 21: Book a time as a visitor, receive the emails, reschedule, see the calendar, connect Google Calendar | Not started |  |
 | 🛑 | **STOP 8: David tries the finished features and approves the group** | **Not reached** |  |

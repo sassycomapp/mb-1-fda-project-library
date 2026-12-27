@@ -1,6 +1,6 @@
 ---
 title: "legal-policies"
-updated: "2026-12-26"
+updated: "2026-12-27"
 doc-id: "mb-52e5ef6a"
 ---
 # Mybizz-FDA — Legal Policies
@@ -19,7 +19,7 @@ The client writes its own Privacy Policy and Terms in the Clause Builder, the on
 
 **7.1 Privacy Policy clause** (offered for the client's Privacy Policy, linked beside the enquiry form and inside the website chat):
 
-> When you contact [Business name] by email, our website form, website chat, WhatsApp or SMS, [Business name] uses Mybizz-FDA, a front-desk service provided by Mybizz, to receive your message, draft a reply with the help of artificial intelligence, and arrange meetings. Your message and contact details are used only to answer your enquiry and keep a record of our conversation. If you speak to our website chat, your recording is turned into text and then discarded. Reply STOP at any time and you will receive no further automatic messages.
+> When you contact [Business name] by email, our website form, website chat, WhatsApp or SMS, [Business name] uses Mybizz-FDA, a front-desk service provided by Mybizz, to receive your message, draft a reply with the help of artificial intelligence, and arrange meetings. Your message and contact details are used only to answer your enquiry and keep a record of our conversation. If you speak to our website chat, your recording is turned into text and then discarded. Reply STOP at any time and you will receive no further automatic messages. If you use our website chat, your browser stores a random key so that you can see the conversation again; it is removed 30 days after your last message.
 
 **7.2 AI line** (shown at the start of every website chat):
 

@@ -9,11 +9,11 @@ updated: "2026-12-27"
 
 ## Description
 
-The Vault: the client's keys encrypted, its own second code, values never shown again, age warnings, and the platform credentials read from instance settings. `vault_open` and the reset flow.
+The Vault: the client's keys encrypted, its own second code, values never shown again, age warnings, and the platform credentials read from instance settings. `vault_open` and the reset flow. Builds the `push_event` seam with its test fake, completed by ticket 10.
 
 - **Feature:** f-002; folder `shared-features\shared-f-002\`
 - **Forms:** settings.VaultForm. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
-- **Server functions:** vault_status, vault_start_enrolment, vault_confirm_enrolment, vault_open, vault_close, vault_list, vault_save, vault_delete, vault_request_code_reset, vault_complete_code_reset, get_platform_secret (server only)
+- **Server functions:** vault_status, vault_start_enrolment, vault_confirm_enrolment, vault_open, vault_close, vault_list, vault_save, vault_delete, vault_request_code_reset, vault_complete_code_reset, get_platform_secret (server only), push_event (server only, seam)
 - **Tables:** vault, vault_codes
 - **Depends on:** 06, 07
 

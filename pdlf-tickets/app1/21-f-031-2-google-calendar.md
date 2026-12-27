@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 ## Description
 
-Each team member connects their Google Calendar through the Mgmt relay; busy times, the Mybizz bookings calendar, Meet links, watch channels and disconnect. Builds `raise_item` for `booking_changed`, completed by ticket 26.
+Each team member connects their Google Calendar through the Mgmt relay; busy times, the Mybizz bookings calendar, Meet links, watch channels and disconnect. Raises `booking_changed` items through `raise_item`, completed by ticket 26.
 
 - **Feature:** f-031.2; folder `shared-features\shared-f-031\`
 - **Forms:** settings.AccountForm (My calendar). Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
@@ -27,7 +27,7 @@ Plus the catalogue tests of the test plan that apply to the paths touched: ST-01
 
 - B2 every server function states its access rule; tables are `client: none`; identity comes from the session; row ownership checked.
 - B7 calendar: token in the Vault per member, narrowest scope, removed at deactivation.
-- B10 Mgmt link: bearer token and timestamp, idempotency key, named actions only, every call audited.
+- B10 Mgmt link: Bearer token compared in constant time, TLS, named actions only, every call audited, rate limited.
 
 ### From the plan
 

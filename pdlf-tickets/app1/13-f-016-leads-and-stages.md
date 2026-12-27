@@ -19,7 +19,7 @@ Leads and their stages, assignment, next action and archive, with the Mybizz-FDA
 
 ### Acceptance tests
 
-f-016-AT-17
+f-016-AT-17, f-016-a-AT-05
 
 Plus the catalogue tests of the test plan that apply to the paths touched: ST-01 to ST-15, LG-01 to LG-07, SC-01 to SC-07, SC-09, SC-12, SC-13 and BR-01 to BR-07.
 
@@ -29,6 +29,6 @@ Plus the catalogue tests of the test plan that apply to the paths touched: ST-01
 
 ### From the plan
 
-Common. Data: Personal, contact life. Staff write stage and next action only.
+Common. Data: Personal, contact life. Staff move, assign, set the next action (with `next_action_at`) of and archive their own leads.
 
 ## Comments

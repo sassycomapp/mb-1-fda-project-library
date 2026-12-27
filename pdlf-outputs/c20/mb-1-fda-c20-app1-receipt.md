@@ -68,7 +68,7 @@ None
 
 ## Notes for next session
 
-David approved DESIGN.md and the shared tone on 2026-12-27. For the Step 21 stop: put [[[mb-1-fda-project-library:pdlf-outputs/c20/outside/project-library-global/shared-features/shared-f-010/specification]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c20/outside/project-library-global/shared-features/shared-f-010/specification.md) in place. The theme status colour roles are due before the first forms.
+David approved DESIGN.md and the shared tone on 2026-12-27. For the Step 21 stop: put [[[default:shared-features/shared-f-010/specification]]](C:/dev/project-library-global/shared-features/shared-f-010/specification.md) in place. The theme status colour roles are due before the first forms.
 
 ## Next action
 

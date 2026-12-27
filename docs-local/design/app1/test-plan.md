@@ -112,7 +112,7 @@ AT-01, 05, 15, 16 run with a registered mb-1-fda secret.
 
 ### f-003
 
-AT-17 runs on an mb-1-fda form.
+AT-17 runs on an mb-1-fda form. AT-01 to 08 and 28 to 36 are registration tests: registration runs in Mgmt (f-003.1) and they run there.
 
 | Test | Starting state | Action | Passes when |
 |---|---|---|---|
@@ -155,7 +155,7 @@ AT-01 runs with the mb-1-fda tabs.
 |---|---|---|---|
 | f-004-AT-01 | An `mb-3-cs` instance, signed in as Owner | Open Settings | The `mb-3-cs` tabs of specification 1.2 show, in order, and no other |
 | f-004-AT-02 | An instance of each product | `get_settings_tabs` as Owner | The tabs returned are the product's tabs of 1.2 |
-| f-004-AT-03 | Signed in as Manager | Open Settings, then call the Payment gateways tab's read function directly | Only the Manager tabs of 1.2 show; the direct call is refused with `not_allowed` |
+| f-004-AT-03 | Signed in as Manager | Open Settings, then call the AI tab's read function directly | Only the Manager tabs of 1.2 show; the direct call is refused with `not_allowed` |
 | f-004-AT-04 | Signed in as Admin, then as Staff | Look for Settings; call `get_settings_tabs` | No menu item; the call is refused with `not_allowed` |
 | f-004-AT-05 | Signed in as Owner | Change the business name | One `setting_changed` row holds the old and new name |
 | f-004-AT-06 | The setup wizard in progress | Open Business profile from the wizard | "Return to setup" shows and returns to the wizard |
@@ -180,7 +180,7 @@ AT-13 runs on an mb-1-fda alert; money part of AT-21 does not apply.
 | f-005-AT-04 | A business in `America/New_York` | A booking at 23:30 local time | It counts on that local day, not the UTC day |
 | f-005-AT-05 | One registered summary function fails | Run the summary task | The other figures are written; the failure is logged and retried next hour |
 | f-005-AT-08 | An instance of each product | Open the dashboard as Owner | The product's cards of 1.2 show, in order, and no other |
-| f-005-AT-09 | Revenue this week 1,200, last week 1,000 | Open the dashboard on "this week" | Revenue shows 1,200, +20% and the daily trend |
+| f-005-AT-09 | Bookings this week 12, last week 10 | Open the dashboard on "this week" | The bookings card shows 12, +20% and the daily trend |
 | f-005-AT-10 | Signed in as Staff with two bookings today, others with ten | Open the dashboard | Only the Staff member's cards and own two bookings show |
 | f-005-AT-11 | Signed in as Customer | Call `get_dashboard` | Refused with `not_allowed` |
 | f-005-AT-12 | Signed in as Admin | Open the activity feed | No entry outside the Admin role's sight shows |
@@ -345,7 +345,8 @@ AT-06 on embeds and public pages only.
 | f-012-AT-12 | A server function failing at one place | Make it fail 5 times in 10 minutes, then 20 more times in 30 minutes | One `error_threshold` event in the hour |
 | f-012-AT-13 | A scheduled task | Make it fail | One `task_failed` event with the task's name |
 | f-012-AT-14 | Mgmt answering | Send a Help message | The request reaches Mgmt with the event push token and returns the reference within 10 seconds |
-| f-012-AT-15 | Mgmt not answering | Ask for domain records in the setup wizard | After at most 10 seconds the step shows that Mybizz could not be reached; nothing is added to `mgmt_outbox` |
+| f-012-AT-15 | Mgmt not answering | Ask for domain records from Settings, Email | After at most 10 seconds the tab shows that Mybizz could not be reached; nothing is added to `mgmt_outbox` |
+| f-012-AT-16 | The SMS phone silent and the AI fallback in force | The next heartbeat | It carries the state of each channel, SMS shown as down, and the AI fallback |
 
 ### f-013
 
@@ -380,7 +381,7 @@ AT-06 runs only if demo functions are built.
 
 ### f-016
 
-No receipts or payment records; a booking replaces an invoice in AT-14.
+No receipts or payment records; a booking replaces an invoice in AT-14. No segments: AT-16 exports the contact list and AT-20 has no segment names.
 
 | Test | Starting state | Action | Passes when |
 |---|---|---|---|
@@ -388,11 +389,11 @@ No receipts or payment records; a booking replaces an invoice in AT-14.
 | f-016-AT-02 | A contact with a name | An order arrives with a different name for the same email | The name is unchanged; an `update_suggested` event is on the timeline |
 | f-016-AT-03 | A WhatsApp message from a known telephone number with no email | Receive it | It is matched to that contact |
 | f-016-AT-05 | Customers last active 30, 120 and 200 days ago | Run the nightly task | Their stages are `active`, `at_risk` and `lost` |
-| f-016-AT-06 | A contact with marketing consent | Set `do_not_contact`, then run every sending task | No reminder, follow-up, receipt or marketing message goes on any channel; the payment's receipt is in the portal |
+| f-016-AT-06 | A contact | Set `do_not_contact`, then run every sending task | No reminder, follow-up, receipt or marketing message goes on any channel; the payment's receipt is in the portal |
 | f-016-AT-08 | A contact with events and messages | Open the timeline; try to edit a note | Events and messages show in time order; no edit is offered and `add_note` adds a new note |
 | f-016-AT-09 | A Staff member with one booking | Open contacts | Only the booked contact opens; the contact list is refused |
 | f-016-AT-10 | Two contacts of one person, each with bookings | Merge them as Manager | Every booking links to the kept contact; the timelines join; the other contact is gone; the audit trail records it |
-| f-016-AT-12 | Contact A with `do_not_contact`, contact B with marketing consent | Merge B into A, then A into B | Both times the kept contact has `do_not_contact` true and both consent records |
+| f-016-AT-12 | Contact A with `do_not_contact`, contact B with an acceptance record | Merge B into A, then A into B | Both times the kept contact has `do_not_contact` true and both contacts' consent records |
 | f-016-AT-13 | Business time zone Europe/London, the day clocks change | Run the hourly task through the day | Lifecycle stages are recalculated exactly once that local date |
 | f-016-AT-14 | A contact with an invoice | Delete it as Owner | Refused with `has_records` |
 | f-016-AT-15 | A CSV of 100 rows, 10 matching existing contacts, 2 without email or telephone | Import it | 88 created, 10 matched, 2 refused with the reason |
@@ -413,7 +414,7 @@ Marketing and mailbox clauses do not apply.
 | f-018-AT-04 | Forwarding mode | Receive an email with an EICAR test virus, and one failing DMARC | The first is not stored; the second, failing DMARC under `p=quarantine`, is in Spam and reaches no front desk |
 | f-018-AT-05 | A verified domain | Send a booking confirmation | It leaves from `email_config.default_from`, DKIM-signed, DMARC-aligned; `email_log` is `sent` then `delivered` |
 | f-018-AT-06 | A Mybizz-FDA client without a domain | Reply to an enquiry | It leaves from `{instance-name}@reply.fda.mybizz.live` with the business name and the client's reply address |
-| f-018-AT-07 | One recipient for each stop reason of specification 1.3 step 2 | Send to each | Each is stopped with its reason in `email_log`; the test copy also writes `email_held` |
+| f-018-AT-07 | One recipient for each stop reason of specification 1.3 step 2 | Send to each | Each is stopped with its reason in `email_log` |
 | f-018-AT-08 | An address that hard-bounced | Send a confirmation and a marketing email to it | Both stopped `suppressed`; the contact's timeline shows the bounce |
 | f-018-AT-10 | Mgmt calls `email_pause` with `marketing`, then `all` | Send marketing, a confirmation and a password reset | Marketing stops; then everything stops except the password reset |
 | f-018-AT-11 | `email_log` rows 91 days old; a day of sending | Run the nightly run and the heartbeat | The old rows are gone; the usage carries the month and its `email_volume` so far, `marketing` and `all`, team inbox email included in `all` |
@@ -432,15 +433,15 @@ Marketing and mailbox clauses do not apply.
 | Test | Starting state | Action | Passes when |
 |---|---|---|---|
 | f-020-AT-01 | No contact for `anna@example.com` | Submit the enquiry form as Anna | One contact and one lead at `new_enquiry`, linked, created together |
-| f-020-AT-03 | A capture form | Submit without ticking the consent box | The contact has no marketing consent; the box was shown unticked; the Privacy Policy link is beside the form |
+| f-020-AT-03 | The web enquiry form | Open it and submit an enquiry | No consent box shows; the contact has no marketing consent; the Privacy Policy link is beside the form |
 | f-020-AT-04 | The enquiry form | Submit with the hidden field filled; submit within 2 seconds; submit 6 times in an hour from one address | Each stopped submission sees the thank-you and creates nothing; `spam_blocked` counts them |
 | f-020-AT-05 | The enquiry form | Submit with neither email nor telephone, and a message of 1,001 characters | Refused with `invalid_field` |
 | f-020-AT-06 | `allowed_origins` lists `abc.com` | Paste the line of code on `abc.com` and on `other.com` | The form shows on `abc.com` only |
 | f-020-AT-07 | The enquiry form on the client's website | Submit an enquiry | It appears at the front desk as a web form message of the new lead |
 | f-020-AT-12 | `account_state.public` `closed` | Open and submit each form | "Temporarily unavailable"; nothing is created |
 | f-020-AT-14 | Six submissions from one address | Inspect `rate_limits`, then run f-009's hourly clean-up after the hour | The row's identifier is `form:` and a hash, never the address; it is gone after the clean-up |
-| f-020-AT-15 | A capture form | Submit with the box ticked; open the confirmation link, then press Confirm | After submitting, consent is pending and no sequence email goes; opening the link alone changes nothing; after Confirm, consent is confirmed with the date and source, and the sequence sends |
 | f-020-AT-17 | A business in Italian | Open each form | Every fixed text is in Italian |
+| f-020-AT-18 | No Privacy Policy published; the website code on the client's site | Open the page; publish the Privacy Policy and open it again | No form shows and a direct submission creates nothing; after publishing, the form shows and accepts an enquiry |
 
 ### f-021
 
@@ -451,7 +452,7 @@ Plus f-016-a-AT-04 and AT-09.
 | f-021-AT-01 | Delay 48 hours, 2 attempts; an open lead whose customer has not replied for 49 hours | Run the hourly task | One follow-up is drafted on the same channel under the approval mode; `followup_count` is 1 |
 | f-021-AT-02 | The lead of AT-01 | The customer replies; run the task after 49 hours more | No further follow-up; `followup_count` is 0 |
 | f-021-AT-03 | A lead at 2 attempts with no reply | Run the task after the delay | No third follow-up; the lead is `stalled` |
-| f-021-AT-04 | Quiet leads: one `do_not_contact`, one restricted, one sample, and the account closed for a fourth business | Run the task | Nothing is drafted for any |
+| f-021-AT-04 | Quiet leads: one `do_not_contact`, one restricted, and the account closed for a third business | Run the task | Nothing is drafted for any |
 | f-021-AT-05 | A WhatsApp lead quiet for 30 hours who answered YES | Run the task | The follow-up uses an approved template |
 | f-021-AT-06 | A booking with a lead, assigned to Ben | Complete the booking | A follow-up draft for Ben is in the approval queue |
 
@@ -531,7 +532,7 @@ No rooms, payment or portal clauses.
 | f-031-AT-28 | A weekly series for 8 weeks, one week clashing | Create it | 7 bookings created; the clash is listed to move |
 | f-031-AT-30 | A booking from a LinkedIn landing page link | Book | `source_detail` holds the `utm_*` values; the contact exists |
 | f-031-AT-31 | Terms published | Book as a visitor | The acceptance box is shown and recorded |
-| f-031-AT-32 | A booking marked completed | Complete it | `booking_completed` is fired once with service name and team member; the on-the-day amount is invoiced |
+| f-031-AT-32 | A booking marked completed | Complete it | `booking_completed` is fired once with service name and team member |
 | f-031-AT-36 | A confirmed booking | Repeat it with an end date 13 months ahead | Refused `invalid` |
 | f-031-AT-38 | A connected team member with a private event in the main calendar | Inspect the granted scopes and the requests to Google | Only `calendar.freebusy` and `calendar.app.created`; no details of the private event are read |
 
@@ -580,6 +581,7 @@ No rooms, payment or portal clauses.
 | f-044-AT-17 | A keyboard-only visitor with a screen reader | Open the chat, send and receive | Every control reachable; the new reply announced |
 | f-044-AT-18 | The contact is `do_not_contact` | A reply is approved | Shown in the chat only; no email or SMS |
 | f-044-AT-19 | Instance `public` `closed` | Open a page of the site | No bubble; a direct call to `send` is refused quietly |
+| f-044-AT-20 | A webchat visitor who has left an email address | Send STOP | The chat shows the opt-out confirmation; no email is sent; `do_not_contact` is set |
 
 ### f-045
 
@@ -703,6 +705,8 @@ No rooms, payment or portal clauses.
 | f-049-AT-17 | A Staff member | Call `approve` on a reply assigned to another | `not_allowed` |
 | f-049-AT-19 | Ten approvals: 6 unedited, 2 with one word changed, 2 rewritten | Read the dashboard | `approvals_total` 10; `approvals_unedited` 8 |
 | f-049-AT-20 | The AI fallback in force | An enquiry arrives | An item with no draft; the team member writes and sends |
+| f-049-AT-21 | A booking message awaiting approval | Cancel the booking, then let another booking with a waiting message reach its start | Both items close and neither message is sent |
+| f-049-AT-22 | A `booking_changed` item assigned to a Staff member | That member and another Staff member open the queue | Only the assigned member sees it |
 
 ### f-016-a (mb-1-fda adaptation)
 

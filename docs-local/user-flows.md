@@ -13,7 +13,7 @@ Roles: Owner, Manager, Admin, Staff (the team), Customer and Visitor. Numbers in
 | Flow | Who | Steps | Ends with |
 |---|---|---|---|
 | UF-01 Sign in | Team | Email and password, then second factor; first time: set password from the invitation and enrol the second factor (05) | The home screen, the action queue |
-| UF-02 Set up the business (CF-2) | Owner | Wizard at first sign-in: language, business profile, AI helper, tone, services, lead rules, opening hours, channels, storage, approval, follow-up, legal, website code, contact import; optional steps can be skipped and resumed (40) | The instance is live |
+| UF-02 Set up the business (CF-2) | Owner | Wizard at first sign-in: language, business profile, AI helper, tone, services, lead rules, team and calendars, channels, storage, approval, follow-up, legal, website code, contact import; optional steps can be skipped and resumed (40) | The instance is live |
 | UF-03 Manage the team | Owner, Manager | Invite, change role, deactivate; the Owner reads the audit trail (06) | The person has the right access |
 | UF-04 Change settings | Owner, Manager | Settings, one tab for each subject: profile, colours, language, email, channels, booking, legal pages (07, 08, 16, 17) | Saved and audited |
 | UF-05 Store a key | Owner | Fresh sign-in, open the Vault, enter a key (09, 22) | The key is stored and never shown again |

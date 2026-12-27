@@ -19,7 +19,7 @@ Public pages `/book` and `/book/{team member}` with signed links (D13), the acce
 
 ### Acceptance tests
 
-f-031-AT-09, f-031-AT-14, f-031-AT-15, f-031-AT-16, f-031-AT-30, f-031-AT-31
+f-031-AT-09, f-031-AT-14, f-031-AT-15, f-031-AT-16, f-031-AT-30, f-031-AT-31, f-016-a-AT-03
 
 Plus the catalogue tests of the test plan that apply to the paths touched: ST-01 to ST-15, LG-01 to LG-07, SC-01 to SC-07, SC-09, SC-12, SC-13 and BR-01 to BR-07.
 

@@ -9,12 +9,12 @@ updated: "2026-12-27"
 
 ## Description
 
-`is_test_copy()` and its effects: held emails, no bucket actions, test payment keys, the banner. Hosting behaviour is checked against the release image.
+`is_test_copy()`, answering False. Hosting behaviour is checked against the release image. The test copy checks and its banner are not built (D11).
 
 - **Feature:** f-011.1; folder `shared-features\shared-f-011\`
-- **Forms:** none (banner on the layouts)
+- **Forms:** none
 - **Server functions:** is_test_copy (server only)
-- **Tables:** activity_log
+- **Tables:** none
 - **Depends on:** 11, 17
 
 ### Acceptance tests
@@ -25,11 +25,11 @@ Plus the catalogue tests of the test plan that apply to the paths touched: ST-01
 
 ### Security criteria
 
-- B10 Mgmt link: bearer token and timestamp, idempotency key, named actions only, every call audited.
+- B10 Mgmt link: Bearer token compared in constant time, TLS, named actions only, every call audited, rate limited.
 - B14 dependencies: pinned packages, secret scan.
 
 ### From the plan
 
-Common. A test copy holds no customer personal data, no Vault entry, no live key and no bucket key.
+Common. Mybizz-FDA has no Enterprise plan, so no client has a test copy.
 
 ## Comments

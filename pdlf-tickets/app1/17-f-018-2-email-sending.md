@@ -13,20 +13,20 @@ Sending through Amazon SES: completes `send_email` and its adapter, the client's
 
 - **Feature:** f-018.2; folder `shared-features\shared-f-018\`
 - **Forms:** settings.EmailTab. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
-- **Server functions:** get_email_settings, set_email_mode, get_templates, save_template, reset_template, send_email (server only)
+- **Server functions:** get_email_settings, set_email_mode, get_templates, save_template, reset_template, request_domain_records, check_domain_records, email_pause (management action), the SES events endpoint, send_email (server only)
 - **Tables:** email_config, email_log, email_suppressions, email_templates, delivery_logs
 - **Depends on:** 09, 10, 11, 12
 
 ### Acceptance tests
 
-f-018-AT-01, f-018-AT-02, f-018-AT-05, f-018-AT-06, f-018-AT-07, f-018-AT-08, f-018-AT-10, f-018-AT-11, f-018-AT-18, f-018-AT-19, f-018-AT-22, f-018-AT-23, f-018-AT-24, f-018-AT-25, f-018-AT-26
+f-018-AT-01, f-018-AT-05, f-018-AT-06, f-018-AT-07, f-018-AT-08, f-018-AT-10, f-018-AT-11, f-018-AT-22, f-018-AT-23, f-018-AT-24, f-018-AT-26, f-008-AT-13
 
 Plus the catalogue tests of the test plan that apply to the paths touched: ST-01 to ST-15, LG-01 to LG-07, SC-01 to SC-07, SC-09, SC-12, SC-13 and BR-01 to BR-07.
 
 ### Security criteria
 
 - B4 email: signature and topic check, one intake (D42), de-duplication (D39), send caps.
-- B10 Mgmt link: bearer token and timestamp, idempotency key, named actions only, every call audited.
+- B10 Mgmt link: Bearer token compared in constant time, TLS, named actions only, every call audited, rate limited.
 
 ### From the plan
 

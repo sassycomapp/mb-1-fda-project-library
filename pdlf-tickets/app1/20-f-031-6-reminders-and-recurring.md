@@ -9,11 +9,11 @@ updated: "2026-12-27"
 
 ## Description
 
-The 24-hour and 1-hour reminders, release of expired holds, and recurring bookings.
+The 24-hour and 1-hour reminders, and recurring bookings.
 
 - **Feature:** f-031.1, f-031.6; folder `shared-features\shared-f-031\`
 - **Forms:** bookings.RecurringForm. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
-- **Server functions:** create_recurring_series, cancel_recurring_series, send_booking_reminders, release_expired_holds (server only)
+- **Server functions:** create_recurring_series, cancel_recurring_series, send_booking_reminders (server only)
 - **Tables:** bookings, recurring_series
 - **Depends on:** 19
 

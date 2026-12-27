@@ -9,11 +9,11 @@ updated: "2026-12-27"
 
 ## Description
 
-The Settings hub with one tab per feature in the product's order, the business profile and logo, the language tab, and settings kept as keys. Builds the `register_step` seam the setup wizard reads.
+The Settings hub with one tab per feature in the product's order, the business profile and logo (business language on the Business profile tab), and settings kept as keys. Builds the `register_step` seam the setup wizard reads.
 
 - **Feature:** f-004; folder `shared-features\shared-f-004\`
-- **Forms:** settings.SettingsForm, settings.BusinessProfileTab, settings.LanguageTab. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
-- **Server functions:** get_settings_tabs, get_business_profile, update_business_profile, upload_logo
+- **Forms:** settings.SettingsForm, settings.BusinessProfileTab. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
+- **Server functions:** get_settings_tabs, get_business_profile, update_business_profile, upload_logo, set_platform_config (management action)
 - **Tables:** business_profile, config
 - **Depends on:** 06
 
@@ -26,6 +26,7 @@ Plus the catalogue tests of the test plan that apply to the paths touched: ST-01
 ### Security criteria
 
 - B2 every server function states its access rule; tables are `client: none`; identity comes from the session; row ownership checked.
+- B10 Mgmt link: Bearer token compared in constant time, TLS, named actions only, every call audited, rate limited.
 - B12 role changes: server role checks, rank limits, fresh second factor, audit row, one Owner always.
 
 ### From the plan

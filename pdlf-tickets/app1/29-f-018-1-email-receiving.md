@@ -13,13 +13,13 @@ Receiving enquiries forwarded to the instance, attachments to the bucket, purge 
 
 - **Feature:** f-018.1; folder `shared-features\shared-f-018\`
 - **Forms:** settings.EmailTab (receiving). Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
-- **Server functions:** SES inbound endpoint (server only)
+- **Server functions:** SES inbound endpoint, process_inbound, retry_ses_events, purge_trash_and_spam (server only)
 - **Tables:** email_messages, email_config, webhook_log
 - **Depends on:** 17, 24, 11
 
 ### Acceptance tests
 
-f-018-AT-03, f-018-AT-04, f-018-AT-17, f-018-AT-21
+f-018-AT-02, f-018-AT-03, f-018-AT-04, f-018-AT-17, f-018-AT-18, f-018-AT-21
 
 Plus the catalogue tests of the test plan that apply to the paths touched: ST-01 to ST-15, LG-01 to LG-07, SC-01 to SC-07, SC-09, SC-12, SC-13 and BR-01 to BR-07.
 

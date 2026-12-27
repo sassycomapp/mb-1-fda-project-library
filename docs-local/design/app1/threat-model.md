@@ -32,12 +32,12 @@ Owner: **A** = Anvil platform, **P** = application.
 | B2 | Browser to server | Changed client code, calling hidden functions, reading another record by id | Every server function states its access rule; tables `client: none`; identity from the session only; row ownership checked | A sessions; P rules | cloud/anvil-platform-responsibility-boundary; threat-models/broken-access-control-within-instance, insecure-direct-object-reference | ST-02, SC-05, BR-03 |
 | B3 | Sign-in and session | Guessing, reuse of breached passwords, stolen session | Users service with second factor; lock after 5 failures; 30-minute idle end; fresh second factor for high-value actions | A factors; P limits | threat-models/authentication-session | ST-12, SC-01 to SC-04 |
 | B4 | Email service | Forged notifications, repeated delivery, abuse of sending identity | Signature and topic check, one intake (D42), de-duplication (D39), send caps | P | cloud/email-service-trust-boundary | ST-09, SC-06 |
-| B5 | WhatsApp | Forged webhook, repeat, media of a harmful type | Signature check, de-duplication, type and size limits | P | requirements (third-party integration) | ST-09, SC-07 |
-| B6 | SMS gateway | Forged webhook, device offline, content read at the gateway | Signature check, end-to-end passphrase, device check task | P | requirements (third-party integration) | ST-09, BR-02 |
-| B7 | Calendar | Stolen refresh token, wrong calendar written | Token in the Vault, per member, narrowest scope, removal at deactivation | P | requirements (third-party integration) | ST-03, ST-09 |
-| B8 | AI provider and relay | Personal data sent out, cost run-up, provider invents prices or promises | Minimum context, spend cap, claim check, human approval of every reply | P | threat-models/ai-agent-introduced-vulnerabilities, business-logic-race-conditions | BR-02, RL-14 |
-| B9 | Breached-password and DNS look-ups | Password disclosed | Only a hash prefix leaves | P | threat-models/authentication-session | SC-01 |
-| B10 | Mgmt to instance and back | Forged management call, stolen token, replay | Bearer token and timestamp, idempotency key, only the named actions, every call audited | P | cloud/management-service-authentication | SC-08, SC-12 |
+| B5 | WhatsApp | Forged webhook, repeat, media of a harmful type | Signature check, de-duplication, type and size limits | P | threat-models/inbound-messaging-providers | ST-09, SC-07 |
+| B6 | SMS gateway | Forged webhook, device offline, content read at the gateway | Signature check, end-to-end passphrase, device check task | P | threat-models/inbound-messaging-providers | ST-09, BR-02 |
+| B7 | Calendar | Stolen refresh token, wrong calendar written | Token in the Vault, per member, narrowest scope, removal at deactivation | P | threat-models/third-party-calendar-access | ST-03, ST-09 |
+| B8 | AI provider and relay | Personal data sent out, cost run-up, provider invents prices or promises | Minimum context, spend cap, claim check, a person approves every reply the AI writes | P | threat-models/ai-agent-introduced-vulnerabilities, business-logic-race-conditions | BR-02, RL-14 |
+| B9 | Breached-password and DNS look-ups | Password disclosed | Only a hash prefix leaves | P | threat-models/outbound-lookup-services | SC-01 |
+| B10 | Mgmt to instance and back | Forged management call, stolen token, replay | Bearer token compared in constant time, TLS, only the named actions, every call audited, rate limited | P | cloud/management-service-authentication | SC-08, SC-12 |
 | B11 | Object storage and backups | Bulk theft, deletion of backups, unreadable backup | Client's own bucket, encrypted backups, locked retention, restore test, short signed links | P | threat-models/data-exfiltration-bulk-export | RL-02, RL-18, ST-03 |
 | B12 | Role to higher role | Self-promotion, last Owner removed, export by Staff | Server role checks, invite and change limited by rank, fresh second factor, audit row, one Owner always | P | threat-models/privilege-escalation | ST-02, SC-03, SC-12 |
 | B13 | Inbound text to AI | Instructions hidden in a message, data pulled into a reply | Text marked as data; AI has no tools and no write access; output checked; a person approves | P | threat-models/ai-agent-introduced-vulnerabilities | SC-06, BR-02 |
@@ -46,7 +46,7 @@ Owner: **A** = Anvil platform, **P** = application.
 
 Payment: the instance holds no card data and takes no payment (billing is Mgmt and Paddle), so `sec-payment-gateway-trust-boundary` and `threat-models/payment-manipulation` apply to Mgmt only (SC-10).
 
-**Gaps:** B5, B6, B7 and B9 have no document of their own in `security-global`; the third-party integration requirements and the nearest threat model govern them. The gaps go to the global proposals.
+**Gaps:** none: every boundary names its governing document.
 
 ## Residual risks
 

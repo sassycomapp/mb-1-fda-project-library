@@ -19,7 +19,7 @@ Contacts and their timeline, do-not-contact, notes, delete and export to CSV. Bu
 
 ### Acceptance tests
 
-f-016-AT-01, f-016-AT-02, f-016-AT-03, f-016-AT-05, f-016-AT-06, f-016-AT-08, f-016-AT-09, f-016-AT-13, f-016-AT-14, f-016-AT-19, f-016-AT-20
+f-016-AT-01, f-016-AT-02, f-016-AT-03, f-016-AT-05, f-016-AT-08, f-016-AT-09, f-016-AT-13, f-016-AT-14, f-016-AT-20, f-016-a-AT-01, f-016-a-AT-07, f-016-a-AT-08, f-016-a-AT-10
 
 Plus the catalogue tests of the test plan that apply to the paths touched: ST-01 to ST-15, LG-01 to LG-07, SC-01 to SC-07, SC-09, SC-12, SC-13 and BR-01 to BR-07.
 

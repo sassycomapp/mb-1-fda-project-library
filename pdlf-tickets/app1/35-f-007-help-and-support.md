@@ -26,7 +26,7 @@ Plus the catalogue tests of the test plan that apply to the paths touched: ST-01
 ### Security criteria
 
 - B2 every server function states its access rule; tables are `client: none`; identity comes from the session; row ownership checked.
-- B10 Mgmt link: bearer token and timestamp, idempotency key, named actions only, every call audited.
+- B10 Mgmt link: Bearer token compared in constant time, TLS, named actions only, every call audited, rate limited.
 
 ### From the plan
 

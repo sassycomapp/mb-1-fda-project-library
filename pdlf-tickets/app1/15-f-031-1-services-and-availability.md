@@ -9,7 +9,7 @@ updated: "2026-12-27"
 
 ## Description
 
-Services, weekly hours, exceptions, intake forms and the free-time calculation (buffer, notice, window, travel), in UTC.
+Services, weekly hours, exceptions, intake forms and the slot calculation (buffer, notice, window, travel), in UTC.
 
 - **Feature:** f-031.1; folder `shared-features\shared-f-031\`
 - **Forms:** services.ServicesForm, bookings.AvailabilityForm, settings.BookingTab. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name

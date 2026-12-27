@@ -11,7 +11,8 @@ server_functions:
   invite_user:
     module: server_code/server_auth/users.py
     scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
-    step_up: false
+    step_up: true
+    step_up_when: the role invited is Owner
     changes: email, full_name, role
     returns: The new user's row id
   resend_invitation:
@@ -153,13 +154,13 @@ server_functions:
     changes: key
     returns: "\u2014"
   request_domain_records:
-    module: server_code/server_onboarding/wizard.py
+    module: server_code/server_email/email.py
     scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
     step_up: false
     changes: mode (forwarding / mailboxes); confirmation when mailboxes and MX points elsewhere
     returns: "\u2014"
   check_domain_records:
-    module: server_code/server_onboarding/wizard.py
+    module: server_code/server_email/email.py
     scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
     step_up: false
     changes: "\u2014"
@@ -378,7 +379,7 @@ server_functions:
     module: server_code/server_contacts/contacts.py
     scope: {Owner: all, Manager: all, Admin: all, Staff: none, Customer: none, SignedOut: none}
     step_up: false
-    changes: Search, status, segment, page
+    changes: Search, status, page
     returns: Contacts
   get_contact:
     module: server_code/server_contacts/contacts.py
@@ -426,13 +427,13 @@ server_functions:
     module: server_code/server_contacts/contacts.py
     scope: {Owner: all, Manager: all, Admin: all, Staff: none, Customer: none, SignedOut: none}
     step_up: false
-    changes: File, mapping, marketing_consent
+    changes: File, mapping
     returns: Task id
   export_contacts:
     module: server_code/server_contacts/contacts.py
     scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
     step_up: true
-    changes: Contact ids or segment
+    changes: Contact ids
     returns: Download link
   list_leads:
     module: server_code/server_contacts/contacts.py
@@ -506,42 +507,6 @@ server_functions:
     step_up: false
     changes: "\u2014"
     returns: The line of code
-  get_capture:
-    module: server_code/server_capture/capture.py
-    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
-    step_up: false
-    changes: Filters / id, dates
-    returns: Forms and figures
-  get_capture_figures:
-    module: server_code/server_capture/capture.py
-    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
-    step_up: false
-    changes: Filters / id, dates
-    returns: Forms and figures
-  save_capture:
-    module: server_code/server_capture/capture.py
-    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
-    step_up: false
-    changes: Form fields
-    returns: The form
-  delete_capture:
-    module: server_code/server_capture/capture.py
-    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
-    step_up: false
-    changes: Form fields
-    returns: The form
-  list_tasks:
-    module: server_code/server_followups/tasks.py
-    scope: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
-    step_up: false
-    changes: Task fields
-    returns: Tasks
-  list_runs:
-    module: server_code/server_followups/tasks.py
-    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
-    step_up: false
-    changes: rule_id, dates
-    returns: Runs
   list_assists:
     module: server_code/server_ai/assist.py
     scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
@@ -673,13 +638,13 @@ server_functions:
     scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
     step_up: false
     returns: [start, end, practitioner_name]
-    changes: Service, practitioner, dates, places
+    changes: Service, practitioner, dates
   create_booking:
     module: server_code/server_bookings/service.py
     scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
     step_up: false
     changes: Booking fields
-    returns: Booking, checkout
+    returns: Booking
   get_booking_by_token:
     module: server_code/server_bookings/service.py
     scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
@@ -1011,9 +976,7 @@ forms:
   contacts.ContactForm: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
   contacts.ImportForm: {Owner: all, Manager: all, Admin: all, Staff: none, Customer: none, SignedOut: none}
   contacts.LeadsForm: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
-  capture.CaptureForm: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
   capture.EnquiryForm: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
-  followups.TasksForm: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
   policies.PolicyListForm: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
   policies.PolicyEditorForm: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
   policies.PublicPolicyForm: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
@@ -1028,29 +991,31 @@ forms:
   inbox.ThreadForm: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
   approval.ActionQueueForm: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
 settings_tabs:
-  BusinessProfile: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
-  Theme: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
-  Language: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
-  Email: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
-  Website: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
-  Policies: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
-  Booking: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
-  FrontDesk: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
-  Chat: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
-  Voice: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
-  WhatsApp: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
-  SMS: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
-  AI: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
-  Plan: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  business_profile: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  palette: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  hours: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  legal_ack: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  users: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  email: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  channels: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  webchat: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  approval: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  voice: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  ai: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  legal_pages: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  data: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  plan_billing: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  vault: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  setup: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
 writable_fields:
   users:
-    Owner: [full_name, role, status]
-    Manager: [full_name, role, status]
+    Owner: [full_name, role, status, phone, language, tooltips_on]  # phone, language, tooltips_on: own account only
+    Manager: [full_name, role, status, phone, language, tooltips_on]  # phone, language, tooltips_on: own account only
     Admin: [full_name, phone, language, tooltips_on]
     Staff: [full_name, phone, language, tooltips_on]
   leads:
-    Owner: [stage, assigned_to, next_action, archived]
-    Staff: [stage, next_action]
+    Owner: [stage, assigned_to, next_action, next_action_at, archived]
+    Staff: [stage, assigned_to, next_action, next_action_at, archived]  # own leads only
   availability_rules:
     Owner: [days, start, end, practitioner]
     Staff: [days, start, end]

@@ -19,14 +19,14 @@ FAQs and saved replies with approval, prohibited claims, the knowledge pack the 
 
 ### Acceptance tests
 
-f-043-AT-01, f-043-AT-02, f-043-AT-04, f-043-AT-05, f-043-AT-06, f-043-AT-07, f-043-AT-08, f-043-AT-09, f-043-AT-10, f-043-AT-11, f-043-AT-12, f-043-AT-13, f-043-AT-14, f-043-AT-15, f-043-AT-16, f-043-AT-17, f-043-AT-18, f-043-AT-19
+f-043-AT-01, f-043-AT-02, f-043-AT-04, f-043-AT-05, f-043-AT-06, f-043-AT-08, f-043-AT-09, f-043-AT-10, f-043-AT-11, f-043-AT-12, f-043-AT-13, f-043-AT-14, f-043-AT-16, f-043-AT-18, f-043-AT-19, f-022-AT-20, f-022-AT-27
 
 Plus the catalogue tests of the test plan that apply to the paths touched: ST-01 to ST-15, LG-01 to LG-07, SC-01 to SC-07, SC-09, SC-12, SC-13 and BR-01 to BR-07.
 
 ### Security criteria
 
 - B2 every server function states its access rule; tables are `client: none`; identity comes from the session; row ownership checked.
-- B8 AI provider: minimum context, spend cap, claim check, human approval of every reply.
+- B8 AI provider: minimum context, spend cap, claim check, a person approves every reply the AI writes.
 - B13 text to AI: message text marked as data, AI has no tools and no write access, output checked, a person approves.
 
 ### From the plan

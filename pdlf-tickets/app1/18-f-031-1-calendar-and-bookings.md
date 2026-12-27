@@ -19,7 +19,7 @@ The team calendar (month, week, day), booking by the team, statuses, one-transac
 
 ### Acceptance tests
 
-f-031-AT-03, f-031-AT-04, f-031-AT-07, f-031-AT-08, f-031-AT-20, f-031-AT-21, f-031-AT-32, f-031-AT-36
+f-031-AT-03, f-031-AT-04, f-031-AT-07, f-031-AT-08, f-031-AT-20, f-031-AT-21, f-031-AT-32, f-031-AT-36, f-018-AT-25
 
 Plus the catalogue tests of the test plan that apply to the paths touched: ST-01 to ST-15, LG-01 to LG-07, SC-01 to SC-07, SC-09, SC-12, SC-13 and BR-01 to BR-07.
 
