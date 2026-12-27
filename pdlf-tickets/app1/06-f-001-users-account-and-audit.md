@@ -13,7 +13,7 @@ Invite, change role, deactivate, end sessions; each user's own account and chang
 
 - **Feature:** f-001; folder `shared-features\shared-f-001\`
 - **Forms:** settings.UsersForm, settings.AccountForm, settings.AuditForm. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
-- **Server functions:** list_users, invite_user, resend_invitation, change_role, set_account_status, end_user_sessions, update_my_account, request_email_change, confirm_email_change, list_audit
+- **Server functions:** list_users, invite_user, resend_invitation, change_role, set_account_status, end_user_sessions, update_my_account, request_email_change, confirm_email_change, list_audit, list_team_members, confirm_email_page (endpoint)
 - **Tables:** users, activity_log
 - **Depends on:** 05
 

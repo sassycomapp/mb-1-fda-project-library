@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-b12-app1-receipt"
-updated: "2026-12-26"
+updated: "2026-12-27"
 doc-id: "mb-1a9fd260"
 ---
 # Step Receipt — mb-1-fda — Step 12 — app1
@@ -64,7 +64,7 @@ None
 
 ## Notes for next session
 
-EU representative: decide before the first EU sign-up. Corrections to shared documents ([[[mb-1-fda-project-library:planned-work/design-corrections]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/planned-work/design-corrections.md)) wait for the Step 16 stop. Model: this step ran on Claude Sonnet 5.6, not the Main model of the Step 1 table, under David's instruction for this run to use Sonnet where it can do the job.
+EU representative: decide before the first EU sign-up. Corrections to shared documents (`planned-work/design-corrections.md`) wait for the Step 16 stop. Model: this step ran on Claude Sonnet 5.6, not the Main model of the Step 1 table, under David's instruction for this run to use Sonnet where it can do the job.
 
 ## Next action
 

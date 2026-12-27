@@ -13,7 +13,7 @@ Timed follow-up of `new_enquiry`, `responded` and `proposal_quote` leads using `
 
 - **Feature:** f-021.1; folder `shared-features\shared-f-021\`
 - **Forms:** settings.ApprovalTab (follow-up settings). Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
-- **Server functions:** follow-up task (server only)
+- **Server functions:** follow-up task (server only), save_follow_up_settings
 - **Tables:** leads, contacts, messages
 - **Depends on:** 19, 26, 27
 

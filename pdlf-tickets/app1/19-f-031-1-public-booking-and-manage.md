@@ -13,7 +13,7 @@ Public pages `/book` and `/book/{team member}` with signed links (D13), the acce
 
 - **Feature:** f-031.1; folder `shared-features\shared-f-031\`
 - **Forms:** bookings.PublicBookingForm, bookings.ManageBookingForm. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
-- **Server functions:** create_booking (visitor), get_booking_by_token, reschedule_by_token, cancel_by_token
+- **Server functions:** create_booking (visitor), get_booking_by_token, reschedule_by_token, cancel_by_token, get_booking_page
 - **Tables:** bookings, consents, rate_limits
 - **Depends on:** 16, 17, 18
 

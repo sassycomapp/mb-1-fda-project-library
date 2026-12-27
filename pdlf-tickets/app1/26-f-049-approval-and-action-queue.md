@@ -13,7 +13,7 @@ The three approval modes, the pledge, the action queue as the team home screen (
 
 - **Feature:** f-049; folder `shared-features\shared-f-049\`
 - **Forms:** queue.ActionQueueForm, settings.ApprovalTab. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
-- **Server functions:** list_items, save_front_desk_settings, approve, edit_and_send, reject, dismiss_item, snooze_item, give_pledge, push_notification (management action), decide, raise_item (server only)
+- **Server functions:** list_items, save_front_desk_settings, approve, edit_and_send, reject, dismiss_item, snooze_item, give_pledge, push_notification (management action), decide, raise_item (server only), get_front_desk_settings
 - **Tables:** action_queue, messages, notifications, config
 - **Depends on:** 17, 24, 25
 

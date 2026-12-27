@@ -13,13 +13,13 @@ Sign-in with email and password, the required second factor, set-password from a
 
 - **Feature:** f-001; folder `shared-features\shared-f-001\`
 - **Forms:** auth.LoginForm, auth.SetPasswordForm. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
-- **Server functions:** set_password, get_my_account, register_personal_data, register_summary, register_alert, raise_item, register_event, fire_event, reset_followup, is_restricted, is_live (server only, seams)
+- **Server functions:** set_password, get_my_account, register_personal_data, register_summary, register_alert, raise_item, register_event, fire_event, reset_followup, is_restricted, is_live (server only, seams), sign_in
 - **Tables:** users, rate_limits, activity_log
 - **Depends on:** 01, 02
 
 ### Acceptance tests
 
-f-001-AT-07, f-001-AT-09, f-001-AT-10, f-001-AT-11, f-001-AT-12, f-001-AT-13, f-001-AT-14, f-001-AT-16, f-001-AT-26, f-009-AT-01, f-009-AT-02, f-009-AT-03, f-009-AT-04, f-009-AT-06
+f-001-AT-07, f-001-AT-09, f-001-AT-10, f-001-AT-11, f-001-AT-12, f-001-AT-13, f-001-AT-14, f-001-AT-16, f-001-AT-26, f-001-AT-28, f-009-AT-01, f-009-AT-02, f-009-AT-03, f-009-AT-04, f-009-AT-06
 
 Plus the catalogue tests of the test plan that apply to the paths touched: ST-01 to ST-15, LG-01 to LG-07, SC-01 to SC-07, SC-09, SC-12, SC-13 and BR-01 to BR-07.
 

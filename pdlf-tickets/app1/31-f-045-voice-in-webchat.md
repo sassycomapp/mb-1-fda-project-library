@@ -12,8 +12,9 @@ updated: "2026-12-27"
 Spoken questions and replies in webchat with the chosen voice.
 
 - **Feature:** f-045; folder `shared-features\shared-f-045\`
-- **Forms:** webchat.ChatWidgetForm (voice), settings.VoiceTab. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
-- **Server functions:** save_voice_settings, play_voice_sample
+- **Forms:** settings.VoiceTab. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
+- **Server-served pages:** the chat page `/_/embed/chat` (voice), built from its screen requirement
+- **Server functions:** save_voice_settings, play_voice_sample, get_voice_settings
 - **Tables:** webchat_sessions, ai_usage
 - **Depends on:** 22, 30
 

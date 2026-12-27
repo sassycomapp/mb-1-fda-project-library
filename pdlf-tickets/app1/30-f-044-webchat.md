@@ -12,14 +12,15 @@ updated: "2026-12-27"
 The chat bubble on the client's site, anonymous sessions, opt-out confirmation on screen (D29) and retention of anonymous chats.
 
 - **Feature:** f-044; folder `shared-features\shared-f-044\`
-- **Forms:** webchat.ChatWidgetForm, settings.WebchatTab. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
-- **Server functions:** save_webchat_settings, reply_in_chat, the public chat endpoints
+- **Forms:** settings.WebchatTab. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
+- **Server-served pages:** the chat page `/_/embed/chat`, built from its screen requirement
+- **Server functions:** save_webchat_settings, reply_in_chat, the public chat endpoints, get_webchat_settings, webchat_page (endpoint)
 - **Tables:** webchat_sessions, messages
 - **Depends on:** 16, 26
 
 ### Acceptance tests
 
-f-044-AT-01, f-044-AT-02, f-044-AT-03, f-044-AT-04, f-044-AT-05, f-044-AT-06, f-044-AT-07, f-044-AT-08, f-044-AT-09, f-044-AT-10, f-044-AT-11, f-044-AT-12, f-044-AT-13, f-044-AT-14, f-044-AT-15, f-044-AT-17, f-044-AT-18, f-044-AT-19, f-044-AT-20
+f-044-AT-01, f-044-AT-02, f-044-AT-03, f-044-AT-04, f-044-AT-05, f-044-AT-06, f-044-AT-07, f-044-AT-08, f-044-AT-09, f-044-AT-10, f-044-AT-11, f-044-AT-12, f-044-AT-13, f-044-AT-14, f-044-AT-15, f-044-AT-17, f-044-AT-18, f-044-AT-19, f-044-AT-20, f-044-AT-21
 
 Plus the catalogue tests of the test plan that apply to the paths touched: ST-01 to ST-15, LG-01 to LG-07, SC-01 to SC-07, SC-09, SC-12, SC-13 and BR-01 to BR-07.
 

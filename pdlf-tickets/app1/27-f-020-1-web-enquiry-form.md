@@ -12,8 +12,9 @@ updated: "2026-12-27"
 The public enquiry form, embeddable on the client's site, with allowed domains, limits and the website code. Builds the Channels and embeds settings tab.
 
 - **Feature:** f-020.1; folder `shared-features\shared-f-020\`
-- **Forms:** capture.EnquiryForm, settings.ChannelsTab. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
-- **Server functions:** submit_enquiry, get_website_code
+- **Forms:** settings.ChannelsTab. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
+- **Server-served pages:** the enquiry form page `/_/embed/form`, built from its screen requirement
+- **Server functions:** submit_enquiry, get_website_code, get_channel_settings, save_allowed_origins, enquiry_form_page (endpoint)
 - **Tables:** messages, capture_metrics, rate_limits
 - **Depends on:** 16, 24
 

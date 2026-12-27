@@ -13,7 +13,7 @@ Cards, activity feed, alerts, analytics views, PDF and CSV export and scheduled 
 
 - **Feature:** f-005; folder `shared-features\shared-f-005\`
 - **Forms:** dashboard.DashboardForm, analytics.AnalyticsForm. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
-- **Server functions:** get_dashboard, get_activity_feed, get_alerts, act_on_alert, dismiss_alert, get_analytics, export_view, schedule_report, cancel_report
+- **Server functions:** get_dashboard, get_activity_feed, get_alerts, act_on_alert, dismiss_alert, get_analytics, export_view, schedule_report, cancel_report, list_reports
 - **Tables:** daily_summary, dashboard_alerts, report_schedules, service_performance, practitioner_performance
 - **Depends on:** 18, 26, 28
 

@@ -13,7 +13,7 @@ The Plan tab, the Paddle portal link, and the payment-needed and temporarily una
 
 - **Feature:** f-013.1; folder `shared-features\shared-f-013\`
 - **Forms:** billing.PlanForm, billing.SuspendedForm. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
-- **Server functions:** get_plan_summary, change_plan, get_portal_link
+- **Server functions:** get_plan_summary, change_plan, get_portal_link, get_account_state
 - **Tables:** plan_summary
 - **Depends on:** 10, 36
 

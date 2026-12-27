@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="mb-1-fda Step 22 app1" tests="4" failures="0">
+  <testcase name="PR-01"><system-out>Ledger: entry record (step 03) complete; step 21 (row 28) complete for run app1; gates row id 4, concept-locked passed 2026-12-27 15:10:14 UTC.</system-out></testcase>
+  <testcase name="DC-16"><system-out>Evidence: the screens.md files in project-library-global/shared-features of the tickets' features, checked in place on 2026-12-27. 57 forms and 2 server-served pages: nine sections each, theme or approved standard component with its reason, data columns in application-schema.md, phrase keys, a scope for every role. 0 findings.</system-out></testcase>
+  <testcase name="DC-05"><system-out>Evidence: docs-local/design/app1/access-matrix.yaml against pdlf-tickets/app1 and the screens: every ticket form and server function and every screen action has an entry with a scope for every role; the access entries listed in the Step 21 concept check are present. 236 server functions, 0 findings.</system-out></testcase>
+  <testcase name="Index complete"><system-out>Evidence: mb-1-fda-c22-app1-requirement-index.md. 57 forms named by the tickets, each with its state, help videos and Written yes. 0 findings.</system-out></testcase>
+</testsuite>

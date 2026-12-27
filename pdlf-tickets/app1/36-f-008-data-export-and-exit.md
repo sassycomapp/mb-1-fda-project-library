@@ -13,7 +13,7 @@ History, export of every table and stored file, and the exit export to `exports/
 
 - **Feature:** f-008; folder `shared-features\shared-f-008\`
 - **Forms:** settings.DataTab, storage.ExitForm. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
-- **Server functions:** list_history, start_export, get_export_link, exit_export (management action)
+- **Server functions:** list_history, start_export, get_export_link, exit_export (management action), get_export_status
 - **Tables:** data_exports, storage_runs
 - **Depends on:** 11, 32, 34, 35
 

@@ -13,7 +13,7 @@ The clause builder, publishing Privacy Policy and Terms, the legal acknowledgeme
 
 - **Feature:** f-026; folder `shared-features\shared-f-026\`
 - **Forms:** policies.PolicyListForm, policies.PolicyEditorForm, public_pages.PolicyForm, settings.LegalPagesTab, settings.LegalAckTab. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
-- **Server functions:** list_policies, create_policy, get_policy_editor, add_suggested_clause, save_clause, set_clause_active, reorder_clauses, delete_clause, publish_policy, unpublish_policy, delete_policy, acknowledge_legal, get_published_policies, get_policy_page, acceptance_box, record_acceptance (server only), record_notice (server only)
+- **Server functions:** list_policies, create_policy, get_policy_editor, add_suggested_clause, save_clause, set_clause_active, reorder_clauses, delete_clause, publish_policy, unpublish_policy, delete_policy, acknowledge_legal, get_published_policies, get_policy_page, acceptance_box, record_acceptance (server only), record_notice (server only), get_legal_acknowledgement
 - **Tables:** policies, policy_clauses, clause_library, consents, business_profile
 - **Depends on:** 07, 11, 12
 

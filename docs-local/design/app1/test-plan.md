@@ -79,6 +79,7 @@ Customer halves of AT-09 and AT-25 do not apply.
 | f-001-AT-25 | A team member signs in, then a Customer signs in | The heartbeat is sent | `last_active` equals the team member's sign-in time |
 | f-001-AT-26 | A Staff user signed in 10 minutes ago, with a second session open | Changes the sign-in email: first without, then with a fresh second factor; opens the link from the new address and confirms | The first attempt is refused as `fresh_second_factor_needed`; after confirming, sign-in uses the new address, the old address receives a notice, the other session ends and an audit row is written |
 | f-001-AT-27 | A Manager | Looks for a way to change a Staff user's sign-in email | There is none; `request_email_change` changes only the caller's own account |
+| f-001-AT-28 | A visitor holding an account's password and second factor | Signs in by calling the Users service directly from the browser, not through `sign_in`, then calls a server function that needs sign-in | Refused; the same call succeeds after signing in through `sign_in` |
 
 ### f-002
 
@@ -535,6 +536,8 @@ No rooms, payment or portal clauses.
 | f-031-AT-32 | A booking marked completed | Complete it | `booking_completed` is fired once with service name and team member |
 | f-031-AT-36 | A confirmed booking | Repeat it with an end date 13 months ahead | Refused `invalid` |
 | f-031-AT-38 | A connected team member with a private event in the main calendar | Inspect the granted scopes and the requests to Google | Only `calendar.freebusy` and `calendar.app.created`; no details of the private event are read |
+| f-031-AT-39 | A Manager, and a Staff member who takes no bookings | The Manager marks the Staff member as taking bookings | The booking page offers them by name, with no photo or specialisations until they add them; the same call by an Admin or Staff is refused `not_allowed` |
+| f-031-AT-40 | A practitioner signed in | Saves their own photo, specialisations and video link, then tries the same for a colleague | Their own are saved and show on the booking page; the colleague's are refused `not_allowed` for every role |
 
 ### f-043
 
@@ -582,6 +585,7 @@ No rooms, payment or portal clauses.
 | f-044-AT-18 | The contact is `do_not_contact` | A reply is approved | Shown in the chat only; no email or SMS |
 | f-044-AT-19 | Instance `public` `closed` | Open a page of the site | No bubble; a direct call to `send` is refused quietly |
 | f-044-AT-20 | A webchat visitor who has left an email address | Send STOP | The chat shows the opt-out confirmation; no email is sent; `do_not_contact` is set |
+| f-044-AT-21 | A 1 GiB instance with 3 database connections; 20 chat windows open, polling every 3 to 15 seconds | All 20 send a message within one minute (`ts_load.py`) | Every message is stored and reaches the action queue; no call fails for want of a connection; no screen call takes over 5 seconds |
 
 ### f-045
 

@@ -13,7 +13,7 @@ WhatsApp connection through the Mgmt relay, receiving and sending, templates, th
 
 - **Feature:** f-046; folder `shared-features\shared-f-046\`
 - **Forms:** settings.WhatsAppTab. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
-- **Server functions:** start_whatsapp_connect, connect_whatsapp, disconnect_whatsapp, send_whatsapp_test, resubmit_template
+- **Server functions:** start_whatsapp_connect, connect_whatsapp, disconnect_whatsapp, send_whatsapp_test, resubmit_template, get_whatsapp_settings
 - **Tables:** whatsapp_templates, channel_status, messages
 - **Depends on:** 11, 26, 27
 

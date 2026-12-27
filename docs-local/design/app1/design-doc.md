@@ -354,7 +354,7 @@ Every feature of C section 6, with the rules, specification sections, tables, te
 
 ### 14.11 Decisions settled in this run
 
-Technical decisions that close the gaps and conflicts found. Where one changes a `PLG`, Mgmt or `data-mybizz-mgt` document, the change is listed in `planned-work/design-corrections.md`. D13, D15 and D16 are `trade`; all others are `common`.
+Technical decisions that close the gaps and conflicts found. D13, D15 and D16 are `trade`; all others are `common`.
 
 | # | Decision |
 |---|---|

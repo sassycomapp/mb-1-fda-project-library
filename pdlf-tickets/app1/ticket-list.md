@@ -36,11 +36,11 @@ Every ticket in build order. Forms are module paths under `client_code`, in the 
 | 24 | `24-f-048-intake-and-drafting.md` | f-048 | none | yes |
 | 25 | `25-f-048-inbox-and-thread.md` | f-048 | inbox.InboxForm, inbox.ThreadForm | yes |
 | 26 | `26-f-049-approval-and-action-queue.md` | f-049 | queue.ActionQueueForm, settings.ApprovalTab | yes |
-| 27 | `27-f-020-1-web-enquiry-form.md` | f-020.1 | capture.EnquiryForm, settings.ChannelsTab | yes |
+| 27 | `27-f-020-1-web-enquiry-form.md` | f-020.1 | settings.ChannelsTab | yes |
 | 28 | `28-f-021-1-follow-up.md` | f-021.1 | settings.ApprovalTab (follow-up settings) | yes |
 | 29 | `29-f-018-1-email-receiving.md` | f-018.1 | settings.EmailTab (receiving) | yes |
-| 30 | `30-f-044-webchat.md` | f-044 | webchat.ChatWidgetForm, settings.WebchatTab | yes |
-| 31 | `31-f-045-voice-in-webchat.md` | f-045 | webchat.ChatWidgetForm (voice), settings.VoiceTab | yes |
+| 30 | `30-f-044-webchat.md` | f-044 | settings.WebchatTab | yes |
+| 31 | `31-f-045-voice-in-webchat.md` | f-045 | settings.VoiceTab | yes |
 | 32 | `32-f-046-whatsapp.md` | f-046 | settings.WhatsAppTab | yes |
 | 33 | `33-f-047-sms.md` | f-047 | settings.SmsTab | yes |
 | 34 | `34-f-005-dashboard-and-analytics.md` | f-005 | dashboard.DashboardForm, analytics.AnalyticsForm | yes |

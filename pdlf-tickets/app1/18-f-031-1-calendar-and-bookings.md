@@ -13,7 +13,7 @@ The team calendar (month, week, day), booking by the team, statuses, one-transac
 
 - **Feature:** f-031.1; folder `shared-features\shared-f-031\`
 - **Forms:** bookings.CalendarForm, bookings.BookingForm. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
-- **Server functions:** create_booking (team), confirm_booking, complete_booking, mark_no_show, cancel_booking, reschedule_booking, get_calendar_items
+- **Server functions:** create_booking (team), confirm_booking, complete_booking, mark_no_show, cancel_booking, reschedule_booking, get_calendar_items, get_booking
 - **Tables:** bookings, service_performance, practitioner_performance, daily_summary
 - **Depends on:** 13, 15, 17
 

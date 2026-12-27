@@ -13,7 +13,7 @@ Each team member connects their Google Calendar through the Mgmt relay; busy tim
 
 - **Feature:** f-031.2; folder `shared-features\shared-f-031\`
 - **Forms:** settings.AccountForm (My calendar). Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
-- **Server functions:** connect_calendar, disconnect_calendar, connect_calendar_code (management action), renew_calendar_watches, the watch endpoint (server only)
+- **Server functions:** connect_calendar, disconnect_calendar, connect_calendar_code (management action), renew_calendar_watches, the watch endpoint (server only), get_calendar_connection
 - **Tables:** calendar_connections, bookings, action_queue
 - **Depends on:** 09, 10, 18
 

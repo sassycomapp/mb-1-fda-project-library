@@ -9,11 +9,11 @@ updated: "2026-12-27"
 
 ## Description
 
-The four layouts every page sits on, the theme dependency `m3`, the eight colour palettes and light and dark, and applying the saved palette. Shared display pieces that no other feature describes belong here.
+The four layouts every page sits on, the theme dependency `m3`, the eight colour palettes and light and dark, and applying the saved palette. Shared display pieces that no other feature describes belong here. App 1's starter theme files are removed or emptied so that the `m3` theme applies; on the running app the chosen palette, `theme:status-success`, `theme:status-pending` and the `width-` roles take effect.
 
 - **Feature:** f-010; folder `shared-features\shared-f-010\`
 - **Forms:** layouts.AdminLayout, layouts.CustomerLayout, layouts.BlankLayout, layouts.ErrorLayout. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
-- **Server functions:** get_palette
+- **Server functions:** get_palette, get_public_header
 - **Tables:** business_profile
 - **Depends on:** none
 
