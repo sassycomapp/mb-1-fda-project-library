@@ -1,0 +1,1056 @@
+# Mybizz-FDA App 1: access matrix (DC-05). Scopes: all, own, none.
+# 'own' for Staff: own or assigned rows, as each feature specification states.
+roles: [Owner, Manager, Admin, Staff, Customer, SignedOut]
+server_functions:
+  list_users:
+    module: server_code/server_auth/users.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    returns: [id, full_name, email, role, status, last_sign_in]
+    changes: "\u2014"
+  invite_user:
+    module: server_code/server_auth/users.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: email, full_name, role
+    returns: The new user's row id
+  resend_invitation:
+    module: server_code/server_auth/users.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: user_id
+    returns: "\u2014"
+  change_role:
+    module: server_code/server_auth/users.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: true
+    changes: user_id, role
+    returns: "\u2014"
+  set_account_status:
+    module: server_code/server_auth/users.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: user_id, status
+    returns: "\u2014"
+  end_user_sessions:
+    module: server_code/server_auth/users.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: user_id
+    returns: "\u2014"
+  set_password:
+    module: server_code/server_auth/users.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
+    step_up: false
+    changes: new_password; old_password when changing
+    returns: "\u2014"
+  get_my_account:
+    module: server_code/server_auth/users.py
+    scope: {Owner: own, Manager: own, Admin: own, Staff: own, Customer: none, SignedOut: none}
+    step_up: false
+    returns: [full_name, phone, language, tooltips_on, preferences]
+    changes: "\u2014"
+  update_my_account:
+    module: server_code/server_auth/users.py
+    scope: {Owner: own, Manager: own, Admin: own, Staff: own, Customer: none, SignedOut: none}
+    step_up: false
+    changes: full_name, phone, language, tooltips_on
+    returns: "\u2014"
+  request_email_change:
+    module: server_code/server_auth/users.py
+    scope: {Owner: own, Manager: own, Admin: own, Staff: own, Customer: none, SignedOut: none}
+    step_up: true
+    changes: new_email
+    returns: "\u2014"
+  confirm_email_change:
+    module: server_code/server_auth/users.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
+    step_up: false
+    changes: token
+    returns: "\u2014"
+  list_audit:
+    module: server_code/server_auth/users.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    returns: [at, user, action, object]
+    changes: 'filters: dates, user, action, object'
+  vault_status:
+    module: server_code/server_vault/vault.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: "\u2014"
+    returns: Enrolled or not; locked until; open until
+  vault_start_enrolment:
+    module: server_code/server_vault/vault.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: true
+    changes: "\u2014"
+    returns: otpauth:// address
+  vault_confirm_enrolment:
+    module: server_code/server_vault/vault.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: true
+    changes: code
+    returns: "\u2014"
+  vault_open:
+    module: server_code/server_vault/vault.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: true
+    changes: code
+    returns: "\u2014"
+  vault_close:
+    module: server_code/server_vault/vault.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: "\u2014"
+    returns: "\u2014"
+  vault_list:
+    module: server_code/server_vault/vault.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    returns: [name, saved_at, age]
+    changes: "\u2014"
+  vault_save:
+    module: server_code/server_vault/vault.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: name, value
+    returns: "\u2014"
+  vault_delete:
+    module: server_code/server_vault/vault.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: name
+    returns: "\u2014"
+  vault_request_code_reset:
+    module: server_code/server_vault/vault.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: true
+    changes: "\u2014"
+    returns: "\u2014"
+  vault_complete_code_reset:
+    module: server_code/server_vault/vault.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: token
+    returns: "\u2014"
+  get_wizard:
+    module: server_code/server_onboarding/wizard.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: "\u2014"
+    returns: Steps of the product with states, the current step
+  complete_step:
+    module: server_code/server_onboarding/wizard.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: key, the step's values where shown in the wizard
+    returns: New state
+  skip_step:
+    module: server_code/server_onboarding/wizard.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: key
+    returns: "\u2014"
+  request_domain_records:
+    module: server_code/server_onboarding/wizard.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: mode (forwarding / mailboxes); confirmation when mailboxes and MX points elsewhere
+    returns: "\u2014"
+  check_domain_records:
+    module: server_code/server_onboarding/wizard.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: "\u2014"
+    returns: Each record's state; SES state
+  get_settings_tabs:
+    module: server_code/server_settings/settings.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: "\u2014"
+    returns: The visible tabs of 1.2
+  get_business_profile:
+    module: server_code/server_settings/settings.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: "\u2014"
+    returns: The fields of rule 8
+  update_business_profile:
+    module: server_code/server_settings/settings.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Changed fields of rule 8
+    returns: "\u2014"
+  upload_logo:
+    module: server_code/server_settings/settings.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: which (logo / business_logo), file
+    returns: "\u2014"
+  get_dashboard:
+    module: server_code/server_dashboard/dashboard.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: period (today / week / month / custom), start, end
+    returns: The cards of 1.2 the role may see
+  get_activity_feed:
+    module: server_code/server_dashboard/dashboard.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: cursor
+    returns: 20 activity log entries the role may see
+  get_alerts:
+    module: server_code/server_dashboard/dashboard.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: "\u2014"
+    returns: The open alerts
+  act_on_alert:
+    module: server_code/server_dashboard/dashboard.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: alert, choice
+    returns: The action's result
+  dismiss_alert:
+    module: server_code/server_dashboard/dashboard.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: alert
+    returns: "\u2014"
+  get_analytics:
+    module: server_code/server_dashboard/dashboard.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: view, start, end
+    returns: The view's rows
+  export_view:
+    module: server_code/server_dashboard/dashboard.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: view, start, end, format (pdf / csv)
+    returns: A file
+  schedule_report:
+    module: server_code/server_dashboard/dashboard.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: view, frequency (daily / weekly / monthly)
+    returns: "\u2014"
+  cancel_report:
+    module: server_code/server_dashboard/dashboard.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: schedule
+    returns: "\u2014"
+  get_offered_languages:
+    module: server_code/server_shared/language.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
+    step_up: false
+    returns: [code, name]
+    changes: "\u2014"
+  set_app_language:
+    module: server_code/server_shared/language.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: language
+    returns: "\u2014"
+  send_help_message:
+    module: server_code/server_help/help.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: type (problem / feedback), subject, message, screenshot, stops_business
+    returns: The reference, or waiting
+  list_my_tickets:
+    module: server_code/server_help/help.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: cursor
+    returns: Tickets of 1.2 step 1
+  get_ticket:
+    module: server_code/server_help/help.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: reference
+    returns: The ticket and its thread
+  reply_to_ticket:
+    module: server_code/server_help/help.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: reference, message, screenshot
+    returns: Sent, or waiting
+  list_history:
+    module: server_code/server_storage/exit.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: kind, start, end, cursor
+    returns: Rows from the bucket
+  start_export:
+    module: server_code/server_storage/exit.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: true
+    changes: "\u2014"
+    returns: The export's id
+  get_export_link:
+    module: server_code/server_storage/exit.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: export
+    returns: A signed address valid 24 hours
+  list_data_requests:
+    module: server_code/server_privacy/requests.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: status
+    returns: Requests with their deadlines
+  record_data_request:
+    module: server_code/server_privacy/requests.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: kind, subject_email, subject_name, received_at, received_via
+    returns: The request
+  find_subject:
+    module: server_code/server_privacy/requests.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: request
+    returns: The person's rows, per table
+  run_access_export:
+    module: server_code/server_privacy/requests.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: true
+    changes: request
+    returns: A signed link
+  run_erasure:
+    module: server_code/server_privacy/requests.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: true
+    changes: request
+    returns: "\u2014"
+  set_restriction:
+    module: server_code/server_privacy/requests.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: request, on
+    returns: "\u2014"
+  extend_data_request:
+    module: server_code/server_privacy/requests.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: request, months (1 or 2), reason
+    returns: The new deadline
+  close_data_request:
+    module: server_code/server_privacy/requests.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: request, status, outcome
+    returns: "\u2014"
+  get_palette:
+    module: server_code/server_shared/theme.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
+    step_up: false
+    returns: [palette]
+    changes: "\u2014"
+  set_palette:
+    module: server_code/server_shared/theme.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: palette
+    returns: "\u2014"
+  get_plan_summary:
+    module: server_code/server_management/plan.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: "\u2014"
+    returns: The plan_summary row, or nothing when there is none
+  change_plan:
+    module: server_code/server_management/plan.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: true
+    changes: plan, move_at (Enterprise only)
+    returns: "\u2014"
+  get_portal_link:
+    module: server_code/server_management/plan.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: "\u2014"
+    returns: A Paddle customer portal link
+  list_contacts:
+    module: server_code/server_contacts/contacts.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Search, status, segment, page
+    returns: Contacts
+  get_contact:
+    module: server_code/server_contacts/contacts.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
+    step_up: false
+    changes: contact_id
+    returns: The contact with its totals
+  save_contact:
+    module: server_code/server_contacts/contacts.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Fields
+    returns: The contact
+  set_do_not_contact:
+    module: server_code/server_contacts/contacts.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: contact_id, on
+    returns: "\u2014"
+  get_timeline:
+    module: server_code/server_contacts/contacts.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
+    step_up: false
+    changes: contact_id, before
+    returns: Events and messages
+  add_note:
+    module: server_code/server_contacts/contacts.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
+    step_up: false
+    changes: contact_id, body
+    returns: "\u2014"
+  merge_contacts:
+    module: server_code/server_contacts/contacts.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: keep_id, remove_id
+    returns: Task id
+  delete_contact:
+    module: server_code/server_contacts/contacts.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: contact_id
+    returns: "\u2014"
+  import_contacts:
+    module: server_code/server_contacts/contacts.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: File, mapping, marketing_consent
+    returns: Task id
+  export_contacts:
+    module: server_code/server_contacts/contacts.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: true
+    changes: Contact ids or segment
+    returns: Download link
+  list_leads:
+    module: server_code/server_contacts/contacts.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Stage, assignee
+    returns: Leads
+  move_lead_stage:
+    module: server_code/server_contacts/contacts.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
+    step_up: false
+    changes: lead_id and the value
+    returns: "\u2014"
+  assign_lead:
+    module: server_code/server_contacts/contacts.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
+    step_up: false
+    changes: lead_id and the value
+    returns: "\u2014"
+  set_next_action:
+    module: server_code/server_contacts/contacts.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
+    step_up: false
+    changes: lead_id and the value
+    returns: "\u2014"
+  archive_lead:
+    module: server_code/server_contacts/contacts.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
+    step_up: false
+    changes: lead_id and the value
+    returns: "\u2014"
+  get_email_settings:
+    module: server_code/server_email/email.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: "\u2014"
+    returns: Settings and record checks
+  set_email_mode:
+    module: server_code/server_email/email.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Mode
+    returns: Settings and record checks
+  get_templates:
+    module: server_code/server_email/email.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Language
+    returns: Each type with the subject and message in use, and whether edited
+  save_template:
+    module: server_code/server_email/email.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Type, language, subject, message
+    returns: The template
+  reset_template:
+    module: server_code/server_email/email.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Type, language, subject, message
+    returns: The template
+  submit_enquiry:
+    module: server_code/server_capture/capture.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
+    step_up: false
+    changes: As 1.2
+    returns: Thank-you text
+  get_website_code:
+    module: server_code/server_capture/capture.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: "\u2014"
+    returns: The line of code
+  get_capture:
+    module: server_code/server_capture/capture.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Filters / id, dates
+    returns: Forms and figures
+  get_capture_figures:
+    module: server_code/server_capture/capture.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Filters / id, dates
+    returns: Forms and figures
+  save_capture:
+    module: server_code/server_capture/capture.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Form fields
+    returns: The form
+  delete_capture:
+    module: server_code/server_capture/capture.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Form fields
+    returns: The form
+  list_tasks:
+    module: server_code/server_followups/tasks.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Task fields
+    returns: Tasks
+  list_runs:
+    module: server_code/server_followups/tasks.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: rule_id, dates
+    returns: Runs
+  list_assists:
+    module: server_code/server_ai/assist.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Page
+    returns: The page's assists
+  run_assist:
+    module: server_code/server_ai/assist.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Key, inputs, context ids
+    returns: Text
+  get_ai_settings:
+    module: server_code/server_ai/assist.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Preset, ceiling
+    returns: Settings, test result
+  save_ai_settings:
+    module: server_code/server_ai/assist.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Preset, ceiling
+    returns: Settings, test result
+  test_ai_key:
+    module: server_code/server_ai/assist.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Preset, ceiling
+    returns: Settings, test result
+  get_ai_usage:
+    module: server_code/server_ai/assist.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Month
+    returns: Calls and spend
+  list_policies:
+    module: server_code/server_policies/policies.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: "\u2014"
+    returns: Policies and status
+  create_policy:
+    module: server_code/server_policies/policies.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: policy_key, name
+    returns: Row
+  get_policy_editor:
+    module: server_code/server_policies/policies.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: policy_id
+    returns: Clauses, suggestions
+  add_suggested_clause:
+    module: server_code/server_policies/policies.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Clause fields
+    returns: Clause
+  save_clause:
+    module: server_code/server_policies/policies.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Clause fields
+    returns: Clause
+  set_clause_active:
+    module: server_code/server_policies/policies.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Clause fields
+    returns: Clause
+  reorder_clauses:
+    module: server_code/server_policies/policies.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Clause fields
+    returns: Clause
+  delete_clause:
+    module: server_code/server_policies/policies.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Clause fields
+    returns: Clause
+  publish_policy:
+    module: server_code/server_policies/policies.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: policy_id
+    returns: Version
+  unpublish_policy:
+    module: server_code/server_policies/policies.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: policy_id
+    returns: Version
+  delete_policy:
+    module: server_code/server_policies/policies.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: policy_id
+    returns: "\u2014"
+  acknowledge_legal:
+    module: server_code/server_policies/policies.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: "\u2014"
+    returns: "\u2014"
+  get_published_policies:
+    module: server_code/server_policies/policies.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
+    step_up: false
+    returns: [kind, title]
+    changes: Slug
+  get_policy_page:
+    module: server_code/server_policies/policies.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
+    step_up: false
+    changes: Slug
+    returns: Policy HTML
+  acceptance_box:
+    module: server_code/server_policies/policies.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
+    step_up: false
+    changes: "\u2014"
+    returns: Box text and links, or none
+  get_free_times:
+    module: server_code/server_bookings/service.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
+    step_up: false
+    returns: [start, end, practitioner_name]
+    changes: Service, practitioner, dates, places
+  create_booking:
+    module: server_code/server_bookings/service.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
+    step_up: false
+    changes: Booking fields
+    returns: Booking, checkout
+  get_booking_by_token:
+    module: server_code/server_bookings/service.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
+    step_up: false
+    returns: [start, end, service_name, status]
+    changes: Token, time
+  reschedule_by_token:
+    module: server_code/server_bookings/service.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
+    step_up: false
+    changes: Token, time
+    returns: Booking
+  cancel_by_token:
+    module: server_code/server_bookings/service.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
+    step_up: false
+    changes: Token, time
+    returns: Booking
+  confirm_booking:
+    module: server_code/server_bookings/service.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Booking; cancel_booking also requested_by
+    returns: Booking
+  complete_booking:
+    module: server_code/server_bookings/service.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Booking; cancel_booking also requested_by
+    returns: Booking
+  mark_no_show:
+    module: server_code/server_bookings/service.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Booking; cancel_booking also requested_by
+    returns: Booking
+  cancel_booking:
+    module: server_code/server_bookings/service.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Booking; cancel_booking also requested_by
+    returns: Booking
+  reschedule_booking:
+    module: server_code/server_bookings/service.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Booking; cancel_booking also requested_by
+    returns: Booking
+  get_calendar_items:
+    module: server_code/server_bookings/service.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Period, filters
+    returns: Items
+  save_service:
+    module: server_code/server_bookings/service.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Fields
+    returns: Row
+  save_availability:
+    module: server_code/server_bookings/service.py
+    scope: {Owner: all, Manager: all, Admin: own, Staff: own, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Fields
+    returns: Row
+  save_exception:
+    module: server_code/server_bookings/service.py
+    scope: {Owner: all, Manager: all, Admin: own, Staff: own, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Fields
+    returns: Row
+  save_intake_form:
+    module: server_code/server_bookings/service.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Fields
+    returns: Row
+  create_recurring_series:
+    module: server_code/server_bookings/service.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Booking, pattern, end
+    returns: Series, clashes
+  cancel_recurring_series:
+    module: server_code/server_bookings/service.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Booking, pattern, end
+    returns: Series, clashes
+  connect_calendar:
+    module: server_code/server_bookings/service.py
+    scope: {Owner: own, Manager: own, Admin: own, Staff: own, Customer: none, SignedOut: none}
+    step_up: false
+    changes: "\u2014"
+    returns: "Google's sign-in address; \u2014"
+  disconnect_calendar:
+    module: server_code/server_bookings/service.py
+    scope: {Owner: own, Manager: own, Admin: own, Staff: own, Customer: none, SignedOut: none}
+    step_up: false
+    changes: "\u2014"
+    returns: "Google's sign-in address; \u2014"
+  list_faqs:
+    module: server_code/server_knowledge/knowledge.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Filters
+    returns: Rows
+  list_saved_replies:
+    module: server_code/server_knowledge/knowledge.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Filters
+    returns: Rows
+  save_faq:
+    module: server_code/server_knowledge/knowledge.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Row
+    returns: Row (draft, or approved for Owner and Manager)
+  save_saved_reply:
+    module: server_code/server_knowledge/knowledge.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Row
+    returns: Row (draft, or approved for Owner and Manager)
+  approve_faq:
+    module: server_code/server_knowledge/knowledge.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Row
+    returns: Row
+  archive_faq:
+    module: server_code/server_knowledge/knowledge.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Row
+    returns: Row
+  approve_saved_reply:
+    module: server_code/server_knowledge/knowledge.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Row
+    returns: Row
+  archive_saved_reply:
+    module: server_code/server_knowledge/knowledge.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Row
+    returns: Row
+  save_to_faqs:
+    module: server_code/server_knowledge/knowledge.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Message
+    returns: FAQ
+  insert_saved_reply:
+    module: server_code/server_knowledge/knowledge.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Reply, contact
+    returns: Filled text
+  preview_knowledge:
+    module: server_code/server_knowledge/knowledge.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Sample question
+    returns: The pack
+  save_webchat_settings:
+    module: server_code/server_channels/webchat.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Settings
+    returns: Settings
+  reply_in_chat:
+    module: server_code/server_channels/webchat.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Session, text
+    returns: Message
+  save_voice_settings:
+    module: server_code/server_channels/voice.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Settings
+    returns: Settings
+  play_voice_sample:
+    module: server_code/server_channels/voice.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Voice
+    returns: Audio
+  start_whatsapp_connect:
+    module: server_code/server_channels/whatsapp.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: "\u2014"
+    returns: The connect page's address
+  connect_whatsapp:
+    module: server_code/server_channels/whatsapp.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: state, code, account id, phone number id, sign-up path
+    returns: Channel status
+  disconnect_whatsapp:
+    module: server_code/server_channels/whatsapp.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: "\u2014"
+    returns: Channel status
+  send_whatsapp_test:
+    module: server_code/server_channels/whatsapp.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: "\u2014"
+    returns: Sent
+  resubmit_template:
+    module: server_code/server_channels/whatsapp.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Template
+    returns: Template
+  connect_sms:
+    module: server_code/server_channels/sms.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: "\u2014 (Vault entries saved)"
+    returns: Channel status
+  disconnect_sms:
+    module: server_code/server_channels/sms.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: "\u2014"
+    returns: Channel status
+  send_sms_test:
+    module: server_code/server_channels/sms.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: "\u2014"
+    returns: Sent
+  list_inbox:
+    module: server_code/server_pipeline/inbox.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Filters (channel, status, classification)
+    returns: Threads
+  get_thread:
+    module: server_code/server_pipeline/inbox.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Contact or thread
+    returns: Messages
+  release_spam:
+    module: server_code/server_pipeline/inbox.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Message or email
+    returns: Message
+  redraft:
+    module: server_code/server_pipeline/inbox.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Message
+    returns: New draft
+  save_front_desk_settings:
+    module: server_code/server_pipeline/inbox.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: front_desk_assignee, front_desk_high_value
+    returns: Settings
+  give_pledge:
+    module: server_code/server_pipeline/approval.py
+    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Mode
+    returns: "\u2014"
+  list_items:
+    module: server_code/server_pipeline/approval.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Filters
+    returns: Items within the role
+  approve:
+    module: server_code/server_pipeline/approval.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Message
+    returns: Sent message
+  edit_and_send:
+    module: server_code/server_pipeline/approval.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Message, text
+    returns: Sent message
+  reject:
+    module: server_code/server_pipeline/approval.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Message, reason
+    returns: "\u2014"
+  dismiss_item:
+    module: server_code/server_pipeline/approval.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Item, note or time
+    returns: Item
+  snooze_item:
+    module: server_code/server_pipeline/approval.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    step_up: false
+    changes: Item, note or time
+    returns: Item
+forms:
+  auth.LoginForm: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
+  auth.SetPasswordForm: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
+  auth.AccountForm: {Owner: own, Manager: own, Admin: own, Staff: own, Customer: none, SignedOut: none}
+  auth.UsersForm: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  auth.AuditForm: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  vault.VaultForm: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  onboarding.WizardForm: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  dashboard.DashboardForm: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+  dashboard.AnalyticsForm: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  help.HelpForm: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+  settings.SettingsForm: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  storage.ExitForm: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  privacy.DataRequestsForm: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  billing.PlanForm: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  contacts.ContactListForm: {Owner: all, Manager: all, Admin: all, Staff: none, Customer: none, SignedOut: none}
+  contacts.ContactForm: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
+  contacts.ImportForm: {Owner: all, Manager: all, Admin: all, Staff: none, Customer: none, SignedOut: none}
+  contacts.LeadsForm: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
+  capture.CaptureForm: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  capture.EnquiryForm: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
+  followups.TasksForm: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
+  policies.PolicyListForm: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  policies.PolicyEditorForm: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  policies.PublicPolicyForm: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
+  bookings.CalendarForm: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
+  bookings.ServicesForm: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  bookings.AvailabilityForm: {Owner: all, Manager: all, Admin: own, Staff: own, Customer: none, SignedOut: none}
+  bookings.PublicBookingForm: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
+  bookings.ManageBookingForm: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
+  knowledge.KnowledgeForm: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+  channels.ChatWidgetForm: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
+  inbox.InboxForm: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
+  inbox.ThreadForm: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
+  approval.ActionQueueForm: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+settings_tabs:
+  BusinessProfile: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  Theme: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  Language: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  Email: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  Website: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  Policies: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  Booking: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  FrontDesk: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  Chat: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  Voice: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  WhatsApp: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  SMS: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  AI: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  Plan: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+writable_fields:
+  users:
+    Owner: [full_name, role, status]
+    Manager: [full_name, role, status]
+    Admin: [full_name, phone, language, tooltips_on]
+    Staff: [full_name, phone, language, tooltips_on]
+  leads:
+    Owner: [stage, assigned_to, next_action, archived]
+    Staff: [stage, next_action]
+  availability_rules:
+    Owner: [days, start, end, practitioner]
+    Staff: [days, start, end]

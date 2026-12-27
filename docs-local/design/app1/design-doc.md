@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-design-doc-app1"
-updated: "2026-12-26"
+updated: "2026-12-27"
 doc-id: "mb-f99d76c2"
 ---
 # Mybizz-FDA — Design Doc, run app1
@@ -53,22 +53,22 @@ The business reads each channel separately, replies by hand when free, agrees me
 
 ## 7. Common Aspects
 
-| # | Aspect | Mybizz-FDA |
-|---|---|---|
-| 1 | Five apps, never multi-tenant | Shared |
-| 2 | Client instance hosting | Shared |
-| 3 | Configuration, never code | Shared |
-| 4 | Schema up front, additive | Shared |
-| 5 | Secrets in the Vault | Shared |
-| 6 | Payments, webhooks, outbound calls | Deviating: no payments (Hard Rule 2); webhook and call rules shared (`adr-local/adr-no-payments-and-no-money-records`) |
-| 7 | Email on Amazon SES | Deviating: forwarding and sending only, no mailboxes or marketing email (`adr-local/adr-conversation-only-email`) |
-| 8 | Client storage and exit | Shared |
-| 9 | Management and health | Shared |
-| 10 | Background work and polling | Shared; one 12-second burst wait |
-| 11 | Access, currency, time | Deviating on currency only: no money records, no system currency (`adr-local/adr-no-payments-and-no-money-records`) |
-| 12 | Compliance | Shared; no PCI DSS, no cookie banner (no payments, no public website) |
-| 13 | User interface | Shared |
-| 14 | Reference platforms | Shared: the aspect is optional and none is taken |
+| # | Aspect | Mybizz-FDA | Met in the architecture |
+|---|---|---|---|
+| 1 | Five apps, never multi-tenant | Shared | 23.1, 23.9; boundary B15 of the threat model |
+| 2 | Client instance hosting | Shared | 23.14 |
+| 3 | Configuration, never code | Shared | 23.5 |
+| 4 | Schema up front, additive | Shared | 23.2 |
+| 5 | Secrets in the Vault | Shared | 23.6, section 24 |
+| 6 | Payments, webhooks, outbound calls | Deviating: no payments (Hard Rule 2); webhook and call rules shared (`adr-local/adr-no-payments-and-no-money-records`) | 23.6, 23.7 |
+| 7 | Email on Amazon SES | Deviating: forwarding and sending only, no mailboxes or marketing email (`adr-local/adr-conversation-only-email`) | 23.4, 23.6 |
+| 8 | Client storage and exit | Shared | 23.10 |
+| 9 | Management and health | Shared | 23.9 |
+| 10 | Background work and polling | Shared; one 12-second burst wait | 23.8, D43 |
+| 11 | Access, currency, time | Deviating on currency only: no money records, no system currency (`adr-local/adr-no-payments-and-no-money-records`) | 23.4 (`server_auth/access`), 23.12, `access-matrix.yaml` |
+| 12 | Compliance | Shared; no PCI DSS, no cookie banner (no payments, no public website) | Section 16, incident response plan |
+| 13 | User interface | Shared | Section 14, forms in `access-matrix.yaml` |
+| 14 | Reference platforms | Shared: the aspect is optional and none is taken | 23.13 |
 
 ## 8. Reference Platform
 
@@ -395,6 +395,13 @@ Technical decisions that close the gaps and conflicts found. Where one changes a
 | D34 | A new inbound message in a conversation with a waiting draft marks that draft `superseded` and drafts one reply covering both |
 | D35 | Every time a reply waits for approval, an email goes at once to the person assigned, else `front_desk_assignee`, else every Owner (f-018 system email). It is never delayed or bundled, holds no enquiry text or customer detail, only a link, and an urgent enquiry's notice counts as it |
 | D36 | Healthcare providers that need medical certification (such as HIPAA, HDS or C5) are not served. Massage, fitness and similar businesses are served. A health detail a customer mentions is handled as Personal data; medical records are banned |
+| D37 | `leads.service_id` (a link to the trade table `services`) breaks `adr-common-and-trade-modules` decision 2, so `leads` holds the service as `service_key`, a string with no link |
+| D38 | A send is claimed inside the approval transaction and made after it commits; an unknown outcome raises an item and the reply is never resent by the system |
+| D39 | Looking up a provider message id and storing it happen in one transaction; hourly send counters are checked and raised the same way |
+| D40 | `messages` carries `claimed_at`; a task claims a message in a transaction before processing it, and the sweep takes only unclaimed or stale ones |
+| D41 | Caddy trusts a forwarded client address only from Cloudflare's published ranges; per-address limits count that address |
+| D42 | One module, `server_shared/intake`, verifies, de-duplicates, records and dispatches every inbound delivery |
+| D43 | The burst wait holds no transaction and no unread search |
 
 ## 15. Canonical Sources
 
@@ -591,6 +598,142 @@ Deferred and refused work: see NOT in scope.
 | Wizard timed from first sign-in, with a skipped step | The 30-minute promise |
 | Backup, restore with an erased person, exit export | Data loss and erasure duties |
 | Many open chats with 12-second waits on 1 GiB and 3 connections | The case the sizing does not prove |
+
+## 23. Architecture
+
+Diagrams: [architecture](../../../pdlf-outputs/b15/mb-1-fda-b15-app1-architecture.html), [data flow](../../../pdlf-outputs/b15/mb-1-fda-b15-app1-data-flow.html).
+
+### 23.1 Data design
+
+App 1's `anvil.yaml` holds two tables, `users` and `files`, both `client: none`, `server: full`, and no scheduled task. Every other table is designed from the features' `schema.md` at Step 17.
+
+| Matter | Design |
+|---|---|
+| Domain objects | Team account; contact, lead, timeline event; inbound and outbound message, burst, channel status; action item; booking, series, service, availability; knowledge (FAQ, saved reply); policy, consent; data request; settings, Vault entry; figures |
+| Table ownership | One feature owns each table and is the only writer of it; other features call its server functions (`lead` and `contact` writes through f-016, messages through f-048, items through f-049, bookings through f-031) |
+| Create flows | Enquiries are created by the server only, from a verified channel call; team records are created by a server function after role and field checks; bookings by f-031 in one transaction |
+| Edit flows | Forms send changed fields to a server function; no live row is writable from the browser; drafts are edited as a copy and sent with D32's one transaction |
+| Shape | Server functions return rows or model objects, or a restricted view where the row holds a column the role may not see (`users`, `vault`, `calendar_connections`, `config`, `bookings` link tokens); dicts for computed values (free times, figures) and provider payloads |
+| Behaviour | Row rules (state changes, derived values) on model classes; rules across tables and every outside call in server modules; pure rules in pure modules |
+| Trust | Identity, role, ownership, amounts and times come from the server; every argument from a browser, webhook or AI answer is checked |
+
+### 23.2 Schema rules
+
+The rules of architecture reference section 15 and common aspect 4 apply: a `metadata` column on every core table, `created_at` on every table and `updated_at` on every edited table, times in UTC, money (the one budget figure, `value`) held as plain numbers with no currency (D3), later changes adding only tables or nullable columns, and no code creating or altering a table. Client-defined attributes use attribute tables where a feature's schema names them. D37: `leads` holds the service of interest as `service_key`, the service's `service_id` string, and no link.
+
+### 23.3 Common and trade
+
+| Group | Tables | Packages |
+|---|---|---|
+| Trade | f-031: `services`, `availability_rules`, `availability_exceptions`, `booking_metadata_schemas`, `bookings`, `service_performance`, `practitioner_performance`, `calendar_connections`, `recurring_series` | `bookings`, `server_bookings` |
+| Common | Every other table of section 16 | Every other package |
+
+No common package imports a trade package and no common table links to a trade table. Common code reads booking data only through f-031's server functions (`adr-local/adr-front-desk-reads-booking-data`); `bookings.lead_id` is a trade table linking to a common one, which is allowed. Booking reaches common features by registration (`register_summary`, `register_alert`, `register_contact_link`, `register_personal_data`, `register_event`), so the common code never imports it.
+
+### 23.4 Modules and seams
+
+Packages are those of architecture reference section 7 with D26. Each server package is thin server modules (access, storage, outside calls) over pure modules that import nothing from Anvil and take the time as an argument.
+
+| Pure module (server) | Holds |
+|---|---|
+| `server_pipeline/opt_out` | STOP words, quoted text and signature removal (D12) |
+| `server_pipeline/message_state` | Allowed message and item state changes, superseding (D32, D34) |
+| `server_pipeline/routing` | Approval mode, review marks and restriction deciding send, queue or block (`decide`) |
+| `server_pipeline/claims` | Checking a draft against the knowledge pack |
+| `server_auth/access` | Which role reaches which row |
+| `server_bookings/free_times` | Free times, time zones, clock changes |
+| `server_followups/due` | Which lead is due a follow-up |
+| `server_shared/limits` | Rate and hourly send limit arithmetic |
+| `server_shared/links` | Signing and checking booking and confirmation links (D13) |
+| `server_shared/signatures` | SNS, SMSGate and Meta signature and timestamp checks |
+
+Each outside service sits behind one server module, the only code that calls it, with a fake of the same interface for tests: `server_channels/ses_adapter`, `server_storage/r2_service`, `server_ai/openrouter_client`, `server_ai/gateway_client` (Mgmt's voice and AI gateway), `server_channels/whatsapp_channel`, `server_channels/sms_channel`, `server_bookings/google_calendar`, `server_management/mgmt_client`. The channels share one path, `receive_inbound` in and `send_reply` out, and add only transport.
+
+### 23.5 Settings
+
+Everything that differs between clients is data in `business_profile`, `config`, the Vault and the feature tables, set through Settings or the wizard. A client instance holds no code of its own. Mybizz's own instance is a normal instance.
+
+### 23.6 Outside services
+
+| Service | Credential home | Inbound | Package | Outbound host |
+|---|---|---|---|---|
+| Amazon SES, S3, SNS, SQS | Platform credentials | `/_/api/email/inbound`, `/_/api/email/events` (SNS signature, own topic) | `boto3`, `cryptography` | `email.eu-west-1.amazonaws.com`, `email-smtp.eu-west-1.amazonaws.com`, `s3.eu-west-1.amazonaws.com`, `sqs.eu-west-1.amazonaws.com`, `sns.eu-west-1.amazonaws.com` |
+| Cloudflare R2 | Platform credentials | None | `boto3` | `{account}.r2.cloudflarestorage.com` |
+| OpenRouter (client's key) | Vault `openrouter_api_key` | None | `requests` | `openrouter.ai` |
+| Mgmt (gateway for voice and speech, events, requests) | Platform credentials `event_push_token`, `mgmt_bearer_token` | `/_/api/management/{action}` (Bearer) | `requests` | `mgmt.mybizz.live` |
+| Meta WhatsApp Cloud API | Vault `whatsapp_token`; the app secret stays in Mgmt | Through Mgmt's relay as the action `whatsapp_event` | `requests` | `graph.facebook.com`, `lookaside.fbsbx.com` |
+| SMSGate | Vault `smsgate_*` | `/_/api/sms` (signature and timestamp) | `requests`, `cryptography` | `api.sms-gate.app` |
+| Google Calendar (optional) | Vault `google_calendar_refresh_token_{user id}`; client id and secret platform credentials | Google watch endpoint (channel token) | `requests` | `oauth2.googleapis.com`, `www.googleapis.com`; sign-in through `mgmt.mybizz.live` |
+| Breached-password check | None | None | Users service and `requests` | `api.pwnedpasswords.com` |
+| Vault code | `encryption_key` | None | `pyotp` | None |
+
+Groq and Amazon Polly are reached only through Mgmt's gateway, so the instance holds no key for them. Paddle is reached only by Mgmt. `requirements.txt` carries `pyotp`, `boto3`, `requests`, `cryptography` and `pytz`, each confirmed to install and import on the App Server's Python at the first ticket that uses it.
+
+### 23.7 Webhooks
+
+Every webhook checks its signature or token, writes `webhook_log` (SES only; message-channel payloads are not kept, D6), starts a background task and returns 200 within 5 seconds. A repeat is ignored by provider event or message id (SA-04). An invalid signature gets 400 (SMSGate 401), no row and an `error_log` entry. `retry_ses_events` (every 5 minutes) and D33's sweep take up what a restart lost.
+
+### 23.8 Scheduled tasks
+
+Held in App 3's table of tasks and started in the client's time zone inside each task. Each logs a failure to `error_log`, pushes `task_failed` and is safe to run twice.
+
+| Interval | Tasks |
+|---|---|
+| 5 minutes | `retry_ses_events`; `sweep_unprocessed_inbound` (D33) |
+| 15 minutes | `send_heartbeat`, `send_help_outbox`, `check_sms_device`, `send_booking_reminders` |
+| Hourly | `nightly_storage_run`, `hourly_run` (dashboard), `clean_rate_limits`, `update_lifecycle_stages`, `run_followups`, `escalate_items` |
+| Daily or longer | `vault_age_check`, `vault_monthly_summary`, `purge_trash_and_spam`, `purge_anonymous_chats`, `renew_calendar_watches` |
+
+`release_expired_holds` is not scheduled: Mybizz-FDA takes no paid booking, so no hold exists.
+
+### 23.9 Management
+
+The management endpoint ships in the first release with the per-client Bearer token, compared in constant time. The instance pushes events through `mgmt_outbox` and a heartbeat every 15 minutes with channel and AI state (D21); Mgmt never polls.
+
+### 23.10 Storage and exit
+
+Cold data (email bodies and attachments, WhatsApp files, history rows, consent records, published policies, backups, exports) goes to the client's R2 bucket through `r2_service`, with an index row and a retention period in the tables. The exit export writes all the client's data to the bucket (section 19).
+
+### 23.11 AI features
+
+Every AI use goes through `ai_request`. A missing key, a ceiling, a refused or late answer or a restricted contact leaves the enquiry in the action queue without a draft; capture, booking, sending and follow-up by hand keep working.
+
+### 23.12 Lifecycles
+
+Each is a state machine in a pure module; a change not listed is refused.
+
+| Record | Allowed | Forbidden, for example |
+|---|---|---|
+| Inbound message | `received` to `processed` or `spam`; `spam` to `processed` (release) | `processed` to `received` |
+| Outbound message | `draft` to `approved`, `rejected` or `superseded`; `approved` to `sent` or `failed`; `sent` to `delivered` or `failed`; a failed send leaves the reply `approved` with its reason | Any change from `rejected` or `superseded`; `sent` to `draft` |
+| Action item | `open` to `done`, `dismissed` or `snoozed`; `snoozed` to `open` | `done` to `open` |
+| Lead stage | `new_enquiry` to `responded`, `meeting_booked`, `proposal_quote`, `won`, `lost_not_fit`, `stalled` as f-016 and f-016-a set; a team member may move any open lead | The system moving a lead out of `won` or `lost_not_fit` |
+| Booking | The five statuses of f-031 rule 5 and its specification 1.5 | Deleting a booking |
+| Account | `invited` to `active` to `inactive` and back to `active` | Deleting an account; deactivating the last Owner |
+| Instance | `active` to `suspended` to `active`; `suspended` to exit | A browser changing it |
+| FAQ and saved reply | `draft` to `approved` to `archived` | An unapproved entry used in a draft |
+| Data request | `open` to `completed` or `refused`, with extension | Closing without an outcome |
+| Policy | Unpublished, published version n, unpublished | Changing a published version |
+
+No lifecycle is uncertain, so no prototype is built.
+
+### 23.13 Reference platform
+
+None (section 8).
+
+### 23.14 Platform fit
+
+| Limit | Design answer |
+|---|---|
+| Server call 30 seconds | Imports, merges, exports, backups and AI calls run as background tasks where they can pass 22 seconds |
+| 3 database connections, 1 GiB, 400 MB Java cap | Bounded, filtered searches; dashboard from summary tables; open chats poll at 3 to 15 seconds; the burst wait is the only sleeping task; the load test decides (T4) |
+| No server push | Polling: action queue and inbox 30 seconds, booking calendar 60, chat 3 to 15 |
+| Restart at any time | No state in module variables; D33 and the retry tasks recover lost work |
+| Skulpt client | All dates, time zones and formatting in server code |
+| Anvil Routing | Used for the public pages; signed-in screens use layouts and `open_form` |
+| PDF export (f-005) | Anvil's server PDF rendering, confirmed on the local App Server at its ticket before any form depends on it |
+| Embeds | Served by HTTP endpoints with their own `Content-Security-Policy` (D20) |
+
 
 ## CEO review (HOLD SCOPE, strategy-only)
 
@@ -824,17 +967,145 @@ REALITY: pr-count pass one build run by tickets, no pull requests docs-local/des
 | Unresolved decisions | 0 |
 | Reality rows | 7/7, 1 unverified |
 
+## 24. Security Decisions
+
+| Subject | Decision |
+|---|---|
+| Sign-in | Anvil Users with email and password; no self-signup; password of 8 to at least 64 characters, breach list and context words refused; five failures lock for 15 minutes |
+| Second factor | Required for every user; fresh means a sign-in within 5 minutes, needed for the Vault, role changes, Owner appointment, exports and a change of sign-in email |
+| The Vault's own code | 5 wrong codes lock it; it closes after 5 minutes |
+| Sessions | End after 30 minutes without activity; never remembered; ended on deactivation |
+| Secrets, client's | In the Vault: AI key, calendar tokens, WhatsApp token, SMS gateway credentials; maximum age one year |
+| Secrets, platform's | In Anvil app secrets on the instance: encryption key, management and event tokens, email and storage keys; replaced yearly |
+| Security events | Sign-in, sign-out, failure, lock, second-factor reset, invitation, role change, deactivation, reactivation, session ending, Owner appointment, email change, Vault access, export, setting change and management call: audit row, kept 2 years |
+| Limits | 10 a minute signed out, 100 a minute signed in, per address or user, and the send and AI caps of `adr-fair-use-limits` |
+| Outbound hosts | Only those of 23.6 |
+| Server packages | boto3, requests, cryptography, pyotp, pytz: pinned, each widely used and maintained, checked by ST-13 at every release |
+
+Threats and controls: `threat-model.md`. Response: `docs-standard-local/incident-response-plan.md`.
+
+## Engineering review (FULL_REVIEW, implementation-ready)
+
+Scope: the whole application is selected, so the complexity gate trips. No feature is cut: every part is David's approved scope. Arrangement: the original one (architecture reference section 7); a smaller one would merge features that have separate homes.
+
+### 1. Architecture review
+
+```
+draft --[transaction: still draft? -> approved, send claim]--> commit --> provider call --> sent | failed
+                                                                              |
+                                                             outcome unknown -> item, never resent
+
+inbound --[transaction: provider id seen? -> store]--> task claims message --> process
+                                        sweep (D33) claims only unclaimed or stale
+```
+
+- [P1] (confidence: 8/10) design-doc.md D32 — a provider call inside a Data Tables transaction is repeated when the transaction is retried, so one approval could send twice. Settled by D38.
+- [P1] (confidence: 8/10) design-doc.md 23.7 — Data Tables has no unique constraint, so two deliveries at once can both pass "seen before?". Settled by D39.
+- [P2] (confidence: 8/10) design-doc.md D33 — the sweep can take up a message whose burst task is still running. Settled by D40.
+- [P2] (confidence: 7/10) spec-client-instance-hosting section 1 (ports 80 and 443 open to any address) — behind Cloudflare and Caddy every visitor can appear as one address, or forge one, which breaks the per-address limits. Settled by D41.
+
+Dispositions: all accepted (David's standing instruction, technical matters).
+
+### 2. Code quality review
+
+- [P2] (confidence: 7/10) design-doc.md 23.7 — SES, SMS and WhatsApp intake would each repeat verify, de-duplicate and dispatch. Settled by D42.
+
+Dispositions: accepted.
+
+### 3. Test review
+
+```
+CODE PATHS                                   USER FLOWS
+intake: verify -> dedupe -> store -> claim   enquiry -> draft -> approve -> send   [->E2E]
+  repeat at the same moment        [GAP]     double approve, two members           [->E2E]
+  sweep against a running task     [GAP]     send outcome unknown (timeout)        [GAP]
+pipeline: opt-out, restricted, capped, AI    booking: two bookers, clock change    [->E2E]
+drafting prompt and claim check   [->EVAL]   wizard timed, step skipped            [->E2E]
+public endpoints: limit per address          forged address header                 [GAP]
+COVERAGE: no code exists; every path above is carried into test-plan.md
+```
+
+The gaps are D38 to D41; their tests are in the test plan. The drafting and classification prompts need an evaluation set (each language, injection texts, price and promise invention) run at every prompt change.
+
+### 4. Performance review
+
+- [P2] (confidence: 6/10) design-doc.md 23.14 — the 12-second burst wait must hold no transaction or unread search, or it keeps one of 3 connections. Settled by D43.
+- [P3] (confidence: 6/10) — list screens fetch linked rows with fetch specifications, never one query per row.
+
+Dispositions: accepted.
+
+### Outside Voice
+
+Not run (fixed answer of the step).
+
+### NOT in scope
+
+No new deferral. Those of the CEO review stand.
+
+### What already exists
+
+The shared feature specifications; Anvil Users, Data Tables transactions, scheduled and background tasks, HTTP endpoints. App 1 holds no feature code.
+
+### Failure modes
+
+| Path | Failure | Handled | Tested | User sees |
+|---|---|---|---|---|
+| Send | Provider times out after accepting | D38 | Yes | Item: check before sending again |
+| Intake | Same delivery twice at once | D39 | Yes | Nothing |
+| Sweep | Task still running | D40 | Yes | Nothing |
+| Public endpoint | Forged address | D41 | Yes | Refusal |
+
+No critical gap.
+
+### Implementation Tasks
+
+- [ ] **T6 (P1, human: ~3h / CC: ~20min)** — send path — Claim, commit, then send; unknown outcome raises an item (D38)
+  - Verify: a retried transaction sends once; a timed-out send is not repeated
+- [ ] **T7 (P1, human: ~3h / CC: ~20min)** — intake — One transaction for de-duplicate and store (D39, D42)
+  - Verify: two parallel deliveries make one row
+- [ ] **T8 (P2, human: ~2h / CC: ~10min)** — intake — Claim before processing (D40)
+  - Verify: sweep and burst task together give one draft
+- [ ] **T9 (P2, human: ~1h / CC: ~10min)** — hosting — Caddy trusts Cloudflare's ranges only (D41)
+  - Verify: a forged header does not change the counted address
+- [ ] **T10 (P2, human: ~1h / CC: ~5min)** — pipeline — No connection held across the burst wait (D43)
+  - Verify: load test T4
+
+### Decision ledger
+
+All entries: State approved; answer: Claude, under David's standing instruction that technical questions are decided by Claude; accepted scope: the decision's text in 14.11.
+
+| ID | Choice | Alternative refused |
+|---|---|---|
+| D38 | Claim in a transaction, send after it | Send inside the transaction |
+| D39 | Look up and store in one transaction | Check, then store |
+| D40 | Claim column on the message | Wider sweep delay only |
+| D41 | Trusted proxy ranges at Caddy | Read the header as sent |
+| D42 | One intake module | Each channel its own |
+| D43 | Release the connection before the wait | Raise the connection limit |
+
+Approval readiness: PASS (D38 to D43).
+
+### Reality rows
+
+REALITY: premise-table pass premise carried from the CEO review, unverified=1 docs-local/design/app1/design-doc.md:18
+REALITY: already-done pass no feature code exists in App 1 docs-local/design/app1/design-doc.md:52
+REALITY: surface-check finding PDF rendering on the App Server is confirmed at its ticket docs-local/design/app1/design-doc.md:136
+REALITY: binding-decisions pass hard rules and project ADRs hold; D37 settles the one conflict docs-local/design/app1/design-doc.md:142
+REALITY: numbers finding volume figures are estimates for the load test docs-local/design/app1/design-doc.md:551
+REALITY: deferred-asks pass no linked issue docs-local/design/app1/design-doc.md:120
+REALITY: pr-count pass one build run by tickets, no pull requests docs-local/design/app1/design-doc.md:27
+
 ## GSTACK REVIEW REPORT
 
 | Review | Trigger | Why | Runs | Status | Findings |
 |--------|---------|-----|------|--------|----------|
 | CEO Review | `/plan-ceo-review` | Scope & strategy | 1 | CLEAR | mode: HOLD SCOPE, 0 critical gaps |
 | Outside Review | — | Independent 2nd opinion | 0 | — | not run |
-| Eng Review | `/plan-eng-review` | Architecture & tests (required) | 0 | — | — |
+| Eng Review | `/plan-eng-review` | Architecture & tests (required) | 1 | CLEAR | FULL_REVIEW, 6 findings settled (D38 to D43), 0 critical gaps |
 | Design Review | `/plan-design-review` | UI/UX gaps | 0 | — | — |
 | DX Review | `/plan-devex-review` | Developer experience gaps | 0 | — | — |
 
 - **OUTSIDE COVERAGE:** not run; no completed external review.
-- **VERDICT:** CEO review complete; eng review required.
+- **VERDICT:** CEO and engineering reviews complete.
 
 NO UNRESOLVED DECISIONS

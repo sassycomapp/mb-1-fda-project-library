@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": { "title": "Mybizz-FDA enquiry data flow", "quality_profile": "showcase", "viewBox": [1080, 600] },
+  "stages": [ { "label": "Receive" }, { "label": "Intake" }, { "label": "Decide" }, { "label": "Approve" }, { "label": "Send" } ],
+  "nodes": [
+    { "id": "channels", "type": "external", "label": "Channels", "sublabel": "form, chat, mail", "stage": 0, "row": 1 },
+    { "id": "intake", "type": "security", "label": "Intake", "sublabel": "verify, store", "stage": 1, "row": 1 },
+    { "id": "pipeline", "type": "backend", "label": "Pipeline", "sublabel": "rules, routing", "stage": 2, "row": 1 },
+    { "id": "ai", "type": "cloud", "label": "AI draft", "sublabel": "claims check", "stage": 2, "row": 2 },
+    { "id": "approval", "type": "frontend", "label": "Action queue", "sublabel": "a person", "stage": 3, "row": 1 },
+    { "id": "send", "type": "messagebus", "label": "Send", "sublabel": "claim, send", "stage": 4, "row": 1 }
+  ],
+  "flows": [
+    { "id": "f1", "from": "channels", "to": "intake", "label": "inbound", "variant": "emphasis" },
+    { "id": "f2", "from": "intake", "to": "pipeline", "label": "message", "variant": "emphasis" },
+    { "id": "f3", "from": "pipeline", "to": "ai", "label": "context", "fromSide": "bottom", "toSide": "top", "labelDy": 24 },
+    { "id": "f4", "from": "pipeline", "to": "approval", "label": "draft", "variant": "emphasis" },
+    { "id": "f5", "from": "approval", "to": "send", "label": "approved", "variant": "emphasis" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "Main path", "items": ["Nothing is sent without a person's approval", "One approval sends once"] },
+    { "dot": "rose", "title": "Untrusted input", "items": ["Inbound text is data, never instructions", "AI has no tools and no write access"] }
+  ]
+}

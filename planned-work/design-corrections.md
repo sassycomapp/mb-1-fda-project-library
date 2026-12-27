@@ -1,6 +1,6 @@
 ---
 title: "design-corrections"
-updated: "2026-12-26"
+updated: "2026-12-27"
 doc-id: "mb-8aca6e02"
 ---
 # Corrections to documents, from Step 12
@@ -32,3 +32,5 @@ The decisions D1 to D31 of `docs-local/design/app1/design-doc.md` section 14.11,
 | `mb-5-mgmt-f-080` | a reminder at 24 hours for affected clients not yet told of a breach |
 | `data-mybizz-mgt`, `fda-legal-policies.md` | D28, D31 |
 | `shared-f-048`, `shared-f-049` (Step 14) | D32, D33, D34, D35 |
+| `shared-f-016`, `shared-f-017`, `shared-f-048` (Step 15) | D37: `service_id` link on `leads` and quotes becomes a string `service_key` |
+| `shared-f-048`, `shared-f-049`, `spec-client-instance-hosting` (Step 15) | D38 to D41 |
