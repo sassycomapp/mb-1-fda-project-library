@@ -287,12 +287,14 @@ David decided each on 2026-12-27.
 
 | Matter | Settlement |
 |---|---|
-| Step 17 ts-scan: ST-11 (three) and ST-14 fail on the starter screen and theme file | Accepted at this gate, as at Step 16 (deviation 9); recorded as a deviation of Step 21 |
-| Step 15 proposals 1 to 3: no security document for B5, B6, B7, B9 | Written: `sec-inbound-messaging-providers`, `sec-third-party-calendar-access`, `sec-outbound-lookup-services`; the threat model names them |
-| `c18-config` says David runs the pull | Corrected copy prepared at Step 18; David puts it in place |
+| Step 17 ts-scan: ST-11 (three) and ST-14 failed on the starter screen and theme file | Fixed in `mb-1-fda-app1`, commit d6af7c7: theme heading for the plain label, `client_code/shared/translations` in the five languages, no pixel media query. `mb-1-fda-c21-app1-ts-scan.xml`: 43 passed, 0 failed, 2 review, 4 skipped. The screen loads on the local runtime at 1200 and 390 pixels with no error |
+| Step 15 proposals 1 to 3: no security document for B5, B6, B7, B9 | `sec-inbound-messaging-providers`, `sec-third-party-calendar-access` and `sec-outbound-lookup-services` are in `project-library-global`; the threat model names them |
+| `c18-config` said David runs the pull | Corrected in `pdlf` |
 | `planned-work/enter-pdlf.md`, a finished task | Removed |
 
-## Carried to Step 31
+The two ts-scan review results are false alarms: the six columns hold token counts, a random link token, a sync position, an encrypted secret and a hash; the eight columns are clock times held as text and yes/no switches.
 
-The disposition list names the ticket that reworks or removes the starter screen `Form1`, the pixel media query of `theme/assets/theme.css` and adds the missing `en.py`; Step 34 checks that ST-11 and ST-14 pass.
+## For Step 31
 
+- Ticket 01 replaces the starter layout `BaseLayout`, its placeholder title "My App" and the starter screen `Form1`.
+- Ticket 02 completes `client_code/shared/translations`: `t_plural`, `formats.py`, `glossary.py`, the user's language and the `error_log` entry for a missing key.
