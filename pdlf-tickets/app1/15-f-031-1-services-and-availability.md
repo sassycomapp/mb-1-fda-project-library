@@ -4,7 +4,7 @@ status: open
 labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-a4831a45"
-updated: "2026-12-27"
+updated: "2026-12-28"
 ---
 
 ## Description
@@ -17,7 +17,7 @@ Marking who takes bookings: adds to `settings.UsersForm` the Owner's and Manager
 - **Forms:** services.ServicesForm, bookings.AvailabilityForm, settings.BookingTab. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
 - **Server functions:** save_service, save_availability, save_exception, save_intake_form, get_free_times, list_services, get_availability, save_practitioner
 - **Tables:** services, availability_rules, availability_exceptions, booking_metadata_schemas, users
-- **Depends on:** 07
+- **Depends on:** [[[mb-1-fda-project-library:pdlf-tickets/app1/07-f-004-settings-and-business-profile|07]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/07-f-004-settings-and-business-profile.md)
 
 ### Acceptance tests
 
@@ -32,5 +32,13 @@ Plus the catalogue tests of the test plan that apply to the paths touched: ST-01
 ### From the plan
 
 Trade. Data: booking set-up; services and slots public, the rest internal; life of instance. Export duty: CSV (ticket 36). Server package `pytz` confirmed here.
+
+## Links
+
+- **Governs:** [[[mb-1-fda-project-library:docs-local/design/app1/threat-model]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/threat-model.md) (B2); [[[mb-1-fda-project-library:docs-local/mb-1-fda-architecture-reference]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-architecture-reference.md) (the build standard); [[[mb-1-fda-project-library:docs-local/design]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/DESIGN.md) (the design system); [[[mb-1-fda-project-library:adr-local/adr-no-payments-and-no-money-records]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/adr-local/adr-no-payments-and-no-money-records.md) (no payment fields).
+- **Built from:** [[[default:shared-features/shared-f-031/scope|the f-031 scope]]](C:/dev/project-library-global/shared-features/shared-f-031/scope.md); [[[default:shared-features/shared-f-031/specification|specification]]](C:/dev/project-library-global/shared-features/shared-f-031/specification.md); [[[default:shared-features/shared-f-031/shared-f-031-schema]]](C:/dev/project-library-global/shared-features/shared-f-031/shared-f-031-schema.md); [[[default:shared-features/shared-f-031/screens|screens]]](C:/dev/project-library-global/shared-features/shared-f-031/screens.md); [[[default:shared-features/shared-f-001/screens|the f-001 screens]]](C:/dev/project-library-global/shared-features/shared-f-001/screens.md) (`settings.UsersForm`, `settings.AccountForm`); [[[mb-1-fda-project-library:docs-local/design/app1/design-doc]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/design-doc.md) (the plan).
+- **Uses:** [[[mb-1-fda-project-library:docs-local/application-schema]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/application-schema.md) (the tables); the tickets under "Depends on".
+- **Tested by:** [[[default:shared-features/shared-f-031/tests|the f-031 tests]]](C:/dev/project-library-global/shared-features/shared-f-031/tests.md); [[[mb-1-fda-project-library:docs-local/design/app1/test-plan]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/test-plan.md).
+- **Topics:** bookings; database; screens; access and roles.
 
 ## Comments
