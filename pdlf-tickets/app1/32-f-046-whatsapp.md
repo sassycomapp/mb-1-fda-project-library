@@ -4,7 +4,7 @@ status: open
 labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-47ba127e"
-updated: "2026-12-27"
+updated: "2026-12-28"
 ---
 
 ## Description
@@ -32,5 +32,13 @@ Plus the catalogue tests of the test plan that apply to the paths touched: ST-01
 ### From the plan
 
 Common. Data: files in the bucket, as their message. Token in the Vault. Webhook payloads not kept (D6).
+
+## Links
+
+- **Governs:** [[[default:security-global/threat-models/sec-inbound-messaging-providers]]](C:/dev/project-library-global/security-global/threat-models/sec-inbound-messaging-providers.md) (delivery checks); [[[mb-1-fda-project-library:docs-local/design/app1/threat-model]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/threat-model.md) (B5, B10, B13); [[[mb-1-fda-project-library:docs-local/mb-1-fda-architecture-reference]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-architecture-reference.md) (the build standard); [[[mb-1-fda-project-library:docs-local/design]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/DESIGN.md) (the design system).
+- **Uses:** [[[mb-1-fda-project-library:pdlf-tickets/app1/11-f-008-storage-backups-and-history]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/11-f-008-storage-backups-and-history.md) (must be finished first); [[[mb-1-fda-project-library:pdlf-tickets/app1/26-f-049-approval-and-action-queue]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/26-f-049-approval-and-action-queue.md) (must be finished first); [[[mb-1-fda-project-library:pdlf-tickets/app1/27-f-020-1-web-enquiry-form]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/27-f-020-1-web-enquiry-form.md) (must be finished first); [[[mb-1-fda-project-library:docs-local/application-schema]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/application-schema.md) (the tables).
+- **Built from:** [[[default:shared-features/shared-f-046/scope]]](C:/dev/project-library-global/shared-features/shared-f-046/scope.md) (the feature this ticket builds); [[[default:shared-features/shared-f-046/specification]]](C:/dev/project-library-global/shared-features/shared-f-046/specification.md) (how it works); [[[default:shared-features/shared-f-046/screens]]](C:/dev/project-library-global/shared-features/shared-f-046/screens.md); [[[default:shared-features/shared-f-046/shared-f-046-schema]]](C:/dev/project-library-global/shared-features/shared-f-046/shared-f-046-schema.md).
+- **Tested by:** [[[default:shared-features/shared-f-046/tests]]](C:/dev/project-library-global/shared-features/shared-f-046/tests.md); [[[default:shared-features/shared-f-021/tests]]](C:/dev/project-library-global/shared-features/shared-f-021/tests.md); [[[mb-1-fda-project-library:docs-local/design/app1/test-plan]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/test-plan.md).
+- **Topics:** messages.
 
 ## Comments

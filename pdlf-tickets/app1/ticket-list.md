@@ -63,3 +63,9 @@ Every ticket in build order. Forms are module paths under `client_code`, in the 
 | 5 Enquiry to booking | 22 to 28 | Send a web form enquiry, read the drafted reply, approve it, book from the reply, see the follow-up |
 | 6 More ways to get in touch | 29 to 33 | Enquire by email, webchat, voice, WhatsApp and SMS |
 | 7 Overview, account and new clients | 34 to 41 | See the dashboard, ask for help, export everything, erase a person, see the plan, run the setup wizard |
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (package names for forms).
+- **Uses:** [[[mb-1-fda-project-library:docs-local/mb-1-fda-architecture-reference]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-architecture-reference.md) (the build standard); [[[default:docs-platform/mo-ui-production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) (how forms are built); [[[mb-1-fda-project-library:docs-local/user-flows]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/user-flows.md) (flows).
+- **Topics:** PDLF; screens.

@@ -4,7 +4,7 @@ status: open
 labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-7f3d4b09"
-updated: "2026-12-27"
+updated: "2026-12-28"
 ---
 
 ## Description
@@ -32,5 +32,13 @@ Plus the catalogue tests of the test plan that apply to the paths touched: ST-01
 ### From the plan
 
 Common. Data: `ai_usage` 90 days, no prompts or replies. Key in the Vault. Spend cap; no AI for a restricted contact (D23). Ceiling state clears on the new month (D22).
+
+## Links
+
+- **Governs:** [[[mb-1-fda-project-library:docs-local/design/app1/threat-model]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/threat-model.md) (B2, B8, B13); [[[mb-1-fda-project-library:docs-local/mb-1-fda-architecture-reference]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-architecture-reference.md) (the build standard); [[[mb-1-fda-project-library:docs-local/design]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/DESIGN.md) (the design system).
+- **Uses:** [[[mb-1-fda-project-library:pdlf-tickets/app1/09-f-002-vault]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/09-f-002-vault.md) (must be finished first); [[[mb-1-fda-project-library:pdlf-tickets/app1/16-f-026-policies-and-consent]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/16-f-026-policies-and-consent.md) (must be finished first); [[[mb-1-fda-project-library:docs-local/application-schema]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/application-schema.md) (the tables).
+- **Built from:** [[[default:shared-features/shared-f-022/scope]]](C:/dev/project-library-global/shared-features/shared-f-022/scope.md) (the feature this ticket builds); [[[default:shared-features/shared-f-022/specification]]](C:/dev/project-library-global/shared-features/shared-f-022/specification.md) (how it works); [[[default:shared-features/shared-f-022/screens]]](C:/dev/project-library-global/shared-features/shared-f-022/screens.md); [[[default:shared-features/shared-f-022/shared-f-022-schema]]](C:/dev/project-library-global/shared-features/shared-f-022/shared-f-022-schema.md).
+- **Tested by:** [[[default:shared-features/shared-f-022/tests]]](C:/dev/project-library-global/shared-features/shared-f-022/tests.md); [[[mb-1-fda-project-library:docs-local/design/app1/test-plan]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/test-plan.md).
+- **Topics:** AI and voice.
 
 ## Comments

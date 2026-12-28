@@ -1,6 +1,6 @@
 ---
 title: "adr-front-desk-reads-booking-data"
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-1a3742a1"
 ---
 # The front desk reads booking data
@@ -15,3 +15,9 @@ The reason is the business domain: a reply to an enquiry offers real meeting tim
 - f-031 stays `trade`.
 
 *End of `adr-front-desk-reads-booking-data` ADR*
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-common-and-trade-modules]]](C:/dev/project-library-global/adr-global/adr-common-and-trade-modules.md) (the one-direction rule).
+- **Uses:** [[[default:shared-features/shared-f-031/scope]]](C:/dev/project-library-global/shared-features/shared-f-031/scope.md) (the booking data read); [[[default:shared-features/shared-f-043/scope]]](C:/dev/project-library-global/shared-features/shared-f-043/scope.md) (knowledge for replies); [[[default:shared-features/shared-f-048/scope]]](C:/dev/project-library-global/shared-features/shared-f-048/scope.md) (drafting).
+- **Topics:** bookings; database.

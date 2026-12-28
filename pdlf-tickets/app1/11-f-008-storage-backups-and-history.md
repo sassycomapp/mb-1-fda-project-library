@@ -4,7 +4,7 @@ status: open
 labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-9d9e9bd8"
-updated: "2026-12-27"
+updated: "2026-12-28"
 ---
 
 ## Description
@@ -32,5 +32,13 @@ Plus the catalogue tests of the test plan that apply to the paths touched: ST-01
 ### From the plan
 
 Common. Data: exports and backups Restricted, 7 daily and 4 weekly locked copies; the bucket stays the client's (decision D8: R2 only). Server package `boto3` confirmed here. Client exit: the copies and moved history are already in the bucket.
+
+## Links
+
+- **Governs:** [[[mb-1-fda-project-library:docs-local/design/app1/threat-model]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/threat-model.md) (B10, B11, B14); [[[mb-1-fda-project-library:docs-local/mb-1-fda-architecture-reference]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-architecture-reference.md) (the build standard).
+- **Uses:** [[[mb-1-fda-project-library:pdlf-tickets/app1/09-f-002-vault]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/09-f-002-vault.md) (must be finished first); [[[mb-1-fda-project-library:pdlf-tickets/app1/10-f-012-management-link]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/10-f-012-management-link.md) (must be finished first); [[[default:anvil-docs/server/scheduled-tasks]]](C:/dev/project-library-global/anvil-docs/server/scheduled-tasks.md) (nightly copies); [[[mb-1-fda-project-library:docs-local/application-schema]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/application-schema.md) (the tables).
+- **Built from:** [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md) (the feature this ticket builds); [[[default:shared-features/shared-f-008/specification]]](C:/dev/project-library-global/shared-features/shared-f-008/specification.md) (how it works); [[[default:shared-features/shared-f-008/shared-f-008-schema]]](C:/dev/project-library-global/shared-features/shared-f-008/shared-f-008-schema.md).
+- **Tested by:** [[[default:shared-features/shared-f-008/tests]]](C:/dev/project-library-global/shared-features/shared-f-008/tests.md); [[[default:shared-features/shared-f-001/tests]]](C:/dev/project-library-global/shared-features/shared-f-001/tests.md); [[[mb-1-fda-project-library:docs-local/design/app1/test-plan]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/test-plan.md).
+- **Topics:** hosting; database.
 
 ## Comments

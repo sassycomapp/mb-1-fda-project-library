@@ -1,6 +1,6 @@
 ---
 title: "Mybizz-FDA App 1: User Flows"
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-79daaad5"
 ---
 
@@ -47,3 +47,8 @@ Roles: Owner, Manager, Admin, Staff (the team), Customer and Visitor. Numbers in
 | UF-30 Answer a data request | Owner | Record the request, export or erase the person (37) | Request closed |
 | UF-31 Export everything (CF-4) | Owner | Fresh sign-in, start the export, download (36) | Every table and file exported |
 | UF-32 Plan and billing | Owner | Plan tab, payment and invoices link; payment-needed page when suspended (38) | Plan and payment current |
+
+## Links
+
+- **Uses:** [[[mb-1-fda-project-library:pdlf-tickets/app1/ticket-list]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/ticket-list.md) (the tickets named); [[[mb-1-fda-project-library:docs-local/mb-1-fda-concept]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-concept.md) (the product); [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) (sign-in flow); [[[default:shared-features/shared-f-031/scope]]](C:/dev/project-library-global/shared-features/shared-f-031/scope.md) (booking flow); [[[default:shared-features/shared-f-048/scope]]](C:/dev/project-library-global/shared-features/shared-f-048/scope.md) (enquiry flow); [[[default:shared-features/shared-f-049/scope]]](C:/dev/project-library-global/shared-features/shared-f-049/scope.md) (approval); [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (data requests).
+- **Topics:** screens.

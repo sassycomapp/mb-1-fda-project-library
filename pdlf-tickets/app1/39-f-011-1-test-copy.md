@@ -4,7 +4,7 @@ status: open
 labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-7dc80860"
-updated: "2026-12-27"
+updated: "2026-12-28"
 ---
 
 ## Description
@@ -31,5 +31,13 @@ Plus the catalogue tests of the test plan that apply to the paths touched: ST-01
 ### From the plan
 
 Common. Mybizz-FDA has no Enterprise plan, so no client has a test copy.
+
+## Links
+
+- **Governs:** [[[mb-1-fda-project-library:docs-local/design/app1/threat-model]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/threat-model.md) (B10, B14); [[[mb-1-fda-project-library:docs-local/mb-1-fda-architecture-reference]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-architecture-reference.md) (the build standard).
+- **Uses:** [[[mb-1-fda-project-library:pdlf-tickets/app1/11-f-008-storage-backups-and-history]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/11-f-008-storage-backups-and-history.md) (must be finished first); [[[mb-1-fda-project-library:pdlf-tickets/app1/17-f-018-2-email-sending]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/17-f-018-2-email-sending.md) (must be finished first).
+- **Built from:** [[[default:shared-features/shared-f-011/scope]]](C:/dev/project-library-global/shared-features/shared-f-011/scope.md) (the feature this ticket builds); [[[default:shared-features/shared-f-011/specification]]](C:/dev/project-library-global/shared-features/shared-f-011/specification.md) (how it works).
+- **Tested by:** [[[default:shared-features/shared-f-011/tests]]](C:/dev/project-library-global/shared-features/shared-f-011/tests.md); [[[mb-1-fda-project-library:docs-local/design/app1/test-plan]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/test-plan.md).
+- **Topics:** testing; hosting.
 
 ## Comments

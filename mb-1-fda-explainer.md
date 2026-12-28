@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-explainer"
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-fe435da7"
 ---
 # Mybizz-FDA — Explainer
@@ -24,3 +24,8 @@ It answers enquiries quickly and leaves none unseen, for a business of one perso
 ## Open questions
 
 - Whether Mybizz must appoint a representative in the EU: a legal matter for counsel, and it matters before EU clients sign up.
+
+## Links
+
+- **Uses:** [[[mb-1-fda-project-library:mb-1-fda-config]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/mb-1-fda-config.md) (current state); [[[mb-1-fda-project-library:docs-local/mb-1-fda-concept]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-concept.md) (the product).
+- **Topics:** business; documents.

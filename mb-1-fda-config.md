@@ -34,3 +34,8 @@ doc-id: "mb-ef85a726"
 ## Open items
 
 - The files in `planned-work/`.
+
+## Links
+
+- **Uses:** [[[mb-1-fda-project-library:docs-local/mb-1-fda-concept]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-concept.md) (the product); [[[mb-1-fda-project-library:pdlf-tickets/app1/ticket-list]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/ticket-list.md) (build order); [[[mb-1-fda-project-library:docs-local/user-flows]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/user-flows.md) (flows); [[[mb-1-fda-project-library:planned-work/devlog]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/planned-work/devlog.md) (work log); [[[mb-1-fda-project-library:docs-local/design/app1/design-doc]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/design-doc.md) (the design).
+- **Topics:** PDLF.

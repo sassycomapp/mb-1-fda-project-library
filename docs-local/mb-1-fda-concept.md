@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-concept"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-cb01f21c"
 ---
 # Mybizz-FDA — Concept
@@ -365,3 +365,9 @@ The brand name, the messages, the tone of voice, the founder story and the owner
 | A Hetzner server fails | The server is rebuilt from the release image with no data lost, because the databases are in Ubicloud; a database failure is taken over by its standby; nightly backups in each client's R2 bucket |
 | Spam floods the web form or webchat | Spam protection on both, rules first, then AI classification |
 | Mail provider rules block access | The email channel uses forwarding and Amazon SES, not mailbox-reading permissions |
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) (security); [[[default:specifications-global/spec-nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md) (names).
+- **Uses:** [[[data-mybizz-mgt:business/mybizz-fda/fda-legal-policies]]](C:/data-mybizz-mgt/business/mybizz-fda/fda-legal-policies.md) (legal policies); [[[data-mybizz-mgt:business/mybizz-live/mybizz-live-business-plan]]](C:/data-mybizz-mgt/business/mybizz-live/mybizz-live-business-plan.md) (the business); [[[data-mybizz-mgt:marketing/mybizz-brand-profile]]](C:/data-mybizz-mgt/marketing/mybizz-brand-profile.md) (brand); [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md) (feature numbers); [[[mb-1-fda-project-library:docs-local/mb-1-fda-architecture-reference]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-architecture-reference.md) (technical facts); [[[default:shared-features/shared-f-003/specification]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md) (setup).
+- **Topics:** business.

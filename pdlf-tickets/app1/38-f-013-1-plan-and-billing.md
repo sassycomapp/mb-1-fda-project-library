@@ -4,7 +4,7 @@ status: open
 labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-c58adb84"
-updated: "2026-12-27"
+updated: "2026-12-28"
 ---
 
 ## Description
@@ -31,5 +31,13 @@ Plus the catalogue tests of the test plan that apply to the paths touched: ST-01
 ### From the plan
 
 Common. Data: `plan_summary` is Mybizz's; the client records in Mgmt are kept by Mgmt, 10 years after exit (no App 1 table). While suspended Settings, Help and data export stay open to Owners; replies needing approval wait (D31).
+
+## Links
+
+- **Governs:** [[[mb-1-fda-project-library:docs-local/design/app1/threat-model]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/threat-model.md) (B2, B10); [[[mb-1-fda-project-library:docs-local/mb-1-fda-architecture-reference]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-architecture-reference.md) (the build standard); [[[mb-1-fda-project-library:docs-local/design]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/DESIGN.md) (the design system).
+- **Uses:** [[[mb-1-fda-project-library:pdlf-tickets/app1/10-f-012-management-link]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/10-f-012-management-link.md) (must be finished first); [[[mb-1-fda-project-library:pdlf-tickets/app1/36-f-008-data-export-and-exit]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/36-f-008-data-export-and-exit.md) (must be finished first); [[[mb-1-fda-project-library:adr-local/adr-no-annual-plan-and-no-referral-credit]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/adr-local/adr-no-annual-plan-and-no-referral-credit.md) (no annual plan); [[[mb-1-fda-project-library:docs-local/application-schema]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/application-schema.md) (the tables).
+- **Built from:** [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md) (the feature this ticket builds); [[[default:shared-features/shared-f-013/specification]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) (how it works); [[[default:shared-features/shared-f-013/screens]]](C:/dev/project-library-global/shared-features/shared-f-013/screens.md); [[[default:shared-features/shared-f-013/shared-f-013-schema]]](C:/dev/project-library-global/shared-features/shared-f-013/shared-f-013-schema.md).
+- **Tested by:** [[[default:shared-features/shared-f-013/tests]]](C:/dev/project-library-global/shared-features/shared-f-013/tests.md); [[[mb-1-fda-project-library:docs-local/design/app1/test-plan]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/test-plan.md).
+- **Topics:** payments; business.
 
 ## Comments

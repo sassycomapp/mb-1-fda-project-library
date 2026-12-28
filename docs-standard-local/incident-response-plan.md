@@ -1,6 +1,6 @@
 ---
 title: "Mybizz-FDA: Incident Response Plan"
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-0dc7c51d"
 ---
 
@@ -33,3 +33,9 @@ The developer leads. Each client is the controller of its contacts' data; Mybizz
 | Wrong or doubled sending | Send-unknown items, bounce rate | Pause sending | Tell affected contacts; fix the send path |
 | Host or database reached | Host alerts, refusal logs | Isolate the instance | Rebuild from signed image and verified backup; replace every secret |
 | Poisoned dependency or leaked secret | Secret scan, dependency check | Stop releases; revoke the secret | Clean release; roll back if live |
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) (the standard); [[[default:security-global/infrastructure/sec-backup-recovery-integrity]]](C:/dev/project-library-global/security-global/infrastructure/sec-backup-recovery-integrity.md) (recovery proof).
+- **Uses:** [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md) (personal data duties); [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md) (Mgmt records incidents).
+- **Topics:** security; personal data and law.

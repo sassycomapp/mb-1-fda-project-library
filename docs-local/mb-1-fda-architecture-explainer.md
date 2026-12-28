@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-architecture-explainer"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-ebfd9d25"
 ---
 # Mybizz-FDA — Architecture Explainer
@@ -112,3 +112,8 @@ Bookings run on the one Mybizz booking engine, on the instance's own tables, as 
 - Paddle accepts Mybizz and the £45 price.
 - Mybizz's own front desk runs on mybizz.live, so prospects can try Mybizz-FDA.
 - After Mybizz-Live Ltd is registered: Meta verifies the company as a Tech Provider, and Mgmt switches WhatsApp on for every client.
+
+## Links
+
+- **Uses:** [[[mb-1-fda-project-library:docs-local/mb-1-fda-architecture-reference]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-architecture-reference.md) (the build standard); [[[mb-1-fda-project-library:docs-local/mb-1-fda-concept]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-concept.md) (the product); [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (where copies run); [[[default:shared-features/shared-f-031/scope]]](C:/dev/project-library-global/shared-features/shared-f-031/scope.md) (calendars and booking); [[[default:shared-features/shared-f-048/scope]]](C:/dev/project-library-global/shared-features/shared-f-048/scope.md) (how an enquiry travels); [[[default:shared-features/shared-f-022/scope]]](C:/dev/project-library-global/shared-features/shared-f-022/scope.md) (AI and its costs); [[[default:shared-features/shared-f-046/scope]]](C:/dev/project-library-global/shared-features/shared-f-046/scope.md) (WhatsApp); [[[default:shared-features/shared-f-047/scope]]](C:/dev/project-library-global/shared-features/shared-f-047/scope.md) (text messages).
+- **Topics:** hosting; AI and voice.

@@ -4,7 +4,7 @@ status: open
 labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-4522765a"
-updated: "2026-12-27"
+updated: "2026-12-28"
 ---
 
 ## Description
@@ -33,5 +33,13 @@ Plus the catalogue tests of the test plan that apply to the paths touched: ST-01
 ### From the plan
 
 Common. D33, D34, D39, D40, D42, D43, D12, D23. No connection held in the burst wait. Data: messages Personal, contact life. Export duty: CSV (ticket 36).
+
+## Links
+
+- **Governs:** [[[mb-1-fda-project-library:docs-local/design/app1/threat-model]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/threat-model.md) (B1, B2, B4, B13); [[[mb-1-fda-project-library:docs-local/mb-1-fda-architecture-reference]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-architecture-reference.md) (the build standard).
+- **Uses:** [[[mb-1-fda-project-library:pdlf-tickets/app1/13-f-016-leads-and-stages]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/13-f-016-leads-and-stages.md) (must be finished first); [[[mb-1-fda-project-library:pdlf-tickets/app1/17-f-018-2-email-sending]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/17-f-018-2-email-sending.md) (must be finished first); [[[mb-1-fda-project-library:pdlf-tickets/app1/22-f-022-ai-key-layer-and-helper]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/22-f-022-ai-key-layer-and-helper.md) (must be finished first); [[[mb-1-fda-project-library:pdlf-tickets/app1/23-f-043-knowledge-and-saved-replies]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/23-f-043-knowledge-and-saved-replies.md) (must be finished first); [[[default:anvil-docs/data-tables/transactions]]](C:/dev/project-library-global/anvil-docs/data-tables/transactions.md) (ignoring repeats); [[[default:anvil-docs/server/background-tasks/defining-and-running]]](C:/dev/project-library-global/anvil-docs/server/background-tasks/defining-and-running.md) (processing); [[[mb-1-fda-project-library:docs-local/application-schema]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/application-schema.md) (the tables).
+- **Built from:** [[[default:shared-features/shared-f-048/scope]]](C:/dev/project-library-global/shared-features/shared-f-048/scope.md) (the feature this ticket builds); [[[default:shared-features/shared-f-048/specification]]](C:/dev/project-library-global/shared-features/shared-f-048/specification.md) (how it works); [[[default:shared-features/shared-f-048/shared-f-048-schema]]](C:/dev/project-library-global/shared-features/shared-f-048/shared-f-048-schema.md).
+- **Tested by:** [[[default:shared-features/shared-f-048/tests]]](C:/dev/project-library-global/shared-features/shared-f-048/tests.md); [[[default:shared-features/shared-f-043/tests]]](C:/dev/project-library-global/shared-features/shared-f-043/tests.md); [[[mb-1-fda-project-library:docs-local/design/app1/test-plan]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/test-plan.md).
+- **Topics:** messages; AI and voice.
 
 ## Comments

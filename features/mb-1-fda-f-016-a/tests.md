@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-f-016-a-tests"
-updated: "2026-12-23"
+updated: "2026-12-28"
 doc-id: "mb-45917fb4"
 ---
 # mb-1-fda-f-016-a — Acceptance tests
@@ -19,3 +19,9 @@ The tests this adaptation adds to those of `shared-f-016`. Rule numbers are thos
 | f-016-a-AT-08 | A contact | Enter the company's name and save | Held in `contacts.company`; no companies screen exists | 4 | LG |
 | f-016-a-AT-09 | A contact with `do_not_contact` set | A follow-up falls due | Nothing is sent on any channel | 5 | SC |
 | f-016-a-AT-10 | A contact with a note | Try to change the note through any screen or server function | No function allows it; a further note is added beside it | 5 | SC |
+
+## Links
+
+- **Built from:** [[[mb-1-fda-project-library:features/mb-1-fda-f-016-a/scope]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/features/mb-1-fda-f-016-a/scope.md) (the adaptation's rules).
+- **Varies:** [[[default:shared-features/shared-f-016/tests]]](C:/dev/project-library-global/shared-features/shared-f-016/tests.md).
+- **Topics:** contacts; testing.

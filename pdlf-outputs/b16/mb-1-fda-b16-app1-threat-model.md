@@ -1,12 +1,12 @@
 ---
 title: "Mybizz-FDA App 1: Threat Model"
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-d82873bb"
 ---
 
 # Mybizz-FDA: threat model
 
-Confidential. Scope: one client instance, its database, its outside services and its link with Mgmt. Security target: OWASP ASVS Level 2 principles, Level 3 for payment and administration paths.
+Scope: one client instance, its database, its outside services and its link with Mgmt. Security target: OWASP ASVS Level 2 principles, Level 3 for payment and administration paths.
 
 **Assets:** contact details, message and chat content, bookings, staff accounts, the client's outside-service keys, the audit trail, the client's sending reputation.
 

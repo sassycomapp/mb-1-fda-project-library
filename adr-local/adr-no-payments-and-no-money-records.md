@@ -1,6 +1,6 @@
 ---
 title: "adr-no-payments-and-no-money-records"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-2f27f18a"
 ---
 # No payments and no money records in Mybizz-FDA
@@ -16,3 +16,9 @@ The reason is the business domain: a front desk answers enquiries and books meet
 - The webhook and outbound-call rules of aspect 6 apply unchanged.
 
 *End of `adr-no-payments-and-no-money-records` ADR*
+
+## Links
+
+- **Governs:** [[[default:adr-global/adr-payment-security-boundary-vault]]](C:/dev/project-library-global/adr-global/adr-payment-security-boundary-vault.md) (payment rules not used here).
+- **Uses:** [[[mb-1-fda-project-library:docs-local/mb-1-fda-concept]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-concept.md) (the product); [[[default:shared-features/shared-f-032/scope]]](C:/dev/project-library-global/shared-features/shared-f-032/scope.md) (payments, not used).
+- **Topics:** payments.
