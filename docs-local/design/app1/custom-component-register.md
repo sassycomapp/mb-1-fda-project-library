@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda app1: custom component register"
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-34ad49f8"
 ---
 
@@ -10,7 +10,7 @@ The custom components the application may hold (UI Standards section 3, items 5,
 
 | Component | Used by | Built from | Feature |
 |---|---|---|---|
-| `components.TooltipSwitch` | Every layout's app bar | Theme components | f-006 |
+| `components.TooltipSwitch` | The app bar of `layouts.AdminLayout` | Theme components | f-006 |
 | `components.HelpMenu` | Every layout's app bar | Theme components | f-006 |
 | `components.VideoPlayer` | `components.HelpMenu` and the help page | Theme `Dialog` and `Button`, and one hidden widget around the browser's `video` element with a `track`, which the theme does not provide | f-006 |
-| `components.AssistButton` | Every form that offers an AI assist | Theme components | f-043 |
+| `components.AssistButton` | Every form that offers an AI assist | Theme components | f-022 |

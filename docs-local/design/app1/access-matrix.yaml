@@ -503,7 +503,7 @@ server_functions:
     returns: Thank-you text
   get_website_code:
     module: server_code/server_capture/capture.py
-    scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
     step_up: false
     changes: "\u2014"
     returns: The line of code
@@ -725,13 +725,13 @@ server_functions:
     returns: Row
   create_recurring_series:
     module: server_code/server_bookings/service.py
-    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    scope: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
     step_up: false
     changes: Booking, pattern, end
     returns: Series, clashes
   cancel_recurring_series:
     module: server_code/server_bookings/service.py
-    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+    scope: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
     step_up: false
     changes: Booking, pattern, end
     returns: Series, clashes
@@ -1523,7 +1523,7 @@ forms:
   settings.LegalAckTab: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
   settings.EmailTab: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
   bookings.BookingForm: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
-  bookings.RecurringForm: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
+  bookings.RecurringForm: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
   settings.AiTab: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
   settings.ApprovalTab: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
   settings.ChannelsTab: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}

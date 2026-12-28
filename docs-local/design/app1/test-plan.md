@@ -1,6 +1,6 @@
 ---
 title: "Mybizz-FDA App 1: Test Plan"
-updated: "2026-12-27"
+updated: "2026-12-28"
 doc-id: "mb-85b982b1"
 ---
 
@@ -208,7 +208,7 @@ WhatsUp half of AT-19 does not apply.
 | f-006-AT-06 | Italian missing one phrase key | Try to offer Italian | Italian is not offered; the scanner names the missing key |
 | f-006-AT-07 | Every form | Run the scanner of spec-translation section 11 | Every Designer text is a phrase key; every key exists in English |
 | f-006-AT-08 | A server function that refuses an action | Call it with the screen in French | The message shows in French; the server returned a key and values |
-| f-006-AT-09 | Every page | Look for the controls | The tooltips switch, help video menu and dashboard link show on every page |
+| f-006-AT-09 | Every page | Look for the controls | The help video menu shows on every page, the tooltips switch for every signed-in user, and the dashboard link for team members only |
 | f-006-AT-10 | Tooltips on | Switch them off, move to another page, sign out and in | No tooltip shows anywhere until switched on; another user's tooltips are unaffected |
 | f-006-AT-11 | A new user | First sign-in | Tooltips are on |
 | f-006-AT-12 | A page with three processes | Open the help video menu, then switch to all | Three videos, then every video of the application |
@@ -216,7 +216,7 @@ WhatsUp half of AT-19 does not apply.
 | f-006-AT-14 | A help video playing | Inspect cookies and requests | No cookie is set; the file comes from `media.mybizz.live` |
 | f-006-AT-15 | The help catalogue | Check every entry | Every listed video exists in English |
 | f-006-AT-16 | Every admin screen | Show it in German at the narrowest supported width | No text is cut off |
-| f-006-AT-17 | Every page | Open the dashboard from the page, then press Return | The dashboard opens and Return goes back to the page |
+| f-006-AT-17 | Every page on the admin layout | Open the dashboard from the page, then press Return | The dashboard opens and Return goes back to the page |
 | f-006-AT-18 | Signed in as Admin | Call `set_app_language` | Refused with `not_allowed` |
 | f-006-AT-20 | A component whose process has a help video, and one whose process has none | Open each tooltip; choose Watch; close the pop-up | Both say in plain words what the component does; only the first offers Watch; the video plays over the page, and the page is unchanged after closing |
 
