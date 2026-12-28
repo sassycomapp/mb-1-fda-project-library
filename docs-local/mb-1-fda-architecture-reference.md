@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-architecture-reference"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-ff6bca53"
 ---
 # Mybizz-FDA — Architecture Reference
@@ -13,7 +13,7 @@ Every feature carries the number and name it has in `mb-1-fda-concept.md` sectio
 
 | Subject | Home |
 |---|---|
-| Data tables and fields | [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md) (suite rules); each feature's `schema.md` |
+| Data tables and fields | [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md) (suite rules); each feature's `{folder}-schema.md` |
 | Brand and visual identity | `mybizz-brand-profile.md` (brand, in `data-mybizz-mgt/marketing`); `DESIGN.md` (look); palette colour values in `m3-custom-theme` |
 | Legal texts shown to customers | `legal-policies.md` |
 | Mybizz's legal texts accepted by clients | [[[data-mybizz-mgt:business/mybizz-fda/fda-legal-policies]]](C:/data-mybizz-mgt/business/mybizz-fda/fda-legal-policies.md) |
@@ -82,7 +82,7 @@ The method is [[[default:specifications-global/spec-client-app-and-deploy]]](C:/
 
 | Item | Mybizz-FDA |
 |---|---|
-| Tables applied | the tables of the features and parts the feature register gives it, each in its feature's `schema.md` |
+| Tables applied | the tables of the features and parts the feature register gives it, each in its feature's `{folder}-schema.md` |
 | Startup form | `auth.LoginForm` in `master_template` |
 | Anvil dependencies | `master_template`; through it, `m3` and Anvil Routing |
 | Users service settings | Email and password; two-factor authentication for every team member, the Owner on FIDO2; new sign-ups off |

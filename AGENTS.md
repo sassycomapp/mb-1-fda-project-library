@@ -1,6 +1,6 @@
 ---
 title: "AGENTS"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-a0d92845"
 ---
 # AGENTS.md — mb-1-fda project library
@@ -9,7 +9,7 @@ This file adds the rules for this project library. The global rules in `~/.claud
 
 ## What this library is
 
-The project library of Mybizz-FDA (`mb-1-fda`), the Mybizz Front Desk Assistant, an AI front desk for consulting businesses and service businesses. It holds every document, decision and PDLF record of the project. It holds no application code. It is a public repository. Its folders and main documents are listed in `README.md`.
+The project library of Mybizz-FDA (`mb-1-fda`), the Mybizz Front Desk Assistant, an AI front desk for consulting businesses and service businesses. It holds every document, decision and PDLF record of the project. It holds no application code. It is a public repository. Its folders and main documents are listed in `mb-1-fda-project-library-readme.md`.
 
 The project has App 1, App 2 and App 3, and is managed by `mb-5-mgmt` (`spec-five-app-architecture-model.md` in `project-library-global`):
 
@@ -29,7 +29,7 @@ The project has App 1, App 2 and App 3, and is managed by `mb-5-mgmt` (`spec-fiv
 5. **Search, read, apply.** Search GBrain first, then read the actual file each result points to before applying it.
 6. **Read freely, write with approval.** The agent writes only with David's approval. In a PDLF run, his `/pdlf-init` is that approval for this project's own folders.
 7. **Nothing secret is committed.** This repository is public. No key, password, token or client data is ever written here.
-8. **Every document goes in its folder.** `README.md` says what belongs in each. A document with no folder goes in `wip\` until it has one.
+8. **Every document goes in its folder.** `mb-1-fda-project-library-readme.md` says what belongs in each. A document with no folder goes in `wip\` until it has one.
 9. **A skill's output goes to the skill's own place.** Inside a PDLF step, a copy also goes to `pdlf-outputs\{step}\`. Outside a PDLF step, a skill's report goes to `reports-local\{family}\`.
 10. **Reference material is never committed.** A reference platform's source and reference material stay in `reference-platform-local\`, which git ignores.
 11. **A global feature is built from its one design.** The project's own features, and its adaptations of shared features, each have one folder in `features\` ([[[default:docs-standard-global/docstd-feature-organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md); `projects-learnings.md`, L13): `mb-1-fda-f-nnn\` for a project feature, `mb-1-fda-f-nnn-a\` for an adaptation, holding only what the project adds. An `adr-local` records only a decision about the project as a whole.
