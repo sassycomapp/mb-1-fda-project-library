@@ -5,6 +5,9 @@ labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-c58adb84"
 updated: "2026-12-28"
+type: ticket
+tags: ["payments", "business"]
+aliases: ["mb-c58adb84"]
 ---
 
 ## Description

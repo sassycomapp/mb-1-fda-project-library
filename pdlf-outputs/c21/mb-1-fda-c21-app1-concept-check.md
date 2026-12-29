@@ -2,6 +2,8 @@
 title: "mb-1-fda-c21-app1-concept-check"
 updated: "2026-12-27"
 doc-id: "mb-b0fd66e0"
+type: record
+aliases: ["mb-b0fd66e0"]
 ---
 # Concept check, run app1
 

@@ -2,6 +2,8 @@
 title: "mb-1-fda-design-doc-app1"
 updated: "2026-12-26"
 doc-id: "mb-dc10f126"
+type: record
+aliases: ["mb-dc10f126"]
 ---
 # Mybizz-FDA — Design Doc, run app1
 

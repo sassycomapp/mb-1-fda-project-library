@@ -2,6 +2,8 @@
 title: "mb-1-fda-c17-app1-instructions"
 updated: "2026-12-27"
 doc-id: "mb-a675316f"
+type: record
+aliases: ["mb-a675316f"]
 ---
 
 # Apply the data tables to mb-1-fda-app1

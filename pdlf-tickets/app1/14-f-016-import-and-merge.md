@@ -5,6 +5,9 @@ labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-359505ad"
 updated: "2026-12-28"
+type: ticket
+tags: ["contacts", "database"]
+aliases: ["mb-359505ad"]
 ---
 
 ## Description

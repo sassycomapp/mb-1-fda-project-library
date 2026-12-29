@@ -2,6 +2,9 @@
 title: "mb-1-fda-concept"
 updated: "2026-12-28"
 doc-id: "mb-cb01f21c"
+type: project
+tags: ["business"]
+aliases: ["mb-cb01f21c"]
 ---
 # Mybizz-FDA — Concept
 

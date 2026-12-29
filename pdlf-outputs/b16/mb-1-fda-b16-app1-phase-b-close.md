@@ -2,6 +2,8 @@
 title: "mb-1-fda-b16-app1-phase-b-close"
 updated: "2026-12-27"
 doc-id: "mb-02f45a5b"
+type: record
+aliases: ["mb-02f45a5b"]
 ---
 # Phase B close-out check — mb-1-fda, run app1
 

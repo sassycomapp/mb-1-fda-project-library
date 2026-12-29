@@ -5,6 +5,9 @@ labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-7370f02b"
 updated: "2026-12-28"
+type: ticket
+tags: ["contacts", "website pages"]
+aliases: ["mb-7370f02b"]
 ---
 
 ## Description

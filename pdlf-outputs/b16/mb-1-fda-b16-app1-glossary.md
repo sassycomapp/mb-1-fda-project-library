@@ -2,6 +2,8 @@
 title: "GLOSSARY"
 updated: "2026-12-27"
 doc-id: "mb-bb0b2dfa"
+type: record
+aliases: ["mb-bb0b2dfa"]
 ---
 # Mybizz Front Desk Assistant — Glossary
 

@@ -2,6 +2,8 @@
 title: "2026-12-26-pdlf-step-12-design-doc"
 doc-id: "mb-3b7e90d3"
 updated: "2026-12-26"
+type: record
+aliases: ["mb-3b7e90d3"]
 ---
 # 2026-12-26: PDLF Step 12, design doc
 

@@ -2,6 +2,8 @@
 title: "Mybizz-FDA App 1: screen requirement index"
 updated: "2026-12-27"
 doc-id: "mb-838b155d"
+type: project
+aliases: ["mb-838b155d"]
 ---
 
 # Mybizz-FDA App 1: screen requirement index

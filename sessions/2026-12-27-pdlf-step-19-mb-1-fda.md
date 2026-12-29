@@ -2,6 +2,8 @@
 title: "2026-12-27-pdlf-step-19-mb-1-fda"
 updated: "2026-12-27"
 doc-id: "mb-dc660b7f"
+type: record
+aliases: ["mb-dc660b7f"]
 ---
 # PDLF Step 19, tickets — mb-1-fda, run app1
 

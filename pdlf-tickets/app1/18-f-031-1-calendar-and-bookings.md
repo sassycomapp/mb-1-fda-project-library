@@ -5,6 +5,9 @@ labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-cf7ef27e"
 updated: "2026-12-28"
+type: ticket
+tags: ["bookings", "messages", "screens", "access and roles"]
+aliases: ["mb-cf7ef27e"]
 ---
 
 ## Description

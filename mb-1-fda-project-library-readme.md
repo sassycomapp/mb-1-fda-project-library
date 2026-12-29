@@ -2,6 +2,9 @@
 title: "README"
 updated: "2026-12-28"
 doc-id: "mb-626eece5"
+type: project
+tags: ["documents"]
+aliases: ["mb-626eece5"]
 ---
 # Mybizz-FDA (mb-1-fda) — Project Library
 

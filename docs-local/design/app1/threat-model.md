@@ -2,6 +2,8 @@
 title: "Mybizz-FDA App 1: Threat Model"
 updated: "2026-12-28"
 doc-id: "mb-637890cf"
+type: project
+aliases: ["mb-637890cf"]
 ---
 
 # Mybizz-FDA: threat model

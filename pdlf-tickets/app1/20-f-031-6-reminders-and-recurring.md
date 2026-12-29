@@ -5,6 +5,9 @@ labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-d21da1af"
 updated: "2026-12-28"
+type: ticket
+tags: ["bookings", "messages", "screens"]
+aliases: ["mb-d21da1af"]
 ---
 
 ## Description

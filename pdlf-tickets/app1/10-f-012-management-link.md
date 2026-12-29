@@ -5,6 +5,9 @@ labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-7736064f"
 updated: "2026-12-28"
+type: ticket
+tags: ["hosting", "access and roles"]
+aliases: ["mb-7736064f"]
 ---
 
 ## Description

@@ -2,6 +2,9 @@
 title: "mb-1-fda-f-016-a-tests"
 updated: "2026-12-28"
 doc-id: "mb-45917fb4"
+type: test
+tags: ["contacts", "testing"]
+aliases: ["mb-45917fb4"]
 ---
 # mb-1-fda-f-016-a — Acceptance tests
 

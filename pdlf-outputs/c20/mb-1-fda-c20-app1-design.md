@@ -2,6 +2,8 @@
 title: "DESIGN"
 doc-id: "mb-c8edb24e"
 updated: "2026-12-27"
+type: record
+aliases: ["mb-c8edb24e"]
 ---
 # Mybizz-FDA — DESIGN
 

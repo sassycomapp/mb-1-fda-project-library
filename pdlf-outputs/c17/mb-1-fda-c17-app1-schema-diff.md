@@ -2,6 +2,8 @@
 title: "mb-1-fda-c17-app1-schema-diff"
 updated: "2026-12-27"
 doc-id: "mb-3ee24c51"
+type: record
+aliases: ["mb-3ee24c51"]
 ---
 
 # Schema difference list, run app1

@@ -2,6 +2,9 @@
 title: "adr-no-payments-and-no-money-records"
 updated: "2026-12-28"
 doc-id: "mb-2f27f18a"
+type: decision
+tags: ["payments"]
+aliases: ["mb-2f27f18a"]
 ---
 # No payments and no money records in Mybizz-FDA
 

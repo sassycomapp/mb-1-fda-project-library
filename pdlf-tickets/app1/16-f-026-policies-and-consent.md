@@ -5,6 +5,9 @@ labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-de9c3c00"
 updated: "2026-12-28"
+type: ticket
+tags: ["personal data and law"]
+aliases: ["mb-de9c3c00"]
 ---
 
 ## Description

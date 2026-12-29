@@ -2,6 +2,8 @@
 title: "DESIGN"
 doc-id: "mb-cd5602e7"
 updated: "2026-12-27"
+type: project
+aliases: ["mb-cd5602e7"]
 ---
 # Mybizz-FDA — DESIGN
 

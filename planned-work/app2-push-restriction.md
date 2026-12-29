@@ -2,6 +2,8 @@
 title: "app2-push-restriction"
 updated: "2026-12-26"
 doc-id: "mb-ed7a5bd4"
+type: record
+aliases: ["mb-ed7a5bd4"]
 ---
 # Restrict pushes to App 2 on GitHub
 

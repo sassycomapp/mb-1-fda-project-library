@@ -5,6 +5,9 @@ labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-9c45d1ce"
 updated: "2026-12-28"
+type: ticket
+tags: ["business", "testing"]
+aliases: ["mb-9c45d1ce"]
 ---
 
 ## Description

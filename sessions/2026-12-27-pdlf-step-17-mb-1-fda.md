@@ -2,6 +2,8 @@
 title: "2026-12-27-pdlf-step-17-mb-1-fda"
 updated: "2026-12-27"
 doc-id: "mb-8824e17a"
+type: record
+aliases: ["mb-8824e17a"]
 ---
 # PDLF Step 17, data tables — mb-1-fda, run app1
 

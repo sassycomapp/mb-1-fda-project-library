@@ -2,6 +2,9 @@
 title: "Mybizz-FDA: Incident Response Plan"
 updated: "2026-12-28"
 doc-id: "mb-0dc7c51d"
+type: standard
+tags: ["security", "personal data and law"]
+aliases: ["mb-0dc7c51d"]
 ---
 
 # Mybizz-FDA: incident response plan

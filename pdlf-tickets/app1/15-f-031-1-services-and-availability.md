@@ -5,6 +5,9 @@ labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-a4831a45"
 updated: "2026-12-28"
+type: ticket
+tags: ["bookings", "database", "screens", "access and roles"]
+aliases: ["mb-a4831a45"]
 ---
 
 ## Description

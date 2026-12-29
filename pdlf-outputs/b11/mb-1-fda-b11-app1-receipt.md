@@ -2,6 +2,8 @@
 title: "mb-1-fda-b11-app1-receipt"
 updated: "2026-12-26"
 doc-id: "mb-21630f95"
+type: record
+aliases: ["mb-21630f95"]
 ---
 # Step 11 receipt: Init
 

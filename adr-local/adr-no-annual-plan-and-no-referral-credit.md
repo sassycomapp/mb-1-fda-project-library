@@ -2,6 +2,9 @@
 title: "adr-no-annual-plan-and-no-referral-credit"
 updated: "2026-12-28"
 doc-id: "mb-1e657959"
+type: decision
+tags: ["payments", "business"]
+aliases: ["mb-1e657959"]
 ---
 # No annual plan and no referral credit for Mybizz-FDA
 

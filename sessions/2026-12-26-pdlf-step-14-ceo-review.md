@@ -2,6 +2,8 @@
 title: "2026-12-26-pdlf-step-14-ceo-review"
 doc-id: "mb-8c4db445"
 updated: "2026-12-26"
+type: record
+aliases: ["mb-8c4db445"]
 ---
 # 2026-12-26: PDLF Step 14, CEO review
 

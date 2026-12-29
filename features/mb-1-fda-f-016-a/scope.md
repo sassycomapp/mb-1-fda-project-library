@@ -2,6 +2,9 @@
 title: "mb-1-fda-f-016-a-scope"
 updated: "2026-12-28"
 doc-id: "mb-37779dc8"
+type: feature
+tags: ["contacts"]
+aliases: ["mb-37779dc8"]
 ---
 # mb-1-fda-f-016-a — Scope
 

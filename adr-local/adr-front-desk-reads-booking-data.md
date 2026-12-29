@@ -2,6 +2,9 @@
 title: "adr-front-desk-reads-booking-data"
 updated: "2026-12-28"
 doc-id: "mb-1a3742a1"
+type: decision
+tags: ["bookings", "database"]
+aliases: ["mb-1a3742a1"]
 ---
 # The front desk reads booking data
 

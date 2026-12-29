@@ -5,6 +5,9 @@ labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-9d8d2516"
 updated: "2026-12-28"
+type: ticket
+tags: ["bookings", "outside services", "screens", "security"]
+aliases: ["mb-9d8d2516"]
 ---
 
 ## Description

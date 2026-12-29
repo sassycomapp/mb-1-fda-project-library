@@ -2,6 +2,8 @@
 title: "Mybizz-FDA Step 15: proposals for global documents"
 updated: "2026-12-27"
 doc-id: "mb-0aea824c"
+type: record
+aliases: ["mb-0aea824c"]
 ---
 
 # Proposals for global documents

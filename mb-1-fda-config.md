@@ -2,6 +2,9 @@
 title: "mb-1-fda-config"
 updated: "2026-12-28"
 doc-id: "mb-ef85a726"
+type: project
+tags: ["PDLF"]
+aliases: ["mb-ef85a726"]
 ---
 # Mybizz-FDA — Config
 

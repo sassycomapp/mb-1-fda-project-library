@@ -5,6 +5,9 @@ labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-64dcb11f"
 updated: "2026-12-28"
+type: ticket
+tags: ["languages", "PDLF"]
+aliases: ["mb-64dcb11f"]
 ---
 
 ## Description

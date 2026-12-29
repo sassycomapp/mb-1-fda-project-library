@@ -5,6 +5,9 @@ labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-d38f9653"
 updated: "2026-12-28"
+type: ticket
+tags: ["screens", "PDLF"]
+aliases: ["mb-d38f9653"]
 ---
 
 ## Description

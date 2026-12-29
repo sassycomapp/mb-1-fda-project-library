@@ -2,6 +2,8 @@
 title: "2026-12-27-pdlf-step-21-mb-1-fda"
 doc-id: "mb-77194e2e"
 updated: "2026-12-27"
+type: record
+aliases: ["mb-77194e2e"]
 ---
 # PDLF Step 21, concept check, mb-1-fda app1
 

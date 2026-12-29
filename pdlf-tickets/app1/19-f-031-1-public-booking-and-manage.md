@@ -5,6 +5,9 @@ labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-b2466463"
 updated: "2026-12-28"
+type: ticket
+tags: ["bookings", "website pages", "screens", "security"]
+aliases: ["mb-b2466463"]
 ---
 
 ## Description

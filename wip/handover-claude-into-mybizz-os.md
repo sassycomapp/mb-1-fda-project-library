@@ -3,6 +3,8 @@ title: "handover-claude-into-mybizz-os"
 updated: "2026-12-28"
 
 doc-id: "mb-004b317b"
+type: record
+aliases: ["mb-004b317b"]
 ---
 
 # Handover: getting Claude to work inside Mybizz-OS

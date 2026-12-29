@@ -2,6 +2,8 @@
 title: "Mybizz-FDA App 1: Flow Scope Cards"
 updated: "2026-12-27"
 doc-id: "mb-662e1f42"
+type: record
+aliases: ["mb-662e1f42"]
 ---
 
 # Scope Cards

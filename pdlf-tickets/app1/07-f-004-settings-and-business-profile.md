@@ -5,6 +5,9 @@ labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-b8dac634"
 updated: "2026-12-28"
+type: ticket
+tags: ["screens", "business"]
+aliases: ["mb-b8dac634"]
 ---
 
 ## Description

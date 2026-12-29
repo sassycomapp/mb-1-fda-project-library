@@ -2,6 +2,9 @@
 title: "mb-1-fda-explainer"
 updated: "2026-12-28"
 doc-id: "mb-fe435da7"
+type: project
+tags: ["business", "documents"]
+aliases: ["mb-fe435da7"]
 ---
 # Mybizz-FDA — Explainer
 

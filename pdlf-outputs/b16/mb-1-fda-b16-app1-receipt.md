@@ -2,6 +2,8 @@
 title: "mb-1-fda-b16-app1-receipt"
 updated: "2026-12-27"
 doc-id: "mb-8fbb4e0c"
+type: record
+aliases: ["mb-8fbb4e0c"]
 ---
 # Step Receipt — mb-1-fda — Step 16 — app1
 

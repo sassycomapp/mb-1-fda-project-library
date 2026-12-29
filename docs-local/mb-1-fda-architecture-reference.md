@@ -2,6 +2,9 @@
 title: "mb-1-fda-architecture-reference"
 updated: "2026-12-28"
 doc-id: "mb-ff6bca53"
+type: project
+tags: ["hosting", "database", "security"]
+aliases: ["mb-ff6bca53"]
 ---
 # Mybizz-FDA — Architecture Reference
 

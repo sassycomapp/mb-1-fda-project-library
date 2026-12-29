@@ -2,6 +2,9 @@
 title: "Mybizz-FDA App 1: Ticket List"
 updated: "2026-12-28"
 doc-id: "mb-3dd215e7"
+type: ticket
+tags: ["PDLF", "screens"]
+aliases: ["mb-3dd215e7"]
 ---
 
 # Mybizz-FDA App 1: ticket list

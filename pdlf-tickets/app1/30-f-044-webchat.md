@@ -5,6 +5,9 @@ labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-5d1e33ea"
 updated: "2026-12-28"
+type: ticket
+tags: ["messages", "website pages"]
+aliases: ["mb-5d1e33ea"]
 ---
 
 ## Description

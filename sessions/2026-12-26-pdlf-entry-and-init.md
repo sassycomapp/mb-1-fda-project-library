@@ -2,6 +2,8 @@
 title: "2026-12-26-pdlf-entry-and-init"
 updated: "2026-12-26"
 doc-id: "mb-5e7d3eec"
+type: record
+aliases: ["mb-5e7d3eec"]
 ---
 # 2026-12-26: PDLF entry 03 and Step 11
 

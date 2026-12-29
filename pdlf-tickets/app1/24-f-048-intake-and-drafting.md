@@ -5,6 +5,9 @@ labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-4522765a"
 updated: "2026-12-28"
+type: ticket
+tags: ["messages", "AI and voice"]
+aliases: ["mb-4522765a"]
 ---
 
 ## Description

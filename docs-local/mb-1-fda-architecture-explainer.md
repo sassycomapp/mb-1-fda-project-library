@@ -2,6 +2,9 @@
 title: "mb-1-fda-architecture-explainer"
 updated: "2026-12-28"
 doc-id: "mb-ebfd9d25"
+type: project
+tags: ["hosting", "AI and voice"]
+aliases: ["mb-ebfd9d25"]
 ---
 # Mybizz-FDA — Architecture Explainer
 

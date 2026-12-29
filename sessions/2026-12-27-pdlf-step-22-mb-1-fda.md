@@ -2,6 +2,8 @@
 title: "2026-12-27-pdlf-step-22-mb-1-fda"
 updated: "2026-12-27"
 doc-id: "mb-8aa25cdc"
+type: record
+aliases: ["mb-8aa25cdc"]
 ---
 # PDLF Step 22, screen requirements, mb-1-fda app1
 

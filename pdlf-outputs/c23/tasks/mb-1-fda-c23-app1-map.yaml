@@ -1,0 +1,23 @@
+# Task map of Step 23, Design review, for mb-1-fda, run app1.
+# Tasks 1 to 7 each write their own features' sections of the one design review, one task after another.
+# Task 8 checks all parts together, runs the step's tests and writes the receipt.
+project: mb-1-fda
+run: app1
+step: 23
+tasks:
+  - task: 1
+    title: "The frame and signing in: f-010, f-006, f-001 and DESIGN.md (13 forms)"
+  - task: 2
+    title: "Settings, Vault, AI and email: f-004, f-002, f-022, f-018 (6 forms)"
+  - task: 3
+    title: "Contacts and policies: f-016 with its adaptation, f-026 (10 forms)"
+  - task: 4
+    title: "Booking: f-031 (8 forms)"
+  - task: 5
+    title: "Knowledge, inbox, action queue and web form: f-043, f-048, f-049, f-020 (6 forms and the enquiry form page)"
+  - task: 6
+    title: "Chat, voice, WhatsApp, SMS, dashboard and analytics: f-044, f-045, f-046, f-047, f-005 (6 forms and the chat page)"
+  - task: 7
+    title: "Help, data, privacy, plan and setup: f-007, f-008, f-009, f-013, f-003 (8 forms)"
+  - task: 8
+    title: "The whole review checked together, the step's tests, the Full BFT and the receipt (57 forms and 2 pages)"

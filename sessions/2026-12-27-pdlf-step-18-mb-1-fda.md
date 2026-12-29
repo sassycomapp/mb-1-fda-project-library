@@ -2,6 +2,8 @@
 title: "2026-12-27-pdlf-step-18-mb-1-fda"
 doc-id: "mb-579b0ae4"
 updated: "2026-12-27"
+type: record
+aliases: ["mb-579b0ae4"]
 ---
 # PDLF Step 18, pull to local — mb-1-fda, run app1
 

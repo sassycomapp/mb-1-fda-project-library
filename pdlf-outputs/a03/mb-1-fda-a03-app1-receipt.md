@@ -2,6 +2,8 @@
 title: "mb-1-fda-a03-app1-receipt"
 updated: "2026-12-26"
 doc-id: "mb-7dc241bc"
+type: record
+aliases: ["mb-7dc241bc"]
 ---
 # Step 3 receipt: new application with context
 

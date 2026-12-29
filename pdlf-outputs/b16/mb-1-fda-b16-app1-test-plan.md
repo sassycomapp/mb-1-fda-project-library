@@ -2,6 +2,8 @@
 title: "Mybizz-FDA App 1: Test Plan"
 updated: "2026-12-27"
 doc-id: "mb-b279c27b"
+type: record
+aliases: ["mb-b279c27b"]
 ---
 
 # Mybizz-FDA App 1: test plan

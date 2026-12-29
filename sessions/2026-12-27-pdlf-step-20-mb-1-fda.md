@@ -2,6 +2,8 @@
 title: "2026-12-27-pdlf-step-20-mb-1-fda"
 doc-id: "mb-8188bff3"
 updated: "2026-12-27"
+type: record
+aliases: ["mb-8188bff3"]
 ---
 # PDLF Step 20, design system, mb-1-fda
 

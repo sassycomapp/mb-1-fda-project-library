@@ -2,6 +2,8 @@
 title: "mb-1-fda-schema-migration-log"
 updated: "2026-12-27"
 doc-id: "mb-dc67f307"
+type: project
+aliases: ["mb-dc67f307"]
 ---
 
 # Mybizz-FDA — Schema Migration Log

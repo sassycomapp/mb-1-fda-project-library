@@ -2,6 +2,9 @@
 title: "Mybizz-FDA App 1: User Flows"
 updated: "2026-12-28"
 doc-id: "mb-79daaad5"
+type: project
+tags: ["screens"]
+aliases: ["mb-79daaad5"]
 ---
 
 # Mybizz-FDA App 1: user flows

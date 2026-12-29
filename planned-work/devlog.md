@@ -1,7 +1,9 @@
 ---
 title: "devlog"
-updated: "2026-12-27"
+updated: "2026-12-29"
 doc-id: "mb-c4a0a7d0"
+type: record
+aliases: ["mb-c4a0a7d0"]
 ---
 
 # Mybizz-FDA — Devlog
@@ -12,7 +14,7 @@ Where this project stands in PDLF. It is made from the PDLF ledger every time a 
 
 **Mybizz-FDA: 2 of 15 planned stops passed**
 
-**Now:** Between two steps. Step 23, Design review, is next.
+**Now:** Step 23, Design review.
 
 **Next stop:** after Step 26: David approves the screens.
 
@@ -48,7 +50,7 @@ Steps 47 and 48 run in App 3's own run, and Step 49 in Mgmt's.
 | 21 | Concept check (Gate) | Run Completed | Build Complete (without open issues) |
 | 🛑 | **STOP 2: David approves the concept** | **Passed** |  |
 | 22 | Screen requirements | Run Completed | Build Complete (without open issues) |
-| 23 | Design review | Not started |  |
+| 23 | Design review | WIP |  |
 | 26 | Screens approved (Gate) | Not started |  |
 | 🛑 | **STOP 3: David approves the screens** | **Next stop** |  |
 |  | **Phase D — Scaffold and Assemble** | **Not started** |  |

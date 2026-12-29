@@ -2,6 +2,9 @@
 title: "adr-conversation-only-email"
 updated: "2026-12-28"
 doc-id: "mb-ff329a35"
+type: decision
+tags: ["messages"]
+aliases: ["mb-ff329a35"]
 ---
 # Email in Mybizz-FDA serves conversations only
 

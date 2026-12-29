@@ -5,6 +5,9 @@ labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-33dc9128"
 updated: "2026-12-28"
+type: ticket
+tags: ["security", "access and roles"]
+aliases: ["mb-33dc9128"]
 ---
 
 ## Description

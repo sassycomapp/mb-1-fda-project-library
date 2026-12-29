@@ -2,6 +2,8 @@
 title: "eu-representative"
 updated: "2026-12-27"
 doc-id: "mb-5975f60f"
+type: record
+aliases: ["mb-5975f60f"]
 ---
 # EU representative (GDPR Article 27)
 

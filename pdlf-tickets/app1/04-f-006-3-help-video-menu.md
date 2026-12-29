@@ -5,6 +5,9 @@ labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-de5bcf69"
 updated: "2026-12-28"
+type: ticket
+tags: ["screens", "media"]
+aliases: ["mb-de5bcf69"]
 ---
 
 ## Description

@@ -2,6 +2,8 @@
 title: "2026-12-27-pdlf-step-15-mb-1-fda"
 updated: "2026-12-27"
 doc-id: "mb-c14caef3"
+type: record
+aliases: ["mb-c14caef3"]
 ---
 # 2026-12-27: PDLF Step 15, engineering review
 

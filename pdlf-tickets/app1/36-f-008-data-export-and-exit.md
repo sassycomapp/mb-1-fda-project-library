@@ -5,6 +5,9 @@ labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-d938fcc2"
 updated: "2026-12-28"
+type: ticket
+tags: ["hosting", "database"]
+aliases: ["mb-d938fcc2"]
 ---
 
 ## Description

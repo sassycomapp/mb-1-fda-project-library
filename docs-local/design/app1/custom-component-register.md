@@ -2,6 +2,8 @@
 title: "mb-1-fda app1: custom component register"
 updated: "2026-12-28"
 doc-id: "mb-34ad49f8"
+type: project
+aliases: ["mb-34ad49f8"]
 ---
 
 # Custom component register: app1

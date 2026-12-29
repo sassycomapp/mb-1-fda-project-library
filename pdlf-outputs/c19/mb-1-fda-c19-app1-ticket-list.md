@@ -2,6 +2,8 @@
 title: "Mybizz-FDA App 1: Ticket List"
 updated: "2026-12-27"
 doc-id: "mb-41a16c1c"
+type: record
+aliases: ["mb-41a16c1c"]
 ---
 
 # Mybizz-FDA App 1: ticket list
