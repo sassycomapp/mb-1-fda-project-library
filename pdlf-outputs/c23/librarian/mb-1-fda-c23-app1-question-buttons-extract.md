@@ -15,7 +15,7 @@ Copied from the sources by `extract.py`. The text between the marks is the sourc
 
 ## Passages
 
-### 1. [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) > 8. Controls and Text Styles
+### 1. `C:\dev\project-library-global\specifications-global\spec-ui-standards.md` > 8. Controls and Text Styles
 
 Lines 133 to 133. Number of filled buttons and which appearance
 
@@ -23,7 +23,7 @@ Lines 133 to 133. Number of filled buttons and which appearance
 1. A screen has at most one filled button, for its primary action. Secondary actions use outlined buttons; low-emphasis actions use text buttons.
 ~~~~
 
-### 2. [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) > 13. Accessibility
+### 2. `C:\dev\project-library-global\specifications-global\spec-ui-standards.md` > 13. Accessibility
 
 Lines 184 to 184. Minimum touch size and spacing
 
@@ -31,7 +31,7 @@ Lines 184 to 184. Minimum touch size and spacing
 8. Every touch target is at least 44 by 44 pixels, with at least 8 pixels between neighbouring targets.
 ~~~~
 
-### 3. C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\components\Button.md > 2. Anatomy (M3 specification)
+### 3. `C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\components\Button.md` > 2. Anatomy (M3 specification)
 
 Lines 11 to 17. The sizes the theme offers, with heights
 
@@ -45,7 +45,7 @@ Lines 11 to 17. The sizes the theme offers, with heights
 | xlarge | 136 px | 64 px | 40 px | 16 px | 28 px | 16 px | 3 px | Headline large |
 ~~~~
 
-### 4. C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\components\Button.md > 4. API (added properties)
+### 4. `C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\components\Button.md` > 4. API (added properties)
 
 Lines 36 to 36. Default size
 
@@ -53,7 +53,7 @@ Lines 36 to 36. Default size
 | `size` | enum | `'standard'` | `standard` (the base button), `xsmall`, `small`, `medium`, `large` or `xlarge`. |
 ~~~~
 
-### 5. [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) > 6. Text
+### 5. `C:\dev\project-library-global\specifications-global\spec-ui-standards.md` > 6. Text
 
 Lines 94 to 96. Button text is a phrase key with English text
 
@@ -63,7 +63,7 @@ Lines 94 to 96. Button text is a phrase key with English text
 3. Every phrase key a form uses exists in `en.py` with its English text.
 ~~~~
 
-### 6. [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) > 3. Phrase keys
+### 6. `C:\dev\project-library-global\specifications-global\spec-translation.md` > 3. Phrase keys
 
 Lines 42 to 44. How the key of a button text is formed
 
@@ -73,7 +73,7 @@ Lines 42 to 44. How the key of a button text is formed
 - One key per meaning. The same English word with two meanings has two keys.
 ~~~~
 
-### 7. [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) > 5. Screens
+### 7. `C:\dev\project-library-global\specifications-global\spec-translation.md` > 5. Screens
 
 Lines 75 to 75. Room for longer languages; never cut off
 
@@ -81,7 +81,7 @@ Lines 75 to 75. Room for longer languages; never cut off
 - Layouts allow for text up to 40% longer than English: buttons and labels wrap or grow, never cut text off. Layouts are checked in German, the longest of the five.
 ~~~~
 
-### 8. [[[mb-1-fda-project-library:docs-local/design]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/DESIGN.md) > Tone of text
+### 8. `C:\dev\dev-mb-1-fda\mb-1-fda-project-library\docs-local\DESIGN.md` > Tone of text
 
 Lines 42 to 44. Tone of English phrase texts in Mybizz-FDA
 
@@ -91,7 +91,7 @@ Clear, calm and practical. Short, plain sentences say what happened and what to 
 This is the tone of the English phrase texts, on the screens shared by every Mybizz product and on the screens of Mybizz-FDA.
 ~~~~
 
-### 9. [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) > 12. Always-Available Controls
+### 9. `C:\dev\project-library-global\specifications-global\spec-ui-standards.md` > 12. Always-Available Controls
 
 Lines 169 to 169. Every button has a tooltip
 
@@ -99,7 +99,7 @@ Lines 169 to 169. Every button has a tooltip
 3. Every actionable component has a tooltip. The tooltip is a phrase key, and it shows only while the user has tooltips switched on.
 ~~~~
 
-### 10. [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) > 13. Accessibility
+### 10. `C:\dev\project-library-global\specifications-global\spec-ui-standards.md` > 13. Accessibility
 
 Lines 180 to 180. A button with an icon and no text has a name
 
@@ -107,7 +107,7 @@ Lines 180 to 180. A button with an icon and no text has a name
 4. Every icon-only button has a name.
 ~~~~
 
-### 11. [[[default:specifications-global/spec-anvil-spec-table]]](C:/dev/project-library-global/specifications-global/spec-anvil-spec-table.md) > 2.3 Button Hierarchy
+### 11. `C:\dev\project-library-global\specifications-global\spec-anvil-spec-table.md` > 2.3 Button Hierarchy
 
 Lines 170 to 176. One side of the conflict on the Cancel button
 
@@ -121,7 +121,7 @@ Lines 170 to 176. One side of the conflict on the Cancel button
 | Tertiary | Text | Low-emphasis actions |
 ~~~~
 
-### 12. [[[default:shared-features/shared-f-048/screens]]](C:/dev/project-library-global/shared-features/shared-f-048/screens.md) > 2. Elements
+### 12. `C:\dev\project-library-global\shared-features\shared-f-048\screens.md` > 2. Elements
 
 Lines 162 to 162. Other side of the conflict on the Cancel button
 
@@ -131,12 +131,12 @@ Lines 162 to 162. Other side of the conflict on the Cancel button
 
 ## Conflicts
 
-- [[[default:specifications-global/spec-anvil-spec-table]]](C:/dev/project-library-global/specifications-global/spec-anvil-spec-table.md) > 2.3 Button Hierarchy and [[[default:shared-features/shared-f-048/screens]]](C:/dev/project-library-global/shared-features/shared-f-048/screens.md) > 2. Elements: The table gives Cancel and Back the outlined appearance; the screen requirement makes Cancel a text button
+- `C:\dev\project-library-global\specifications-global\spec-anvil-spec-table.md` > 2.3 Button Hierarchy and `C:\dev\project-library-global\shared-features\shared-f-048\screens.md` > 2. Elements: The table gives Cancel and Back the outlined appearance; the screen requirement makes Cancel a text button
 
 ## Considered and left out
 
-- [[[mb-1-fda-project-library:pdlf-outputs/c23/mb-1-fda-c23-app1-design-review]]](C:/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md): A record, not a rule. Its finding f-010-11 says the theme draws standard Button and IconButton 40 px high with no larger touch area, against the 44 px rule
-- [[[mb-3-cs-project-library:docs-local/design]]](C:/dev/dev-mb-3-cs/mb-3-cs-project-library/docs-local/DESIGN.md): Only for Mybizz-CS
+- `C:\dev\dev-mb-1-fda\mb-1-fda-project-library\pdlf-outputs\c23\mb-1-fda-c23-app1-design-review.md`: A record, not a rule. Its finding f-010-11 says the theme draws standard Button and IconButton 40 px high with no larger touch area, against the 44 px rule
+- `C:\dev\dev-mb-3-cs\mb-3-cs-project-library\docs-local\DESIGN.md`: Only for Mybizz-CS
 
 ## No source
 
