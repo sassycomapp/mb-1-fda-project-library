@@ -1,0 +1,179 @@
+# Job sheet of Step 23, task 6, for mb-1-fda, run app1.
+project: mb-1-fda
+run: app1
+step: 23
+task: 6
+map: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-map.yaml
+extract: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-06-extract.md
+
+criteria:
+  - must: >-
+      From part 06 alone, Step 26 can correct the eight forms of f-031 without guessing: each correction names the form,
+      the element and the one change, can be applied in one way only, contradicts no other correction and breaks no
+      governing rule; one that adds or changes a server function names the specification and access matrix entries that
+      change with it.
+    sources: [2]
+    read: The findings of each form applied on paper to its screen requirement.
+  - must: >-
+      Each of the eight forms has its review entry: every element of its element table with the chosen component and
+      either the better one or "none better", then the controls, the accessibility checks, the other checks and the
+      answers to the points of the screen check.
+    sources: [1, 11, 12]
+    read: The entries beside each element table; no form and no element left out.
+  - must: >-
+      Every element was compared with every component that the theme's usage-guide.md names; each better-fitting one is a
+      High finding that says why. No correction uses a component, property or value the theme documentation does not
+      hold, a banned component, an unregistered custom component or own styling.
+    sources: [1, 2, "rules-screens:1"]
+    read: The component choices beside the theme documentation and approved_components.
+  - must: >-
+      Module path, layout, the one width role of the screen type, wrap_on, no breakpoints or colour values, name
+      prefixes, one filled button, outlined secondary buttons and inputs, text styles, error state, writeback, the
+      four-part empty state, sidesheet for a guided task, public routes and no sample data are checked on every form and
+      on every element a finding adds; each broken rule is a High finding.
+    sources: ["rules-screens:2", "rules-screens:5", "rules-screens:6"]
+    read: Layout, elements, actions and empty state of each form.
+  - must: >-
+      The always-available controls are checked on each form's layout for every role that reaches it, the visitor on the
+      two public forms among them: Help videos, tooltips switch, Dashboard and Return as section 12 sets out, a tooltip
+      on every actionable component, and the Watch offer (f-006-6) with each form's own Watch elements named.
+    sources: [10, "rules-screens:2"]
+    read: The controls line of each entry and the elements it names.
+  - must: >-
+      Each form has a recorded accessibility result for every item of UI Standards section 13, with the calendar views
+      and status legend, the date and time choices, the switches and dialogs; a status is never shown by colour alone.
+      Each failure of its own is a finding.
+    sources: ["rules-screens:2", "rules-screens:7"]
+    read: The accessibility line of each entry.
+  - must: >-
+      A theme-wide fault already recorded is cited by its number and not written again (f-010-9 to f-010-15, f-006-4,
+      f-006-5, f-006-8, f-006-11, f-001-14 where it reaches a form); no finding asks for the top app bar that f-010-35
+      already covers, and no finding says the menu lacks a Services link.
+    sources: [5]
+    read: The findings of part 06 beside the recorded ones; AdminLayout holds nav_services (f-010-2).
+  - must: >-
+      Every visible text and tooltip has a phrase key with English text, server messages come as keys, German fits,
+      public forms follow the business language, times name their time zone, and the tone is calm and plain; each gap is
+      a finding.
+    sources: ["rules-screens:3", "rules-screens:4", "rules-screens:7", "features:3"]
+    read: Text tables and actions of the eight forms.
+  - must: >-
+      The forms show only the parts of f-031 that Mybizz-FDA uses (no payment, refunds, group sessions, rooms or
+      equipment, price rules or customer portal); an element, text or action of a part not used is a finding.
+    sources: [5, "features:1"]
+    read: Elements and actions of the eight forms beside the approved intent.
+  - must: >-
+      The price a screen shows is judged: the two forms that use the column price stand against the client's own "from"
+      text in from_price, as a finding with a proposed correction; and that ServicesForm has no field for delivery
+      expectation, ideal client and qualifying questions is a finding.
+    sources: ["features:1", "features:12", "features:13", "features:14"]
+    read: ServicesForm and PublicBookingForm beside the schema and the concept.
+  - must: >-
+      What the set-up forms must give is compared with them: each setting of a service, the business's opening hours and
+      closures, each practitioner's weekly hours and exceptions, who is a practitioner and what each may edit. What no
+      screen gives is a finding.
+    sources: [6, "features:2"]
+    read: ServicesForm, AvailabilityForm and BookingTab beside the specification.
+  - must: >-
+      What the team forms must give is compared with them: month, week and day views with the practitioner filter and
+      legend, Staff their own only, a booking started from an empty slot, the status changes the table allows and no
+      other, reschedule and cancel by the business with who asked, and the refresh of the open calendar.
+    sources: [7, "features:5", "features:6", "features:8", "features:10"]
+    read: CalendarForm and BookingForm beside the specification.
+  - must: >-
+      A visitor can book, reschedule, cancel and repeat a booking through the public forms from first to last screen: the
+      order of the flow, the free times with any available, the acceptance box never ticked in advance and absent where
+      nothing is published, a taken slot with the nearest free times, a link past its time, the business's contact
+      details after the free cancel time, repeats at most 12 months ahead with clashes listed. A step no screen gives is
+      a High finding.
+    sources: [8, 17, "features:3", "features:4", "features:6", "features:7", "features:11"]
+    read: PublicBookingForm, ManageBookingForm and RecurringForm followed case by case.
+  - must: >-
+      On every form, what each role can see and do agrees with the roles and errors of its server functions and with the
+      access matrix: each error a function can answer has a message on the screen, and each difference is a finding.
+    sources: [13, 14, 15, "features:9"]
+    read: Actions of the eight forms beside the function table and the access matrix.
+  - must: >-
+      UF-04, UF-13, UF-14 and UF-21, so far as these eight forms carry them, can be completed; a step that no screen
+      gives is a High finding.
+    sources: [9, 16, 17, 18]
+    read: Each flow followed through the forms. My calendar is an f-001 form and is not reviewed here.
+  - must: >-
+      Where documents differ, a finding states both sides and a proposed correction: a text Cancel button (High, outlined,
+      as f-010-29), and the side sheet on the navigation rail or drawer layout where a form of f-031 is touched by it.
+    sources: ["rules-screens:2"]
+    read: The findings on Cancel and on any side sheet.
+  - must: >-
+      f-031 has a rating for each of the seven passes, recorded once, with the overall rating, and every gap behind a
+      rating below full marks stands as a finding.
+    sources: [4]
+    read: The ratings beside the findings.
+  - must: >-
+      Every finding has its requirement, element, what is wrong, the rule by document and section, the proposed
+      correction, a severity by the severity table and whether it changes what the screen does or who may use it. The
+      cited rule says what the finding says it says, findings of one kind have one severity, and they are numbered
+      f-031-n.
+    sources: [1, 2, 3]
+    read: Each finding with its cited rule.
+  - must: The screen requirements of f-031 pass the screen rules without a fault.
+    sources: ["rules-screens:2"]
+    run: "check-screens.py mb-1-fda app1 --feature 031"
+  - must: Every point the screen check raises on these forms is answered in the entry from the documents, or is a finding.
+    sources: ["rules-screens:2"]
+    read: The program's output beside the entries.
+  - must: >-
+      The task changed no screen requirement, not DESIGN.md and no other governing document, and wrote no TODOS.md,
+      picture or GBrain page.
+    sources: [4]
+    read: Git status of project-library-global and the project library.
+  - must: >-
+      Part 06 stands in pdlf-outputs/c23 under its set name with its filename as title, no hand-written doc-id, no Links
+      section and no work left open in its text.
+    sources: ["/mnt/c/dev/project-library-global/adr-global/adr-document-frontmatter-and-identity.md > The Links section"]
+    read: The file's name, place, front matter and last section.
+
+no_rule: []
+
+items:
+  - do: >-
+      Review ServicesForm, AvailabilityForm and BookingTab: run the design review skill with the fixed answers of the
+      configuration, then theme usage, accessibility and the always-available controls; write their part of the f-031
+      section.
+    outputs:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-06.md
+    files:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-06-rules-screens-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-02-rules-screens-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-06-features-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-06-theme-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-06-review-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-06-screens-set-up-extract.md
+  - do: Review CalendarForm and BookingForm in the same way.
+    outputs:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-06.md
+    files:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-06-rules-screens-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-06-features-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-06-theme-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-06-screens-team-extract.md
+  - do: >-
+      Review PublicBookingForm, ManageBookingForm and RecurringForm in the same way; write the ratings of f-031 and join
+      part 06.
+    outputs:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-06.md
+    files:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-06-rules-screens-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-06-features-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-06-theme-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-06-screens-public-extract.md
+
+full:
+  - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-config.md
+  - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-reference.md
+  - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-learnings.md
+  - /mnt/c/pdlf/app-factory/phase-a-init/a01-learnings.md
+
+pointers:
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-app1/tests/ts-config.yaml
+
+skills: [plan-design-review]

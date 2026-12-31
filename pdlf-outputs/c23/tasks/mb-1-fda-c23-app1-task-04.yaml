@@ -1,0 +1,146 @@
+# Job sheet of Step 23, task 4, for mb-1-fda, run app1.
+project: mb-1-fda
+run: app1
+step: 23
+task: 4
+map: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-map.yaml
+extract: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-04-f-004-extract.md
+
+criteria:
+  - must: >-
+      From part 04 alone, Step 26 can correct SettingsForm and BusinessProfileTab so that an Owner or Manager can reach
+      each setting and keep the business profile without guessing: each correction names the form, the element and the
+      one change, can be applied in one way only, contradicts no other correction and breaks no governing rule. No screen
+      requirement is changed.
+    sources: [4]
+    read: The findings applied on paper to the screen requirements, the server functions and the access matrix.
+  - must: >-
+      SettingsForm shows the tabs of Mybizz-FDA for the caller's role in the order of the tab table, with the theme's
+      Tabs, opens the first or the tab named in the address, loads each tab's own screen, gives Admin and Staff no
+      Settings, and stays usable with all of an Owner's tabs on a narrow window and in German; each gap is a finding.
+    sources: [13, "rules-f-004:3", "rules-f-004:4"]
+    read: The SettingsForm entry and findings beside the tab table and tests f-004-AT-01 to 04.
+  - must: >-
+      BusinessProfileTab shows every field of rule 8, both logos among them, marks the required fields, changes the
+      business language with set_app_language from the offered languages only, shows each refused field and file with its
+      message, and confirms a save; what the screen does not give is a finding.
+    sources: [14, 15, "rules-f-004:1", "rules-f-004:5", "rules-f-004:12"]
+    read: The entry and findings beside rules 8 to 10 and the tests.
+  - must: >-
+      A tab opened from the setup wizard shows "Return to setup" until the wizard is complete, the form's way of knowing
+      it is stated, and a value fixed at setup is shown read-only.
+    sources: ["rules-f-004:1", "rules-f-004:13", "rules-f-004:14", "rules-f-004:15"]
+    read: The case followed from the wizard to the tab and back.
+  - must: >-
+      BusinessProfileTab is held against the AI helper rule: the button for the bio assist is on the tab, inserting fills
+      the field and nothing is saved until Save, or its lack is a finding with the correction.
+    sources: ["rules-f-004:7", "rules-f-004:9", "rules-f-004:10", "rules-f-004:11"]
+    read: The entry and findings on the helper.
+  - must: >-
+      Every server function the two forms call agrees with its roles, inputs and result, and every error it can answer,
+      demo_read_only among them, has a phrase key, English text and place and says what to fix; a correction that changes
+      a function names the f-004 specification entry and the access matrix entry that change.
+    sources: [12, "rules-f-004:2", "rules-f-004:6"]
+    read: The server functions beside the actions and messages of the forms.
+  - must: >-
+      Logos are accepted only as the rules say and never as SVG, no credential is shown, every save is audited, and no
+      correction leaves to the screen what the server must check.
+    sources: [12, "rules-f-004:1", "rules-f-004:8"]
+    read: The corrections that touch upload, saving or roles.
+  - must: >-
+      UF-04, and the profile step of UF-02, can be completed on the two forms from the first screen to the saved value;
+      a step the screens do not give is a High finding.
+    sources: [11]
+    read: The flows followed as Owner and as Manager.
+  - must: >-
+      Each form's entry lists every element with the component chosen and the better one found or "none better", compared
+      with every component that usage-guide.md names (test DC-16); a better-fitting one is a High finding that says why.
+      No correction uses a component, property or value the theme documentation does not hold, a banned component, an
+      unregistered custom component or own styling.
+    sources: [1, 4, "rules-screens:1", "rules-screens:7"]
+    read: The entries beside the element tables, the theme documentation and approved_components.
+  - must: >-
+      The always-available controls are checked for both forms on the admin layout: a tooltip on every actionable
+      component and the Watch offer where the requirement index lists a help video (f-006-6). No second finding is
+      written for the top app bar (f-010-35).
+    sources: [7, 8, "rules-screens:3"]
+    read: The controls lines and the elements.
+  - must: >-
+      Every item of UI Standards section 13 has a recorded result for each form, each failure is a finding, and a
+      theme-wide fault already recorded is cited by its number.
+    sources: ["rules-screens:3"]
+    read: The accessibility lines and the findings they cite.
+  - must: Each of the two forms is held against the nine parts of a screen requirement, and each lack is a finding.
+    sources: ["rules-screens:4"]
+    read: The two screen requirements part by part.
+  - must: >-
+      Module path, layout, the Settings width of 1000px, wrap_on, no breakpoints or colour values, component prefixes and
+      handler names, one filled button on screen at a time, outlined inputs, dropdown items set in code, text styles, the
+      empty state, no sample data and writeback are checked for both forms and every element a finding adds.
+    sources: ["rules-screens:2", "rules-screens:3", "rules-screens:8", "rules-screens:9", "rules-screens:10"]
+    read: The entries and every added element.
+  - must: >-
+      Every tab name, label, tooltip and message has a phrase key with English text in the user's language, there is room
+      for German, the client's own texts are not translated, and the tone is calm and plain; each gap is a finding.
+    sources: [10, 15, "rules-screens:5", "rules-screens:6", "rules-f-004:8"]
+    read: The text tables and the added texts.
+  - must: >-
+      A choice of DESIGN.md that a screen does not meet, among them the business's own logo, is a finding, and no
+      correction departs from the theme.
+    sources: [9, 10]
+    read: The entries beside DESIGN.md.
+  - must: >-
+      f-004 has a rating for each of the seven passes, recorded once, and every gap behind a rating below full marks is a
+      finding of f-004.
+    sources: [3]
+    read: The ratings beside the findings.
+  - must: >-
+      Every finding has its requirement, element, what is wrong, the rule by document and section, the proposed
+      correction, a severity by the severity table and whether it changes what the screen does or who may use it. The
+      cited rule says what the finding says it says, and findings of one kind have one severity.
+    sources: [1, 2, 5, 6]
+    read: Each finding with its cited rule.
+  - must: >-
+      Part 04 is the f-004 section in the form of the design review (ratings, flows, one entry for each of the two forms,
+      findings numbered f-004-n), holds no other feature and no other tab's review and no finding on DESIGN.md, and the
+      task changed no governing document and wrote no TODOS.md, picture or GBrain page.
+    sources: [3, 5, "rules-f-004:2"]
+    read: Part 04 beside "How to read it", and Git status.
+  - must: The screen requirements of f-004 pass the screen rules without a fault.
+    sources: ["rules-screens:4"]
+    run: "check-screens.py mb-1-fda app1 --feature 004"
+
+no_rule: []
+
+items:
+  - do: Review the two forms of f-004 and DESIGN.md with the design review skill under the step's fixed answers, and rate the seven passes.
+    outputs: ['/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-04.md']
+    files:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-04-screens-f-004-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-04-rules-f-004-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-04-data-f-004-extract.md
+  - do: Compare every element of the two forms with every component of the theme.
+    outputs: ['/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-04.md']
+    files:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-04-screens-f-004-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-04-theme-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-04-theme-f-004-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-04-theme-guide-extract.md
+  - do: >-
+      Check both screen requirements against the UI standards, naming and language rules, the controls and accessibility,
+      and write part 04.
+    outputs: ['/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-04.md']
+    files:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-04-screens-f-004-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-04-rules-screens-extract.md
+
+full:
+  - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-config.md
+  - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-reference.md
+  - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-learnings.md
+  - /mnt/c/pdlf/app-factory/phase-a-init/a01-learnings.md
+
+pointers:
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-app1/tests/ts-config.yaml
+
+skills: [plan-design-review]

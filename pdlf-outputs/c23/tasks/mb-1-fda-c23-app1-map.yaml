@@ -1,9 +1,9 @@
 # Task map of Step 23, Design review, for mb-1-fda, run app1.
-# Task 1 writes the design review itself: its frame, DESIGN.md, f-010 and f-006. Tasks 2 to 9 each write their own features'
-# sections as a part file of their own. Task 10 joins the parts to the design review, checks them against each other, runs
+# Task 1 writes the design review itself: its frame, DESIGN.md, f-010 and f-006. Tasks 2 to 20 each write their own forms'
+# sections as a part file of their own. Task 21 joins the parts to the design review, checks them against each other, runs
 # the step's tests and writes the receipt.
-# Sizes: the rules every review needs are about 80,000 characters with the job sheet and the theme's component texts; to them
-# come the task's screens, the governing passages of its features, and three times about 4,500 characters for each form.
+# A job sheet opens at most 150,000 characters, so each task's Librarian files stay within 110,000 characters together.
+# Tasks 2, 10, 11 and 12 share one task list file and so run one after another.
 project: mb-1-fda
 run: app1
 step: 23
@@ -32,107 +32,302 @@ tasks:
       - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md
       - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-tasks-design-review-task-01.jsonl
   - task: 2
-    title: "Signing in: f-001, LoginForm and SetPasswordForm (2 forms)"
-    output: The review section of f-001 with its ratings and flows, the entries of LoginForm and SetPasswordForm and their findings, corrected and completed
+    title: "Signing in: f-001, LoginForm (1 form)"
+    output: The entry of LoginForm with its findings, corrected and completed
     scope: >-
-      auth.LoginForm and auth.SetPasswordForm, the ratings of f-001, and user flow UF-01 with the lost second factor and the
-      forgotten password. The review of them is already written, in the file f-001-as-written: it is held against the rules
-      and corrected, not written again. The findings of the three earlier verdicts on these two forms are part of it.
-      Findings that concern both a sign-in form and one of task 3's forms are settled here for the sign-in form. Not
-      UsersForm, AccountForm and AuditForm
+      auth.LoginForm only. Its review is already written, in the file f-001-as-written: it is held against the rules and
+      corrected, not written again, with the findings of the three earlier verdicts on this form. Of that file only the
+      sections on this form are named under full. Not SetPasswordForm, the ratings or the flows, which are task 10.
+      The Librarian files and the named sections stay within 110,000 characters together.
+      Finding f-010-35 stands as recorded; review the form as the layouts are once it is corrected, with the top app bar
+      at every width, and write no second finding for the missing bar
     model: sonnet
     effort: high
-    size: 260000
-    minutes: 60
+    size: 170000
+    minutes: 40
     needs: [1]
     writes:
       - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-02.md
       - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-tasks-design-review-task-01.jsonl
   - task: 3
-    title: "Users, own account and audit trail: f-001 (3 forms)"
-    output: The entries of UsersForm, AccountForm and AuditForm with their findings and the flows UF-03 and UF-04, corrected and completed
+    title: "Vault: f-002"
+    output: The review section of f-002
     scope: >-
-      settings.UsersForm, settings.AccountForm and settings.AuditForm of f-001, with user flows UF-03 and UF-04. The review
-      of them is already written, in the file f-001-as-written: it is held against the rules and corrected, not written
-      again. The findings of the three earlier verdicts on these three forms are part of it. The sign-in forms are settled
-      by task 2 and are not reviewed here
-    model: sonnet
-    effort: high
-    size: 270000
-    minutes: 60
-    needs: [1, 2]
-    writes:
-      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-03.md
-      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-tasks-design-review-task-01.jsonl
-  - task: 4
-    title: "Settings, Vault, AI and email: f-004, f-002, f-022, f-018 (6 forms)"
-    output: The review sections of f-004, f-002, f-022 and f-018
-    scope: Every new and changed form of those four features. No other feature, and no findings on DESIGN.md
+      Every new and changed form of f-002. No other feature, and no findings on DESIGN.md.
+      The Librarian files stay within 110,000 characters together; those already saved for task 4 are used.
+      Finding f-010-35 stands as recorded; review the forms as the layouts are once it is corrected, with the top app bar
+      at every width, and write no second finding for the missing bar
     model: sonnet
     effort: medium
-    size: 265000
-    minutes: 60
+    size: 165000
+    minutes: 40
+    needs: [1]
+    writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-03.md]
+  - task: 4
+    title: "Settings: f-004"
+    output: The review section of f-004
+    scope: >-
+      Every new and changed form of f-004. No other feature, and no findings on DESIGN.md.
+      The Librarian files stay within 110,000 characters together; those already saved for task 4 are used.
+      Finding f-010-35 stands as recorded; review the forms as the layouts are once it is corrected, with the top app bar
+      at every width, and write no second finding for the missing bar
+    model: sonnet
+    effort: medium
+    size: 180000
+    minutes: 45
     needs: [1]
     writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-04.md]
   - task: 5
-    title: "Contacts and policies: f-016 with its adaptation, f-026 (10 forms)"
-    output: The review sections of f-016 and f-026
-    scope: Every new and changed form of those two features, with the adaptation of f-016. No other feature
+    title: "Contacts: f-016 with its adaptation (5 forms)"
+    output: The review section of f-016
+    scope: >-
+      Every new and changed form of f-016, with its adaptation. No other feature.
+      The Librarian files stay within 110,000 characters together; those already saved for task 5 are used.
+      Finding f-010-35 stands as recorded; review the forms as the layouts are once it is corrected, with the top app bar
+      at every width, and write no second finding for the missing bar
     model: sonnet
     effort: medium
-    size: 299000
-    minutes: 60
+    size: 210000
+    minutes: 45
     needs: [1]
     writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-05.md]
   - task: 6
-    title: "Booking: f-031 (8 forms)"
-    output: The review section of f-031
-    scope: Every new and changed form of f-031. No other feature
+    title: "Booking set-up: f-031 (3 forms)"
+    output: The review section of f-031 for its set-up forms
+    scope: >-
+      The three set-up forms of f-031. Not the team and public forms, which are task 16. No other feature.
+      The Librarian files stay within 110,000 characters together; those already saved for task 6 are used.
+      Finding f-010-35 stands as recorded; review the forms as the layouts are once it is corrected, with the top app bar
+      at every width, and write no second finding for the missing bar
     model: sonnet
     effort: medium
-    size: 257000
-    minutes: 60
+    size: 190000
+    minutes: 45
     needs: [1]
     writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-06.md]
   - task: 7
-    title: "Knowledge, inbox, action queue and web form: f-043, f-048, f-049, f-020 (6 forms and the enquiry form page)"
-    output: The review sections of f-043, f-048, f-049 and f-020
-    scope: Every new and changed form of those four features and the server-served enquiry form page. No other feature
+    title: "Knowledge and inbox: f-043, f-048"
+    output: The review sections of f-043 and f-048
+    scope: >-
+      Every new and changed form of f-043 and f-048. No other feature.
+      The Librarian files stay within 110,000 characters together.
+      Finding f-010-35 stands as recorded; review the forms as the layouts are once it is corrected, with the top app bar
+      at every width, and write no second finding for the missing bar
     model: sonnet
     effort: medium
-    size: 257000
-    minutes: 60
+    size: 190000
+    minutes: 45
     needs: [1]
     writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-07.md]
   - task: 8
-    title: "Chat, voice, WhatsApp, SMS, dashboard and analytics: f-044, f-045, f-046, f-047, f-005 (6 forms and the chat page)"
-    output: The review sections of f-044, f-045, f-046, f-047 and f-005
-    scope: Every new and changed form of those five features and the server-served chat page. No other feature
+    title: "Chat and voice: f-044, f-045"
+    output: The review sections of f-044 and f-045
+    scope: >-
+      Every new and changed form of f-044 and f-045 and the server-served chat page. No other feature.
+      The Librarian files stay within 110,000 characters together.
+      Finding f-010-35 stands as recorded; review the forms as the layouts are once it is corrected, with the top app bar
+      at every width, and write no second finding for the missing bar
     model: sonnet
     effort: medium
-    size: 260000
-    minutes: 60
+    size: 190000
+    minutes: 45
     needs: [1]
     writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-08.md]
   - task: 9
-    title: "Help, data, privacy, plan and setup: f-007, f-008, f-009, f-013, f-003 (8 forms)"
-    output: The review sections of f-007, f-008, f-009, f-013 and f-003
-    scope: Every new and changed form of those five features. No other feature
+    title: "Help, data and privacy: f-007, f-008, f-009"
+    output: The review sections of f-007, f-008 and f-009
+    scope: >-
+      Every new and changed form of f-007, f-008 and f-009. No other feature.
+      The Librarian files stay within 110,000 characters together.
+      Finding f-010-35 stands as recorded; review the forms as the layouts are once it is corrected, with the top app bar
+      at every width, and write no second finding for the missing bar
     model: sonnet
     effort: medium
-    size: 293000
-    minutes: 60
+    size: 190000
+    minutes: 45
     needs: [1]
     writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-09.md]
   - task: 10
-    title: "The whole review checked together, the step's tests, the Full BFT and the receipt (57 forms and 2 pages)"
-    output: The parts joined to the one design review and checked as one whole, the step's test results, the Full BFT record and the step receipt
-    scope: All parts of the design review against each other, the tests of Step 23, the Full BFT and the receipt. No review of a feature anew
+    title: "Signing in: f-001, SetPasswordForm, ratings and flow UF-01"
+    output: The entry of SetPasswordForm with its findings, the ratings of f-001 and the flow UF-01, corrected and completed
+    scope: >-
+      auth.SetPasswordForm, the ratings of f-001, and user flow UF-01 with the lost second factor and the forgotten
+      password. LoginForm is settled by task 2 and is not reviewed here. The review is already written, in the file
+      f-001-as-written: it is held against the rules and corrected, not written again, with the findings of the three
+      earlier verdicts. Of that file only the sections on these items are named under full.
+      The Librarian files and the named sections stay within 110,000 characters together; those already saved for task 2
+      are used.
+      Finding f-010-35 stands as recorded; review the form as the layouts are once it is corrected, with the top app bar
+      at every width, and write no second finding for the missing bar
+    model: sonnet
+    effort: high
+    size: 170000
+    minutes: 40
+    needs: [1, 2]
+    writes:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-10.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-tasks-design-review-task-01.jsonl
+  - task: 11
+    title: "Users: f-001, UsersForm (1 form)"
+    output: The entry of UsersForm with its findings, corrected and completed
+    scope: >-
+      settings.UsersForm only, with its user flow of UF-03 and UF-04. Its review is already written, in the file
+      f-001-as-written: it is held against the rules and corrected, not written again, with the findings of the three
+      earlier verdicts on this form. Of that file only the sections on this form are named under full.
+      The Librarian files and the named sections stay within 110,000 characters together.
+      Finding f-010-35 stands as recorded; review the form as the layouts are once it is corrected, with the top app bar
+      at every width, and write no second finding for the missing bar
+    model: sonnet
+    effort: high
+    size: 175000
+    minutes: 40
+    needs: [1, 10]
+    writes:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-11.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-tasks-design-review-task-01.jsonl
+  - task: 12
+    title: "Own account and audit trail: f-001 (2 forms)"
+    output: The entries of AccountForm and AuditForm with their findings, corrected and completed
+    scope: >-
+      settings.AccountForm and settings.AuditForm, with their user flows of UF-03 and UF-04. The review of them is already
+      written, in the file f-001-as-written: it is held against the rules and corrected, not written again, with the
+      findings of the three earlier verdicts on these forms. Of that file only the sections on these forms are named under
+      full. The Librarian files and the named sections stay within 110,000 characters together.
+      Finding f-010-35 stands as recorded; review the forms as the layouts are once it is corrected, with the top app bar
+      at every width, and write no second finding for the missing bar
+    model: sonnet
+    effort: high
+    size: 180000
+    minutes: 40
+    needs: [1, 11]
+    writes:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-12.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-tasks-design-review-task-01.jsonl
+  - task: 13
+    title: "AI: f-022"
+    output: The review section of f-022
+    scope: >-
+      Every new and changed form of f-022. No other feature, and no findings on DESIGN.md.
+      The Librarian files stay within 110,000 characters together; those already saved for task 4 are used.
+      Finding f-010-35 stands as recorded; review the forms as the layouts are once it is corrected, with the top app bar
+      at every width, and write no second finding for the missing bar
     model: sonnet
     effort: medium
-    size: 290000
+    size: 165000
+    minutes: 40
+    needs: [1]
+    writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-13.md]
+  - task: 14
+    title: "Email: f-018"
+    output: The review section of f-018
+    scope: >-
+      Every new and changed form of f-018. No other feature, and no findings on DESIGN.md.
+      The Librarian files stay within 110,000 characters together; those already saved for task 4 are used.
+      Finding f-010-35 stands as recorded; review the forms as the layouts are once it is corrected, with the top app bar
+      at every width, and write no second finding for the missing bar
+    model: sonnet
+    effort: medium
+    size: 165000
+    minutes: 40
+    needs: [1]
+    writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-14.md]
+  - task: 15
+    title: "Policies: f-026 (5 forms)"
+    output: The review section of f-026
+    scope: >-
+      Every new and changed form of f-026. No other feature.
+      The Librarian files stay within 110,000 characters together; those already saved for task 5 are used.
+      Finding f-010-35 stands as recorded; review the forms as the layouts are once it is corrected, with the top app bar
+      at every width, and write no second finding for the missing bar
+    model: sonnet
+    effort: medium
+    size: 210000
+    minutes: 45
+    needs: [1]
+    writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-15.md]
+  - task: 16
+    title: "Booking, team and public: f-031 (5 forms)"
+    output: The review section of f-031 for its team and public forms
+    scope: >-
+      The five team and public forms of f-031. Not the set-up forms, which are task 6. No other feature.
+      The Librarian files stay within 110,000 characters together; those already saved for task 6 are used.
+      Finding f-010-35 stands as recorded; review the forms as the layouts are once it is corrected, with the top app bar
+      at every width, and write no second finding for the missing bar
+    model: sonnet
+    effort: medium
+    size: 210000
+    minutes: 45
+    needs: [1]
+    writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-16.md]
+  - task: 17
+    title: "Action queue and web form: f-049, f-020"
+    output: The review sections of f-049 and f-020
+    scope: >-
+      Every new and changed form of f-049 and f-020 and the server-served enquiry form page. No other feature.
+      The Librarian files stay within 110,000 characters together.
+      Finding f-010-35 stands as recorded; review the forms as the layouts are once it is corrected, with the top app bar
+      at every width, and write no second finding for the missing bar
+    model: sonnet
+    effort: medium
+    size: 190000
+    minutes: 45
+    needs: [1]
+    writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-17.md]
+  - task: 18
+    title: "WhatsApp and SMS: f-046, f-047"
+    output: The review sections of f-046 and f-047
+    scope: >-
+      Every new and changed form of f-046 and f-047. No other feature.
+      The Librarian files stay within 110,000 characters together.
+      Finding f-010-35 stands as recorded; review the forms as the layouts are once it is corrected, with the top app bar
+      at every width, and write no second finding for the missing bar
+    model: sonnet
+    effort: medium
+    size: 180000
+    minutes: 45
+    needs: [1]
+    writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-18.md]
+  - task: 19
+    title: "Dashboard and analytics: f-005"
+    output: The review section of f-005
+    scope: >-
+      Every new and changed form of f-005. No other feature.
+      The Librarian files stay within 110,000 characters together.
+      Finding f-010-35 stands as recorded; review the forms as the layouts are once it is corrected, with the top app bar
+      at every width, and write no second finding for the missing bar
+    model: sonnet
+    effort: medium
+    size: 180000
+    minutes: 45
+    needs: [1]
+    writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-19.md]
+  - task: 20
+    title: "Plan and setup: f-013, f-003"
+    output: The review sections of f-013 and f-003
+    scope: >-
+      Every new and changed form of f-013 and f-003. No other feature.
+      The Librarian files stay within 110,000 characters together.
+      Finding f-010-35 stands as recorded; review the forms as the layouts are once it is corrected, with the top app bar
+      at every width, and write no second finding for the missing bar
+    model: sonnet
+    effort: medium
+    size: 190000
+    minutes: 45
+    needs: [1]
+    writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-20.md]
+  - task: 21
+    title: "The whole review checked together, the step's tests, the Full BFT and the receipt (57 forms and 2 pages)"
+    output: The parts joined to the one design review and checked as one whole, the step's test results, the Full BFT record and the step receipt
+    scope: >-
+      The part files 02 to 20 of the design review are joined to the review of task 1 by a small program in the temporary
+      folder, in the order of the table of features, and compared by program so that nothing is missing, double or
+      contradictory. The parts are not read again whole; only the passages the program names are opened. Then the tests of
+      Step 23, the Full BFT and the receipt. No review of a feature anew
+    model: sonnet
+    effort: medium
+    size: 200000
     minutes: 60
-    needs: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    needs: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
     writes:
       - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md
       - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-checks.xml

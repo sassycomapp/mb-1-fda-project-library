@@ -1,0 +1,189 @@
+# Job sheet of Step 23, task 2, for mb-1-fda, run app1.
+project: mb-1-fda
+run: app1
+step: 23
+task: 2
+map: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-map.yaml
+extract: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-02-extract.md
+
+criteria:
+  - must: >-
+      From part 02 alone, Step 26 can correct LoginForm so that each person who signs in can get in, recover and get
+      back without guessing: each correction names the element and the one change, can be applied in one way only,
+      contradicts no other correction and breaks no governing rule. No screen requirement is changed.
+    sources: [1]
+    read: The findings applied on paper to the LoginForm screen requirement, the f-001 server functions and the access matrix.
+  - must: >-
+      The LoginForm entry lists every element of its element table with the component chosen and the better one found or
+      "none better", compared with every component that usage-guide.md names; a better-fitting one is a High finding that
+      says why. No correction uses a component, property or value the theme documentation does not hold, a banned
+      component, an unregistered custom component or own styling.
+    sources: [1, 3, "rules-screens:1"]
+    read: The entry beside the element table, the theme documentation and approved_components.
+  - must: >-
+      Every finding has its requirement, element, what is wrong, the rule by document and section, the proposed
+      correction, a severity by the severity table and "How to read it", and whether it changes what the screen does or
+      who may use it ("Yes" with what changes wherever it does). The cited rule says what the finding says it says, and
+      findings of one kind have one severity.
+    sources: [1, 2, 3, 4]
+    read: Each finding with its cited rule.
+  - must: >-
+      Part 02 holds the f-001 section in the form of the design review with the entry of auth.LoginForm only (elements,
+      controls, accessibility, other checks, answers to the screen check) and its findings, each under its number of the
+      as-written file. Every finding of the as-written file that stands on LoginForm is there. A finding that also names
+      another form keeps that form: what it says of LoginForm is settled here, what it says of the other form stays as
+      written. No entry of another form, no ratings and no flow table stand in part 02.
+    sources: [4]
+    read: Part 02 beside the findings file and "How to read it".
+  - must: >-
+      An Owner whose second factor is not FIDO2 has one state that agrees between the findings: the screen says what to
+      do, the button that leaves the state does leave it, the Owner's destination is named with setup complete and not
+      complete, the form learns the case from a named answer, and no function removes a factor unless the server finds a
+      FIDO2 factor on the caller's account.
+    sources: ["rules-sign-in:2"]
+    read: The Owner-factor findings followed as one case, and the server function they propose.
+  - must: >-
+      The page load and the successful sign-in state the handler, the server function and the condition of every route by
+      role and setup state, including a Manager, Admin or Staff before setup is complete, and of every message shown on
+      arrival (idle end, fresh sign-in, password reset); the return to the same place is given.
+    sources: ["rules-sign-in:2"]
+    read: The routing findings followed case by case beside the access matrix.
+  - must: >-
+      A fresh sign-in can be completed: how a signed-in user reaches LoginForm from the action that needs it, what shows,
+      how the action is then repeated once, and how the user leaves without running it.
+    sources: ["rules-sign-in:2"]
+    read: The fresh sign-in finding followed from the calling form and back.
+  - must: >-
+      Each state of LoginForm, fresh sign-in included, has one stated behaviour for btn_back and has a way back or
+      forward.
+    sources: ["rules-text-help:5"]
+    read: The states of LoginForm one by one.
+  - must: >-
+      A password reset never gets round the second factor and never tells whether an address has an account: a reset of
+      an account that has a factor enrols none and gives no signed-in session without it, a deactivated account gets no
+      link, a signed-in change of password keeps the session, and LoginForm states how it learns of a reset and what it
+      shows.
+    sources: ["rules-sign-in:2", "rules-sign-in:5"]
+    read: The reset findings followed for an existing, an unknown and a deactivated address.
+  - must: >-
+      Every refusal and failure LoginForm can get, among them a wrong password or code, the lock, rate_limited for
+      sign-in and for the reset request, a passkey not usable or cancelled and an empty email for a reset, has a phrase
+      key, English text and place, shows the component's own error state where an input failed, says what to fix and
+      reveals no account.
+    sources: ["rules-sign-in:5", "rules-sign-in:7", "rules-screens:3"]
+    read: The errors of the server functions beside the messages of the form.
+  - must: >-
+      What the sign-in rules and limits ask of this screen is given or is a finding: the kinds of second factor, no code
+      by SMS or email, FIDO2 for Owners, the lock after five failures, the 30-minute idle end, no "remember me", no self
+      sign-up or outside accounts, and the lost second factor reset alone through an emailed link that asks for the
+      password. Where the Anvil reset page asks also for the token or authenticator app, the difference is stated with
+      both sides and left for decision.
+    sources: ["rules-sign-in:2", "rules-sign-in:3", "rules-sign-in:4"]
+    read: The entry and findings beside the scope rules and limits.
+  - must: >-
+      Where no document says a thing a correction on LoginForm needs, or two documents differ (the emailed set-password
+      link's way into SetPasswordForm, the roles of get_my_account), it stands as a finding or a stated open decision
+      with both sides.
+    sources: [5, "rules-sign-in:2"]
+    read: The findings beside the f-001 specification and the access matrix.
+  - must: >-
+      The difference between UI Standards 8 item 7 and 7 item 8 for a sign-in in two steps stands as a fault of the
+      rule, reported for decision, with no new rule text proposed and the screen correction marked as depending on the
+      decision.
+    sources: ["rules-screens:2", "rules-screens:3"]
+    read: The finding on the two steps.
+  - must: >-
+      Every server function a correction adds or changes states who may call it, takes identity from the session only,
+      keeps the rate limits, writes the audit row where the action is significant and puts no password or code into it;
+      nothing the screen hides is left unchecked on the server, no correction lets more than a hash prefix of a password
+      leave the instance, and the finding names the f-001 specification entry and the access matrix entry that change.
+    sources: [5, 6, "rules-sign-in:1", "rules-sign-in:4", "rules-sign-in:6", "rules-sign-in:7", "rules-sign-in:8"]
+    read: Each proposed function against these rules.
+  - must: LoginForm is held against the nine parts of a screen requirement, and each lack is a finding.
+    sources: ["rules-screens:4"]
+    read: The screen requirement part by part.
+  - must: >-
+      Module path, layout, the centred card of 400px with its width role, wrap_on, no breakpoints or colour values,
+      component prefixes and handler names, one filled button at a time, outlined inputs, hidden passwords, text styles
+      and no sample data are checked for LoginForm and every element a finding adds; each broken rule is a finding.
+    sources: ["rules-screens:2", "rules-screens:3", "rules-screens:5"]
+    read: The entry and every added element.
+  - must: >-
+      LoginForm has a recorded result for every item of UI Standards section 13, each failure is a finding, a theme-wide
+      fault already recorded is cited by its number, and no second finding is written for the top app bar (f-010-35).
+    sources: ["rules-screens:3", 4]
+    read: The accessibility line and the findings it cites.
+  - must: >-
+      The always-available controls are checked: Help videos, no Dashboard, the tooltips switch as section 12 sets out, a
+      tooltip on every actionable component, and the Watch offer on every actionable component whose process has a help
+      video (f-006-6), with no element left to choice.
+    sources: ["rules-screens:3", "rules-text-help:5"]
+    read: The entry element by element.
+  - must: >-
+      The language before sign-in, a phrase key with English text for every visible text and tooltip, room for German,
+      Mybizz's own translated screens built with Anvil's code functions, Anvil's own pages named where a flow reaches
+      them, the business's own logo and a calm, plain tone are checked; each gap is a finding.
+    sources: ["rules-text-help:1", "rules-text-help:2", "rules-text-help:3", "rules-text-help:4", "rules-text-help:6", "rules-text-help:7"]
+    read: Text, page load and added texts of the form.
+  - must: The screen requirements of f-001 pass the screen rules without a fault.
+    sources: ["rules-screens:4"]
+    run: "check-screens.py mb-1-fda app1 --feature 001"
+  - must: Every point the screen check raises on LoginForm is answered in the entry from the documents.
+    sources: [4]
+    read: The program's output beside the entry.
+  - must: >-
+      Every element of LoginForm was compared with every component of the theme (test DC-16), and the entry and each
+      finding are complete as the step's tests ask.
+    sources: [3]
+    read: The entry and the findings table.
+  - must: >-
+      The task list file keeps one line for each finding on LoginForm that agrees with part 02; its other lines are
+      unchanged. No screen requirement, DESIGN.md, design review, as-written file or other governing document is changed,
+      and no TODOS.md, picture or GBrain page is written.
+    sources: [4]
+    read: The jsonl file beside part 02, and Git status of the project library and project-library-global.
+
+no_rule: []
+
+items:
+  - do: >-
+      Hold each LoginForm finding of the as-written file against the rules, the screen requirement, the server functions,
+      the corrections of the three verdicts and every criterion; correct and complete them, and add what is missing. The
+      review is not written again and the design review skill is not run.
+    outputs:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-02.md
+    files:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-02-findings-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-02-review-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-02-rules-sign-in-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-02-screens-f-001-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-02-server-extract.md
+  - do: >-
+      Hold the LoginForm entry: every element against the theme, the controls, accessibility, text, layout and naming, and
+      the answers to the screen check; then write part 02.
+    outputs:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-02.md
+    files:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-02-review-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-02-rules-screens-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-02-rules-text-help-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-02-screens-f-001-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-02-theme-extract.md
+  - do: >-
+      Bring the lines of the task list file on the LoginForm findings into agreement with part 02. Every other line stays
+      as it is.
+    outputs:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-tasks-design-review-task-01.jsonl
+    files: []
+
+full:
+  - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-config.md
+  - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-reference.md
+  - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-learnings.md
+  - /mnt/c/pdlf/app-factory/phase-a-init/a01-learnings.md
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-f-001-as-written.md > auth.LoginForm
+
+pointers:
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-app1/tests/ts-config.yaml
+
+skills: []

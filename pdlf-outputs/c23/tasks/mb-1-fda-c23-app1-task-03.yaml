@@ -1,0 +1,140 @@
+# Job sheet of Step 23, task 3, for mb-1-fda, run app1.
+project: mb-1-fda
+run: app1
+step: 23
+task: 3
+map: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-map.yaml
+extract: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-03-extract.md
+
+criteria:
+  - must: >-
+      From part 03 alone, Step 26 can correct VaultForm so that an Owner can open the Vault and keep the keys without
+      guessing: each correction names the element and the one change, can be applied in one way only, contradicts no
+      other correction and breaks no governing rule. No screen requirement is changed.
+    sources: [4]
+    read: The findings applied on paper to the screen requirement, the server functions and the access matrix.
+  - must: >-
+      UF-05 and the whole life of the Vault can be followed: fresh sign-in, first-opening enrolment, the code, a wrong
+      code, the 15-minute lock, closing after 5 minutes and on leaving, the code reset from request to the emailed link,
+      and adding, replacing and deleting a key with the confirmation that names the feature. Each step has its screen
+      state, server function and message, and where the screen does not give a step a High finding does.
+    sources: [5, 6, 8, "rules-features:2", "rules-features:4"]
+    read: The findings beside specification sections 1.2 to 1.5, one case after another.
+  - must: >-
+      Every server function the form calls agrees with its roles, inputs and result, and every error it can answer has a
+      phrase key, English text and place, shows the component's own error state where an input failed and says what to
+      fix; a correction that changes a function names the f-002 specification entry and the access matrix entry that
+      change.
+    sources: [6, "rules-features:5"]
+    read: The table of server functions beside the actions and messages of the form.
+  - must: >-
+      The screen says how it asks for the fresh second factor and then repeats the action, for every function that needs
+      it.
+    sources: ["rules-features:6", "rules-features:8"]
+    read: The fresh-factor case followed from the action and back.
+  - must: >-
+      A saved key value is never shown, kept or bound back to the screen, a secret input hides what is typed, the screen
+      shows what rule 12 lists for each entry, and no correction weakens an Owner-only or Level 3 control.
+    sources: ["rules-features:1", "rules-features:2", "rules-features:6"]
+    read: The elements and corrections that touch a value.
+  - must: Entry names are shown untranslated, each with its translated description from the registering feature.
+    sources: ["rules-features:7"]
+    read: The list of entries and its texts.
+  - must: >-
+      The entry lists every element with the component chosen and the better one found or "none better", compared with
+      every component that usage-guide.md names (test DC-16); a better-fitting one is a High finding that says why. No
+      correction uses a component, property or value the theme documentation does not hold, a banned component, an
+      unregistered custom component or own styling.
+    sources: [1, 4, "rules-screens:1", "rules-screens:7"]
+    read: The entry beside the element table, the theme documentation and approved_components.
+  - must: >-
+      The always-available controls are checked for the Vault as a Settings tab on the admin layout: a tooltip on every
+      actionable component, and the Watch offer on every actionable component with the help video of the requirement
+      index, stating which elements play which of the two videos (f-006-6). No second finding is written for the top app
+      bar (f-010-35).
+    sources: [7, "rules-screens:3"]
+    read: The controls line and the elements.
+  - must: >-
+      Every item of UI Standards section 13 has a recorded result, each failure is a finding, among them the use of the
+      enrolment by a person who cannot scan or see the QR code, and a theme-wide fault already recorded is cited by its
+      number.
+    sources: ["rules-screens:3"]
+    read: The accessibility line and the findings it cites.
+  - must: VaultForm is held against the nine parts of a screen requirement, and each lack is a finding.
+    sources: ["rules-screens:4"]
+    read: The screen requirement part by part.
+  - must: >-
+      Module path, layout, width, wrap_on, no breakpoints or colour values, component prefixes and handler names, the
+      button hierarchy with one filled button on screen at a time, outlined inputs, text styles, the empty state of four
+      components, no sample data and writeback are checked for the form and every element a finding adds; each broken
+      rule is a finding.
+    sources: ["rules-screens:2", "rules-screens:3", "rules-screens:8", "rules-screens:9", "rules-screens:10"]
+    read: The entry and every added element.
+  - must: >-
+      Every visible text and tooltip has a phrase key with English text, text set in code is translated, there is room
+      for German and the tone is calm and plain; each gap is a finding.
+    sources: [10, "rules-screens:5", "rules-screens:6"]
+    read: The text table and the added texts.
+  - must: A choice of DESIGN.md that the screen does not meet is a finding, and no correction departs from the theme.
+    sources: [9, 10]
+    read: The entry beside DESIGN.md.
+  - must: >-
+      f-002 has a rating for each of the seven passes, recorded once, and every gap behind a rating below full marks is a
+      finding of f-002.
+    sources: [3]
+    read: The ratings beside the findings.
+  - must: >-
+      Every finding has its requirement, element, what is wrong, the rule by document and section, the proposed
+      correction, a severity by the severity table and whether it changes what the screen does or who may use it. The
+      cited rule says what the finding says it says, and findings of one kind have one severity.
+    sources: [1, 2, 4]
+    read: Each finding with its cited rule.
+  - must: >-
+      Part 03 is the f-002 section in the form of the design review (ratings, the flow, the VaultForm entry, findings
+      numbered f-002-n), holds no other feature and no finding on DESIGN.md, and the task changed no screen requirement,
+      DESIGN.md or other governing document and wrote no TODOS.md, picture or GBrain page.
+    sources: [3, "review:1"]
+    read: Part 03 beside "How to read it", and Git status.
+  - must: The screen requirements of f-002 pass the screen rules without a fault.
+    sources: ["rules-screens:4"]
+    run: "check-screens.py mb-1-fda app1 --feature 002"
+  - must: Every point the screen check raises on VaultForm is answered in the entry from the documents.
+    sources: [4]
+    read: The program's output beside the entry.
+
+no_rule:
+  - passage: "rules-features:3"
+    why: Mybizz-FDA has no demo instance; the approved design says the demo read-only limit does not apply
+
+items:
+  - do: Review VaultForm and DESIGN.md with the design review skill under the step's fixed answers, and rate the seven passes.
+    outputs: ['/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-03.md']
+    files:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-03-screens-f-002-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-03-rules-features-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-03-data-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-03-review-extract.md
+  - do: Compare every element of VaultForm with every component of the theme.
+    outputs: ['/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-03.md']
+    files:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-03-screens-f-002-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-03-theme-extract.md
+  - do: >-
+      Check the screen requirement against the UI standards, naming and language rules, the controls and accessibility,
+      answer the screen check, and write part 03.
+    outputs: ['/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-03.md']
+    files:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-03-screens-f-002-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-03-rules-screens-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-03-review-extract.md
+
+full:
+  - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-config.md
+  - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-reference.md
+  - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-learnings.md
+  - /mnt/c/pdlf/app-factory/phase-a-init/a01-learnings.md
+
+pointers:
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-app1/tests/ts-config.yaml
+
+skills: [plan-design-review]

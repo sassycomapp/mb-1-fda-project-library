@@ -1,0 +1,164 @@
+# Job sheet of Step 23, task 5, for mb-1-fda, run app1.
+project: mb-1-fda
+run: app1
+step: 23
+task: 5
+map: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-map.yaml
+extract: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-05-extract.md
+
+criteria:
+  - must: >-
+      From part 05 alone, Step 26 can correct the ten forms of f-016 and f-026 without guessing: each correction names
+      the form, the element and the one change, can be applied in one way only, contradicts no other correction and
+      breaks no governing rule; one that adds or changes a server function names the specification and access matrix
+      entries that change with it.
+    sources: [2]
+    read: The findings of each form applied on paper to its screen requirement.
+  - must: >-
+      Each of the ten forms has its review entry in the form of the design review: every element of its element table
+      with the chosen component and either the better one or "none better", then the controls, the accessibility checks,
+      the other checks and the answers to the points of the screen check.
+    sources: [1, 5, 8, 14, 15]
+    read: The entries beside each element table; no form and no element left out.
+  - must: >-
+      Every element was compared with every component that the theme's usage-guide.md names; each better-fitting one is a
+      High finding that says why. No correction uses a component, property or value the theme documentation does not
+      hold, a banned component, an unregistered custom component or own styling.
+    sources: [1, 3, "rules-screens:1"]
+    read: The component choices beside the theme documentation and approved_components.
+  - must: Each form is held against the nine parts of a screen requirement, and each lack is a finding.
+    sources: ["rules-screens:3"]
+    read: The ten screen requirements part by part.
+  - must: >-
+      Module path, layout, the one width role of the screen type, wrap_on, no breakpoints or colour values, name
+      prefixes, one filled button, outlined secondary buttons and inputs, text styles, error state, writeback, the
+      four-part empty state, forms opened through their class, public routes and no sample data are checked on every
+      form and on every element a finding adds; each broken rule is a High finding.
+    sources: ["rules-screens:2", "rules-screens:6"]
+    read: Layout, elements, actions and empty state of each form.
+  - must: >-
+      The always-available controls are checked on each form's layout for every role that reaches it: Help videos, the
+      tooltips switch, Dashboard and Return as section 12 sets out, a tooltip on every actionable component, and the
+      Watch offer (f-006-6) with each form's own Watch elements named.
+    sources: [9, 13, "rules-screens:2"]
+    read: The controls line of each entry and the elements it names.
+  - must: >-
+      Each form has a recorded accessibility result for every item of UI Standards section 13, with the dialogs and
+      sidesheets, tables, boards, file choosers and row menus it holds; each failure of its own is a finding.
+    sources: ["rules-screens:2"]
+    read: The accessibility line of each entry.
+  - must: >-
+      A theme-wide fault already recorded is cited by its number and not written again (f-010-9 to f-010-12, f-006-4,
+      f-006-5, f-006-8, f-006-11, f-001-14 where it reaches a form); no finding asks for the top app bar that f-010-35
+      already covers, and the forms are judged with that bar at every width.
+    sources: [10, 11, 13]
+    read: The findings of part 05 beside the recorded ones.
+  - must: >-
+      Every visible text and tooltip has a phrase key with English text, text set in code is translated, server messages
+      come as keys, German fits, the client's own content stays untranslated, the policy screens and public page follow
+      the right language, and the tone is calm and plain; each gap is a finding.
+    sources: ["rules-screens:4", "rules-screens:5", "rules-screens:7"]
+    read: Text tables and actions of the ten forms.
+  - must: >-
+      Every rule of f-016 and of its Front Desk adaptation that a screen can show is compared with the five contact and
+      lead forms: matching, status, consent and do not contact, the timeline, what Staff see and do, merge, delete,
+      import with its consent statement, export, lead stages and fields, no segments, no marketing, company as text.
+      What no screen gives, or a screen gives against a rule, is a finding.
+    sources: ["features:1", "features:2", "features:3"]
+    read: The five forms beside the rules.
+  - must: >-
+      On every form, what each role can see and do agrees with the roles, inputs and errors of its server functions and
+      with the access matrix: each error a function can answer has a message on the screen, and each difference is a
+      finding.
+    sources: ["features:4", "features:8", "rules-screens:2"]
+    read: Actions of the ten forms beside the two function tables and the access matrix.
+  - must: >-
+      Every rule of f-026 that a screen can show is compared with the five policy forms: policies optional, standard and
+      named policies, suggested and own clauses, switching off, reordering and deleting, publishing and versions,
+      unpublishing, the public page and the links to published policies only, and the acknowledgement recorded once and
+      read-only. What no screen gives is a finding.
+    sources: ["features:5", "features:6", "features:7"]
+    read: The five forms beside the rules.
+  - must: >-
+      Where documents differ, a finding states both sides and a proposed correction: who may see the legal
+      acknowledgement record (get_legal_acknowledgement for Owner and Manager, the legal_ack tab for the Owner only),
+      and what get_published_policies takes and returns in the f-026 specification and in the access matrix.
+    sources: ["features:8", "features:9"]
+    read: The findings on LegalAckTab, PolicyForm and the links beside the documents.
+  - must: >-
+      A Cancel button drawn as a text button is a High finding with an outlined button as the correction, as f-010-29
+      judges it, on every form that has one.
+    sources: [12, "rules-screens:2"]
+    read: The Cancel buttons of the ten forms.
+  - must: >-
+      UF-02, UF-04, UF-13 and UF-20, so far as these ten forms carry them, can be completed from first to last screen; a
+      step that no screen gives is a High finding.
+    sources: ["features:10", "features:11", "features:12", "features:13"]
+    read: Each flow followed through the forms.
+  - must: >-
+      f-016 and f-026 each have a rating for each of the seven passes, recorded once, with the overall rating, and every
+      gap behind a rating below full marks stands as a finding.
+    sources: [4, 6, 7]
+    read: The ratings beside the findings.
+  - must: >-
+      Every finding has its requirement, element, what is wrong, the rule by document and section, the proposed
+      correction, a severity by the severity table and whether it changes what the screen does or who may use it. The
+      cited rule says what the finding says it says, findings of one kind have one severity, and they are numbered
+      f-016-n and f-026-n.
+    sources: [1, 3, 5]
+    read: Each finding with its cited rule.
+  - must: The screen requirements of f-016 and f-026 pass the screen rules without a fault.
+    sources: ["rules-screens:3"]
+    run: "check-screens.py mb-1-fda app1 --feature 016 --feature 026"
+  - must: Every point the screen check raises on these forms is answered in the entry from the documents, or is a finding.
+    sources: ["rules-screens:2"]
+    read: The program's output beside the entries.
+  - must: >-
+      The task changed no screen requirement, not DESIGN.md and no other governing document, and wrote no TODOS.md,
+      picture or GBrain page.
+    sources: [2, 4]
+    read: Git status of project-library-global and the project library.
+  - must: >-
+      Part 05 stands in pdlf-outputs/c23 under its set name with its filename as title, no hand-written doc-id, no Links
+      section and no work left open in its text.
+    sources: ["/mnt/c/dev/project-library-global/adr-global/adr-document-frontmatter-and-identity.md > The Links section"]
+    read: The file's name, place, front matter and last section.
+
+no_rule: []
+
+items:
+  - do: >-
+      Review the five forms of f-016 (ContactListForm, ContactForm, LeadsForm, ImportForm, MergeForm): run the design
+      review skill with the fixed answers of the configuration, then theme usage, accessibility and the
+      always-available controls; write the f-016 section.
+    outputs:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-05.md
+    files:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-05-rules-screens-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-05-features-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-05-theme-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-05-components-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-05-screens-f-016-extract.md
+  - do: >-
+      Review the five forms of f-026 (PolicyListForm, PolicyEditorForm, public_pages.PolicyForm, LegalPagesTab,
+      LegalAckTab) in the same way and write the f-026 section.
+    outputs:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-05.md
+    files:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-05-rules-screens-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-05-features-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-05-theme-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-05-components-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-05-screens-f-026-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-question-qc-behaviour-extract.md
+
+full:
+  - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-config.md
+  - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-reference.md
+  - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-learnings.md
+  - /mnt/c/pdlf/app-factory/phase-a-init/a01-learnings.md
+
+pointers:
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-app1/tests/ts-config.yaml
+
+skills: [plan-design-review]

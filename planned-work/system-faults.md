@@ -1,7 +1,7 @@
 ---
 title: "system-faults"
 doc-id: "mb-90719c25"
-updated: "2026-12-31"
+updated: "2027-01-01"
 type: record
 tags: ["PDLF"]
 aliases: ["mb-90719c25"]
@@ -10,14 +10,11 @@ aliases: ["mb-90719c25"]
 
 One line for each fault: what failed, where, and the cause as far as known. A corrected fault leaves the list.
 
-1. **The theme's component inventory does not reach the subagent of a design review.** `base-inventory.md` has about 78,000 characters, a file of the Librarian holds at most 30,000, and the document is closed to the subagent. The comparison of every element with the whole inventory, `c23-reference` item 5, cannot be done as written.
-2. **The last task of a large step cannot meet the size limits.** `mb-step-breakdown`: the last task checks all parts against each other, and a task may open at most 150,000 characters. The design review of 57 forms will hold about twice that.
-3. **`check-screens.py` does not flag a component that is named in the row of another element and has no row of its own.** The QC found two such containers by reading.
-4. **No theme document says at which window widths a layout shows its top app bar, and none lists the icon names.** Only `theme.css` states the widths: the bar is hidden on wide windows. Step 23, task 1: the fault stayed unseen until the last inspection but one, and the subagent chose twelve icon names itself.
-5. **The QC opens papers and programs that its inspection does not need.** Step 23, task 1: the first QC opened the map, four earlier verdicts and about 150 lines of `check-task.py`. Three of the verdicts were still sources of a criterion in the job sheet; the program was opened to learn how it marks a later inspection.
-6. **A job sheet that is recorded again keeps criteria that no longer belong to the task.** `mb-task-assignment`: the Orchestrator adapted the items and left two finished criteria with their sources. The subagent and the QC then opened three old verdicts, about 30,000 characters each time.
-7. **The first `pdlf-task.py pass` of a release is refused because the answers do not match the questions word for word.** As the QC reported it, `mb-task-release` says to copy each `LOOK` line exactly, and the program refuses a line that keeps the label. The QC opened the program to find out.
-8. **A verdict with findings does not record which criteria were met.** The next QC answers them with "kept from the earlier rounds", and can name only the absence of a finding as its source.
+- A backtick in a double-quoted search pattern brought permission cards that stopped Step 23, in the Librarian's `grep` commands. The rule that refuses such a command is prepared at `pdlf-outputs/c23/outside/project-library-global/rules-cupcake-global/cup-backtick.md`; it waits for David's approval, to be put in place and compiled.
+- The Librarian's limit of 130,000 characters for a task's files does not fit under the job sheet limit of 150,000, so job sheets of Step 23 were refused after the files were made; in `mb-extract` against `mb-step-breakdown`.
+- A Cancel button is outlined in `spec-anvil-spec-table.md` 2.3 and a text button in several screen files.
+- `spec-ui-standards.md` section 8 item 7 and section 7 item 8 differ for a two-step sign-in.
+- The installed `orchestrator.md` and `qc.md` differ from their sources in `C:\mybizz\scripts\agents`; what differs is not yet checked.
 
 ## Links
 
