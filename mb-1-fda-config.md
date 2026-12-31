@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-config"
-updated: "2026-12-28"
+updated: "2026-12-31"
 doc-id: "mb-ef85a726"
 type: project
 tags: ["PDLF"]
@@ -10,7 +10,7 @@ aliases: ["mb-ef85a726"]
 
 ## Identity
 
-- Project: Mybizz-FDA, slug `mb-1-fda`; documentation repository; status: PDLF run `app1`, passed gate `concept-locked`, next Step 22.
+- Project: Mybizz-FDA, slug `mb-1-fda`; documentation repository; status: PDLF run `app1`, passed gate `concept-locked`, Step 22 closed, Step 23 under way.
 
 ## Repositories
 

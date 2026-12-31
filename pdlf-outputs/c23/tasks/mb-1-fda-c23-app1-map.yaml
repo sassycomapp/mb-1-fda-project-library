@@ -1,80 +1,138 @@
 # Task map of Step 23, Design review, for mb-1-fda, run app1.
-# Tasks 1 to 7 each write their own features' sections of the one design review, one task after another.
-# Task 8 checks all parts together, runs the step's tests and writes the receipt.
+# Task 1 writes the design review itself: its frame, DESIGN.md, f-010 and f-006. Tasks 2 to 9 each write their own features'
+# sections as a part file of their own. Task 10 joins the parts to the design review, checks them against each other, runs
+# the step's tests and writes the receipt.
+# Sizes: the rules every review needs are about 80,000 characters with the job sheet and the theme's component texts; to them
+# come the task's screens, the governing passages of its features, and three times about 4,500 characters for each form.
 project: mb-1-fda
 run: app1
 step: 23
 tasks:
   - task: 1
-    title: "The frame and signing in: f-010, f-006, f-001 and DESIGN.md (13 forms)"
-    output: The review sections of f-010, f-006 and f-001, the findings on DESIGN.md and the table of all features, completed and corrected
+    title: "The frame, f-010, f-006 and DESIGN.md (8 forms)"
+    output: The design review with its frame, the table of all features, the findings on DESIGN.md and the sections of f-010 and f-006, corrected and completed
     scope: >-
-      The 13 screen requirements of f-010, f-006 and f-001, and DESIGN.md. The review is already written: it is held
-      against the extract and the criteria, corrected and completed, not written again. The features of tasks 2 to 7,
-      the step's tests, the Full BFT and the receipt are not part of it. No screen requirement and no DESIGN.md is changed
-    difficulty: >-
-      Judgement inside settled rules; 13 forms, four of them the layouts that frame every other screen; sign-in and
-      roles carry access meaning; the written review is about 65,000 characters and was made before today's form
-    minutes: 60
+      The frame of the design review, the findings on DESIGN.md, the four layouts and settings.ThemeTab of f-010, and
+      TooltipSwitch, HelpMenu and VideoPlayer of f-006, with user flow UF-24. The review is already written and corrected.
+      The work: hold it against the nine findings of mb-1-fda-c23-app1-task-01-round-4-verdict.yaml in the tasks folder and
+      against the criteria, correct what is still wrong, and pass the evidence check. The review is not written again, and
+      the design review skill is not run.
+      The table of features shows f-010 and f-006 finished and every other feature open, and no text of the review names a
+      finding of f-001 as if it stood in the same file.
+      The task list file (jsonl) keeps one line for each finding of D-, f-010- and f-006-; its lines on f-001 stay as they
+      are until tasks 2 and 3.
+      Not part of it: f-001, the features of tasks 4 to 9, the step's tests, the Full BFT and the receipt. No screen
+      requirement and no DESIGN.md is changed.
+    model: sonnet
+    effort: medium
+    size: 225000
+    minutes: 40
     needs: []
     writes:
       - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md
       - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-tasks-design-review-task-01.jsonl
   - task: 2
+    title: "Signing in: f-001, LoginForm and SetPasswordForm (2 forms)"
+    output: The review section of f-001 with its ratings and flows, the entries of LoginForm and SetPasswordForm and their findings, corrected and completed
+    scope: >-
+      auth.LoginForm and auth.SetPasswordForm, the ratings of f-001, and user flow UF-01 with the lost second factor and the
+      forgotten password. The review of them is already written, in the file f-001-as-written: it is held against the rules
+      and corrected, not written again. The findings of the three earlier verdicts on these two forms are part of it.
+      Findings that concern both a sign-in form and one of task 3's forms are settled here for the sign-in form. Not
+      UsersForm, AccountForm and AuditForm
+    model: sonnet
+    effort: high
+    size: 260000
+    minutes: 60
+    needs: [1]
+    writes:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-02.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-tasks-design-review-task-01.jsonl
+  - task: 3
+    title: "Users, own account and audit trail: f-001 (3 forms)"
+    output: The entries of UsersForm, AccountForm and AuditForm with their findings and the flows UF-03 and UF-04, corrected and completed
+    scope: >-
+      settings.UsersForm, settings.AccountForm and settings.AuditForm of f-001, with user flows UF-03 and UF-04. The review
+      of them is already written, in the file f-001-as-written: it is held against the rules and corrected, not written
+      again. The findings of the three earlier verdicts on these three forms are part of it. The sign-in forms are settled
+      by task 2 and are not reviewed here
+    model: sonnet
+    effort: high
+    size: 270000
+    minutes: 60
+    needs: [1, 2]
+    writes:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-03.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-tasks-design-review-task-01.jsonl
+  - task: 4
     title: "Settings, Vault, AI and email: f-004, f-002, f-022, f-018 (6 forms)"
     output: The review sections of f-004, f-002, f-022 and f-018
     scope: Every new and changed form of those four features. No other feature, and no findings on DESIGN.md
-    difficulty: Judgement inside settled rules; 6 forms; the Vault and provider keys carry secrets and roles
+    model: sonnet
+    effort: medium
+    size: 265000
     minutes: 60
     needs: [1]
-    writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md]
-  - task: 3
+    writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-04.md]
+  - task: 5
     title: "Contacts and policies: f-016 with its adaptation, f-026 (10 forms)"
     output: The review sections of f-016 and f-026
     scope: Every new and changed form of those two features, with the adaptation of f-016. No other feature
-    difficulty: Judgement inside settled rules; 10 forms showing personal data, with an adaptation laid over one feature
+    model: sonnet
+    effort: medium
+    size: 299000
     minutes: 60
     needs: [1]
-    writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md]
-  - task: 4
+    writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-05.md]
+  - task: 6
     title: "Booking: f-031 (8 forms)"
     output: The review section of f-031
     scope: Every new and changed form of f-031. No other feature
-    difficulty: Narrow and deep; 8 forms of one feature with calendar and time choices
+    model: sonnet
+    effort: medium
+    size: 257000
     minutes: 60
     needs: [1]
-    writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md]
-  - task: 5
+    writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-06.md]
+  - task: 7
     title: "Knowledge, inbox, action queue and web form: f-043, f-048, f-049, f-020 (6 forms and the enquiry form page)"
     output: The review sections of f-043, f-048, f-049 and f-020
     scope: Every new and changed form of those four features and the server-served enquiry form page. No other feature
-    difficulty: Judgement inside settled rules; 6 forms and one page that visitors reach without signing in
+    model: sonnet
+    effort: medium
+    size: 257000
     minutes: 60
     needs: [1]
-    writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md]
-  - task: 6
+    writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-07.md]
+  - task: 8
     title: "Chat, voice, WhatsApp, SMS, dashboard and analytics: f-044, f-045, f-046, f-047, f-005 (6 forms and the chat page)"
     output: The review sections of f-044, f-045, f-046, f-047 and f-005
     scope: Every new and changed form of those five features and the server-served chat page. No other feature
-    difficulty: Judgement inside settled rules; 6 forms and one public page, across five features
+    model: sonnet
+    effort: medium
+    size: 260000
     minutes: 60
     needs: [1]
-    writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md]
-  - task: 7
+    writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-08.md]
+  - task: 9
     title: "Help, data, privacy, plan and setup: f-007, f-008, f-009, f-013, f-003 (8 forms)"
     output: The review sections of f-007, f-008, f-009, f-013 and f-003
     scope: Every new and changed form of those five features. No other feature
-    difficulty: Judgement inside settled rules; 8 forms across five features, data requests with legal meaning
+    model: sonnet
+    effort: medium
+    size: 293000
     minutes: 60
     needs: [1]
-    writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md]
-  - task: 8
+    writes: [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review-part-09.md]
+  - task: 10
     title: "The whole review checked together, the step's tests, the Full BFT and the receipt (57 forms and 2 pages)"
-    output: The review checked as one whole, the step's test results, the Full BFT record and the step receipt
+    output: The parts joined to the one design review and checked as one whole, the step's test results, the Full BFT record and the step receipt
     scope: All parts of the design review against each other, the tests of Step 23, the Full BFT and the receipt. No review of a feature anew
-    difficulty: Checking across all sections for agreement of findings and severities; the review is long
+    model: sonnet
+    effort: medium
+    size: 290000
     minutes: 60
-    needs: [1, 2, 3, 4, 5, 6, 7]
+    needs: [1, 2, 3, 4, 5, 6, 7, 8, 9]
     writes:
       - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md
       - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-checks.xml

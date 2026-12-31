@@ -1,0 +1,46 @@
+findings:
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > the Controls lines of layouts.AdminLayout, CustomerLayout, BlankLayout and ErrorLayout; "Always-available controls on every layout"; components.HelpMenu, Accessibility (UF-24 "the flow completes"); f-010-1, f-010-7 and f-010-15
+    rule: >-
+      /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 12. Always-Available Controls, items 1 and 2; /mnt/c/dev/project-library-global/shared-features/shared-f-006/scope.md > Rules, rules 6 and 12; /mnt/c/dev/dev-m3-custom-theme/m3-custom-theme/theme/assets/theme.css lines 276-278, 289-299, 314-324 and 354-362
+    correction: >-
+      Now: the theme hides the top app bar (.anvil-m3-top-app-bar, display none) and shows it only at 980 px and narrower under NavigationDrawerLayout, and only at 600 px and narrower under NavigationRailLayout with the modal drawer. The slots app_bar_links, app_bar_title, slot_2 and slot_4 all stand inside that bar. So on a desktop no help video menu shows on any layout, and no tooltips switch, Dashboard button, account menu with Sign out, business name or logo shows on the admin layout. The review says these controls are present on every layout and that UF-24 completes, and f-010-1, f-010-7 and f-010-15 put the controls, name and logo into the hidden slots. After: a High finding states this and gives, for each of the four layouts, one place for each control, the name and the logo at which it shows at every width (written as a change of m3-custom-theme if that is the way). The four entries, the table, the UF-24 statement, f-010-1, f-010-7 and f-010-15 agree with it, and the task list file has its line.
+    cause: >-
+      A missing rule: no theme document states at which widths a layout shows its top app bar (base-inventory lists the slots only; NavigationRail.md speaks of phone behaviour without naming the bar). Only theme.css says it. The earlier inspections did not raise it either.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > layouts.AdminLayout, the row of the twelve NavigationLink elements; f-010 Findings, f-010-1 and f-010-4
+    rule: >-
+      /mnt/c/dev/dev-m3-custom-theme/m3-custom-theme-project-library/docs/base-inventory.md > m3._Components.NavigationLink (icon, default mi:star; badge, default False; badge_count); /mnt/c/dev/dev-m3-custom-theme/m3-custom-theme-project-library/docs/components/NavigationRail.md > 1. What it is (each destination shows its icon and full label); /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-reference.md > 2. The reviews, item 7
+    correction: >-
+      Now: neither the screen requirement nor any finding gives an icon to any of the twelve links, so each shows the theme's default star, above all in the rail of f-010-1, and Step 26 would have to choose twelve icons. f-010-4 gives nav_queue a badge_count and does not set badge, which is False by default, so no count shows. After: a finding names the icon of each of the twelve links, f-010-4 states badge and when it is on, and the task list file agrees.
+    cause: >-
+      The extract lacked base-inventory > m3._Components.NavigationLink and NavigationRail.md section 1. Search words: NavigationLink icon badge, rail destination icon.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-010 Findings, f-010-5
+    rule: >-
+      /mnt/c/dev/project-library-global/shared-features/shared-f-003/specification.md > 1.2 The wizard (f-003.2), items 2 and 6; /mnt/c/dev/project-library-global/shared-features/shared-f-010/screens.md > AdminLayout ("Return to setup" shows only to an Owner while setup is in progress)
+    correction: >-
+      Now: the row shows while get_wizard returns a step whose state is open, with onboarding_steps as its data. Setup is in progress while business_profile.onboarding_status is in_progress, and it is completed when every required step is done, whatever the state of a skippable step. An open step is therefore not the same as setup in progress, and the row can stay after completion. After: the row shows only while onboarding_status is in_progress, the finding names that column and the function that returns it to the layout, and names the specification and access matrix entry that change with it.
+    cause: >-
+      The extract lacked the f-003 specification, section 1.2. Search words: setup in progress, onboarding_status.
+answers:
+  - look: "LOOK     nothing says what happens when it is used: shared-f-010 layouts.AdminLayout: avm_account (AvatarMenu)"
+    answer: >-
+      No fault. A click opens the theme's menu, whose three rows each have an action.
+    source: /mnt/c/dev/project-library-global/shared-features/shared-f-010/screens.md > AdminLayout
+  - look: "LOOK     something that can be used has no tooltip: shared-f-010 settings.ThemeTab: btn_sample_filled: `Button` (tonal)"
+    answer: >-
+      A fault, reported in the review as f-010-23.
+    source: /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 12. Always-Available Controls
+  - look: "LOOK     something that can be used has no tooltip: shared-f-010 settings.ThemeTab: btn_sample_outlined: `Button` (outlined)"
+    answer: >-
+      A fault, reported in the review as f-010-23.
+    source: /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 12. Always-Available Controls
+  - look: "LOOK     something that can be used has no tooltip: shared-f-010 settings.ThemeTab: lnk_sample: `Link`"
+    answer: >-
+      A fault, reported in the review as f-010-23.
+    source: /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 12. Always-Available Controls
+  - look: "LOOK     the screen and its function differ on whose records: shared-f-010 layouts.AdminLayout: get_my_account: Owner, Manager, Admin, Staff"
+    answer: >-
+      No fault. The layout shows only the caller's own name and photo.
+    source: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/access-matrix.yaml

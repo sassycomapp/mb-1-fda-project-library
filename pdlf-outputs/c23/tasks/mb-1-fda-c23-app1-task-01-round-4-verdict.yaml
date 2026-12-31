@@ -1,0 +1,86 @@
+findings:
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-006 Findings, f-006-12 (flow_tooltips); f-010 Findings, f-010-26 (column "What is wrong")
+    rule: >-
+      /mnt/c/dev/project-library-global/anvil-docs/api/anvil.md > FlowPanel Properties (no wrap_on); /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 2. Theme, rule 4 (a property not in the documentation does not exist)
+    correction: >-
+      Now: f-006-12 gives the FlowPanel flow_tooltips the property wrap_on never, and reports its absence as a fault. FlowPanel has no wrap_on. f-010-26 also reports a missing wrap_on on a Card and a RepeatingPanel, and its correction gives none. After: no finding names wrap_on on a component that does not have it. Where a layout behaviour is wanted, it is stated with a component or property that the documentation holds.
+    cause: >-
+      The extract lacked the property list of FlowPanel. The QC's round 3 correction asked for a wrap_on on this container, which was wrong.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-010 Findings, f-010-22 (the Card for each palette); f-006 Findings, f-006-3 (the Divider and the page-name MenuItem)
+    rule: >-
+      /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 14.1 Screen Requirement, item 2; /mnt/c/dev/project-library-global/specifications-global/spec-nomenclature.md > 1.6 Anvil application code (every component's name starts with its type's prefix: card_, div_, mnu_)
+    correction: >-
+      Now: these findings add components with no name, so Step 26 must invent the element rows. The round 3 verdict asked for the names of what f-010-22 adds. After: each added element has its component and its name.
+    cause: >-
+      The extract lacked spec-nomenclature section 1.6, the component prefix table.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-006 Findings, f-006-6
+    rule: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-map.yaml > task 1, scope (no text of the review names a finding of f-001 as if it stood in the same file); /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-reference.md > 2. The reviews, item 7
+    correction: >-
+      Now: f-006-6 calls LoginForm, SetPasswordForm, UsersForm, AccountForm and AuditForm "those reviewed", though the Features table shows f-001 Open. It relies on "those this review adds" and on AccountForm's dlg_confirm, which only finding f-001-25 adds, and that finding is no longer in this file. After: f-006-6 claims no review of an f-001 form and rests on no element that this file does not hold. It can still be applied to every form that lists a help video with no choice left.
+    cause: >-
+      The subagent did not follow a criterion it had.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-006 Findings, f-006-15
+    rule: >-
+      /mnt/c/dev/project-library-global/shared-features/shared-f-006/scope.md > Rules, rule 9; /mnt/c/dev/project-library-global/shared-features/shared-f-006/specification.md > 1.4 Help video menu and pop-up, item 3
+    correction: >-
+      Now: the track is added from subtitles/{language} "for every language played", which the user "can turn on". Where the English file plays as the fallback, the language played is English, so the finding can be read to give English subtitles, and it leaves them off until turned on. Rule 9 requires subtitles in the user's language there. After: the finding states which language {language} is, both when the user's video exists and when the English one plays, and that the fallback plays with the subtitles showing.
+    cause: >-
+      The subagent did not follow a rule it had.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-010 Findings, f-010-1 (and the longer-languages line of the AdminLayout entry)
+    rule: >-
+      /mnt/c/dev/project-library-global/specifications-global/spec-translation.md > 5. Screens (buttons and labels wrap or grow, never cut text off; text up to 40% longer); /mnt/c/dev/project-library-global/shared-features/shared-f-006/scope.md > Rules, rule 13
+    correction: >-
+      Now: f-010-1 moves the menu to an expanded rail that, as it says, cuts a long label, and answers by wording labels shorter. It cites section 5 for this, which says the opposite. f-006-4 treats the same cutting in a menu as a change of the theme. After: the corrected menu cuts no label in any of the five languages, including text 40% longer than English, and the rule cited says what the finding says.
+    cause: >-
+      The subagent did not follow a rule it had.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-010 Findings (no finding covers img_logo on AdminLayout or img_business_logo on CustomerLayout), and the accessibility lines of both entries
+    rule: >-
+      /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 13. Accessibility, item 1 (WCAG 2.2 AA, 1.1.1 text alternatives); /mnt/c/dev/project-library-global/anvil-docs/api/anvil.md > Image Properties (alt_text)
+    correction: >-
+      Now: neither logo has a text alternative, and no finding says so. After: a High finding states the alt_text of each of the two images (what it holds, or that it is empty because the business name stands beside it), both accessibility lines record it, and the task list file has its line.
+    cause: >-
+      The criteria of the job sheet list accessibility points and leave out text alternatives of pictures; the extract also lacked the Image property alt_text.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-010 Findings, f-010-19
+    rule: >-
+      /mnt/c/dev/project-library-global/shared-features/shared-f-006/scope.md > Rules, rule 12 (no page leaves a user without guidance or a way back); /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-architecture-reference.md > 10. Startup and Authentication Routing
+    correction: >-
+      Now: a "visitor" goes to the booking page instead of the sign-in page. A team member whose session has ended is signed out and looks the same as a visitor, so on the error page that person loses the only way to sign in. After: a signed-out team member can still reach sign-in from the error page, or the finding states how the page tells the two apart.
+    cause: >-
+      The subagent did not follow a rule it had. The earlier inspections did not raise it either.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-010 Findings, f-010-18 and f-010-19 (text_body)
+    rule: >-
+      /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-reference.md > 2. The reviews, item 7; /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-explainer.md > Why it works this way
+    correction: >-
+      Now: after a failed load text_body shows error.page.load.body, and for a visitor it shows error.page.visitor.body. For a visitor whose page failed to load both apply. After: one text and one set of buttons is stated for each case.
+    cause: >-
+      The subagent did not follow a criterion it had.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > settings.ThemeTab (the FlowPanel around rp_palettes) and layouts.CustomerLayout (the RepeatingPanel around lnk_policy): entries and f-010 Findings
+    rule: >-
+      /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 14.1 Screen Requirement, item 2; /mnt/c/dev/project-library-global/specifications-global/spec-nomenclature.md > 1.6 Anvil application code (flow_, rp_)
+    correction: >-
+      Now: each of these two containers stands only inside another element's row, with no row and no name. Both entries say the nine parts are present, while f-006-12 reports the same lack on TooltipSwitch. After: a finding lists each container as an element with its component and name, the two entries agree with it, and the task list file has its line.
+    cause: >-
+      A missing check: check-screens.py could compare every component named in an element row's component cell with the element rows, and flag one that has no row.
+answers:
+  - look: "LOOK     nothing says what happens when it is used: shared-f-010 layouts.AdminLayout: avm_account (AvatarMenu)"
+    answer: >-
+      No fault. A click opens the theme's menu, whose three rows each have an action.
+    source: /mnt/c/dev/project-library-global/shared-features/shared-f-010/screens.md > AdminLayout
+  - look: "LOOK     something that can be used has no tooltip: shared-f-010 settings.ThemeTab: btn_sample_filled: `Button` (tonal)"
+    answer: >-
+      A fault, reported as f-010-23. The same holds for btn_sample_outlined and lnk_sample.
+    source: /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 12. Always-Available Controls
+  - look: "LOOK     the screen and its function differ on whose records: shared-f-010 layouts.AdminLayout: get_my_account: Owner, Manager, Admin, Staff"
+    answer: >-
+      No fault. The layout shows only the caller's own name and photo.
+    source: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/access-matrix.yaml

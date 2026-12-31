@@ -1,6 +1,6 @@
 ---
 title: "AGENTS"
-updated: "2026-12-28"
+updated: "2026-12-31"
 doc-id: "mb-a0d92845"
 ---
 # AGENTS.md — mb-1-fda project library
@@ -25,9 +25,9 @@ The project has App 1, App 2 and App 3, and is managed by `mb-5-mgmt` (`spec-fiv
 1. **`anvil.yaml` is changed only by the `anvil-yaml` skill.** David then checks the listed changes and resolves the schema in Anvil.
 2. **Code and documents are never mixed.** Documents go here. Code goes in the app folders, and only during building.
 3. **No application is ever multi-tenant.** One app and one database per client, always.
-4. **The agent saves only this project's own repositories.** In a PDLF run it saves them with `pdlf-commit.sh`, and in no other way. App 2, release tags and every other commit are David's. A PDLF run closes each step itself and stops for David at its planned stops.
-5. **Search, read, apply.** Search GBrain first, then read the actual file each result points to before applying it.
-6. **Read freely, write with approval.** The agent writes only with David's approval. In a PDLF run, his `/pdlf-init` is that approval for this project's own folders.
+4. **Only this project's own repositories are saved in a run.** In a PDLF run the Orchestrator saves them with `pdlf-commit.sh`, and in no other way. David saves everything else with `commit-all.sh`; App 2 and release tags are David's. A PDLF run closes each step itself and stops for David at its planned stops.
+5. **Only the Librarian searches.** The Librarian looks first in the project's saved Librarian files, `pdlf-outputs\{step}\librarian\` of every step, then in the catalogue, then in GBrain with `search`. In a PDLF task the worker and the QC work from the Librarian's files, the job sheet and the documents the job sheet names under `full` (`spec-execution-discipline`).
+6. **Write with approval.** David's word to start or continue a PDLF run is the permission up to the next planned stop. Outside a run, one approval covers a whole named list of files until that work is done. A removal is always asked separately. Auto mode is never used.
 7. **Nothing secret is committed.** This repository is public. No key, password, token or client data is ever written here.
 8. **Every document goes in its folder.** `mb-1-fda-project-library-readme.md` says what belongs in each. A document with no folder goes in `wip\` until it has one.
 9. **A skill's output goes to the skill's own place.** Inside a PDLF step, a copy also goes to `pdlf-outputs\{step}\`. Outside a PDLF step, a skill's report goes to `reports-local\{family}\`.

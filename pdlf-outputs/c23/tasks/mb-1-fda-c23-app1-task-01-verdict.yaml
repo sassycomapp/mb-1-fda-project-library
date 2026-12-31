@@ -1,0 +1,137 @@
+findings: []
+answers:
+  - look: >-
+      The criteria of the job sheet cover every rule that governs this work and state what it must make possible. A rule without its criterion is a finding [the extract and the files of rules]
+    answer: >-
+      No gap found. Later inspection: the criteria stand as the earlier rounds judged them, and the three corrected matters (app bar width, link icons and badge, Return to setup) each fall under a criterion.
+    source: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-task-01.yaml > criteria
+  - look: >-
+      The f-001 section has left the review unchanged and stands in the f-001-as-written file under a heading, with its own front matter without a doc-id. No remaining text of the review names an f-001 finding or section as if it stood in the same file. Read: The copy compared with the f-001 section of the review in Git, by comparison and not by judging its content; the review for references to f-001. [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-map.yaml]
+    answer: >-
+      Met. Kept from the earlier rounds; no correction of this round touches it.
+    source: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-task-01-round-5-verdict.yaml > findings
+  - look: >-
+      From the review alone, Step 26 can correct the 8 forms and DESIGN.md without guessing: each correction names the form, the element and the one change, can be applied in one way only, and no correction contradicts another or breaks a governing rule. Read: The findings of each form applied on paper to its screen requirement. [C:\pdlf\app-factory\phase-c-design-and-plan\c23-test-spec.md > Step 23: Design review — Test Specification; /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-explainer.md > Why it works this way]
+    answer: >-
+      Met. The corrected f-010-1, -4, -5, -7, -15, -35 and -36 were applied on paper to AdminLayout and CustomerLayout: slots exist in both layouts, the four layout entries and the table agree, and the task list lines agree.
+    source: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-01-screens-extract.md > AdminLayout
+  - look: >-
+      Each of the 8 forms of f-010 and f-006 has its review entry, listing every element of the form's element table with the chosen component and either the better one or "none better". Read: The review entries beside each form's element table; no form and no element left out. [C:\pdlf\app-factory\phase-c-design-and-plan\c23-test-spec.md > Step 23: Design review — Test Specification]
+    answer: >-
+      Met. The changed row of the twelve links still names all twelve; the other entries are kept from the earlier rounds.
+    source: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-01-screens-extract.md > AdminLayout
+  - look: >-
+      Theme usage is judged rightly: an element that a better-fitting theme component would serve has a high finding naming the component and why. No correction uses a component, property or value the theme documentation does not hold, a banned component, a custom component the register does not name, or own styling. Read: The component choices beside the theme documentation and approved_components. [C:\pdlf\app-factory\phase-c-design-and-plan\c23-test-spec.md > Step 23: Design review — Test Specification; C:\dev\project-library-global\specifications-global\spec-ui-standards.md > Mybizz — UI Standards; C:\dev\project-library-global\adr-global\adr-ui-customization-approach.md > Decision]
+    answer: >-
+      Met. badge, badge_count and icon are documented NavigationLink properties, the slots named are in the layout inventory, and what the theme lacks (the app bar on wide windows) is written as a change of m3-custom-theme.
+    source: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-question-qc-theme-extract.md > Passages
+  - look: >-
+      Each form is held against the nine parts of a screen requirement: properties in the theme documentation, data by table and column, a phrase key with English text for every visible text and tooltip, a scope for every role, a help video for every process. Each lack is a finding. Read: The 8 screen requirements, part by part. [C:\dev\project-library-global\specifications-global\spec-ui-standards.md > 14.1 Screen Requirement; C:\dev\project-library-global\specifications-global\spec-translation.md > Translation]
+    answer: >-
+      Met. The badge data and call (f-010-4) and the setup column and call (f-010-5) are now stated, with roles that agree with the access matrix.
+    source: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-question-qc-data-extract.md > Passages
+  - look: >-
+      nothing says what happens when it is used: shared-f-010 layouts.AdminLayout: avm_account (AvatarMenu)
+    answer: >-
+      No fault. A click opens the theme's menu, whose three rows each have an action.
+    source: /mnt/c/dev/project-library-global/shared-features/shared-f-010/screens.md > AdminLayout
+  - look: >-
+      something that can be used has no tooltip: shared-f-010 settings.ThemeTab: btn_sample_filled: `Button` (tonal)
+    answer: >-
+      A fault of the screen, reported in the review as f-010-23.
+    source: /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 12. Always-Available Controls
+  - look: >-
+      something that can be used has no tooltip: shared-f-010 settings.ThemeTab: btn_sample_outlined: `Button` (outlined)
+    answer: >-
+      A fault of the screen, reported in the review as f-010-23.
+    source: /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 12. Always-Available Controls
+  - look: >-
+      something that can be used has no tooltip: shared-f-010 settings.ThemeTab: lnk_sample: `Link`
+    answer: >-
+      A fault of the screen, reported in the review as f-010-23.
+    source: /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 12. Always-Available Controls
+  - look: >-
+      the screen and its function differ on whose records: shared-f-010 layouts.AdminLayout: get_my_account: Owner, Manager, Admin, Staff
+    answer: >-
+      No fault. The layout shows only the caller's own name and photo.
+    source: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/access-matrix.yaml > get_my_account
+  - look: >-
+      The task changed no screen requirement, not DESIGN.md and no other governing document, and wrote no TODOS.md, picture or GBrain page. Read: Git status of project-library-global and the project library, and the task's record. [C:\pdlf\app-factory\phase-c-design-and-plan\c23-test-spec.md > Step 23: Design review — Test Specification]
+    answer: >-
+      Met. Kept from the earlier rounds; the work check of this round passed and names only the review as new text.
+    source: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-task-01-round-5-verdict.yaml > findings
+  - look: >-
+      f-010 and f-006 each have a rating for each of the seven passes, and every gap behind a rating below full marks stands as a finding. Read: The ratings of the two features beside the findings. [C:\pdlf\app-factory\phase-c-design-and-plan\c23-test-spec.md > Step 23: Design review — Test Specification]
+    answer: >-
+      Met. The new gaps in the ratings stand as f-010-35 and f-010-36.
+    source: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > Findings
+  - look: >-
+      Every finding has its requirement, element, what is wrong, the rule by document and section, the proposed correction, a severity by the severity table, and whether it changes what the screen does or who may use it. The cited rule says what the finding says it says, and findings of one kind have one severity. Read: Each finding, with its cited rule. [C:\pdlf\app-factory\phase-c-design-and-plan\c23-test-spec.md > Step 23: Design review — Test Specification]
+    answer: >-
+      Met. The changed and new findings hold every column; their cited passages (UI Standards 12, f-006 rules 6 and 12, f-003 1.2, the NavigationLink properties) say what is claimed; severities follow the table. The widths in f-010-35 agree with theme.css.
+    source: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-question-qc-drawer-appbar-extract.md > Passages
+  - look: >-
+      The disagreements on navigation and frames are findings with both sides and a proposed correction: drawer or rail for the team layout, the navigation links and which role sees each, and what BlankLayout frames when server-served pages sit on no layout. Read: The findings of f-010 beside the architecture reference, layout selection, UI Standards 12 and the two layouts. [C:\dev\project-library-global\specifications-global\spec-ui-standards.md > Mybizz — UI Standards; C:\dev\project-library-global\specifications-global\spec-anvil-spec-table.md > 1.4 Layout Selection]
+    answer: >-
+      Met. f-010-1, f-010-2 and f-010-16 give both sides and a correction; f-010-1 now agrees with f-010-35.
+    source: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > Findings
+  - look: >-
+      Each form is held against the layout, width and responsive rules (theme layout, right layout per page, one width role, wrap_on, no breakpoints) and the other UI rules (module path, name prefixes, one filled button, outlined secondary buttons, text styles, inputs, error state, writeback, four-part empty state, no sample data). Each broken rule is a high finding. Read: Module path, layout, width, wrap_on, elements, actions and empty state of the 8 forms. [C:\dev\project-library-global\specifications-global\spec-ui-standards.md > Mybizz — UI Standards; C:\dev\project-library-global\adr-global\adr-responsive-behaviour-mechanism.md > Decision; C:\dev\project-library-global\specifications-global\spec-anvil-spec-table.md > 1.4 Layout Selection; C:\dev\project-library-global\specifications-global\spec-anvil-spec-table.md > 2.3 Button Hierarchy]
+    answer: >-
+      Met. Kept from the earlier rounds; the corrections of this round add no breakpoint to a form and leave buttons, widths and empty states as they were.
+    source: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > Findings
+  - look: >-
+      The always-available controls are checked on every layout for every role: Help videos on every page and server-served page, the tooltips switch for every signed-in user, the Dashboard link for team members only with a Return button, a tooltip on every actionable component, the Watch offer and the switch to all videos. Each gap is a finding. Read: The four layouts, TooltipSwitch, HelpMenu and VideoPlayer, role by role. [C:\dev\project-library-global\specifications-global\spec-ui-standards.md > Mybizz — UI Standards; C:\dev\project-library-global\shared-features\shared-f-006\scope.md > shared-f-006 — Scope]
+    answer: >-
+      Met. f-010-35 records that the controls do not show on wide windows and gives each layout one place for each; the entries, the table and the f-006 entries agree with it.
+    source: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-question-qc-shell-extract.md > Passages
+  - look: >-
+      Each of the 8 forms has a recorded accessibility result: keyboard order and visible focus, focus held in a dialog and Escape, names of icon-only buttons, error texts, state not by colour alone, contrast in light and dark, target size, reduced motion and the player's subtitles. Each failure is a finding. Read: The accessibility result of each review entry. [C:\dev\project-library-global\specifications-global\spec-ui-standards.md > Mybizz — UI Standards; C:\dev\project-library-global\shared-features\shared-f-010\decisions\adr-dark-mode.md > Dark Mode]
+    answer: >-
+      Met. The AdminLayout result now says the app bar controls are reachable only where the bar shows; the other results are kept.
+    source: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > layouts.AdminLayout
+  - look: >-
+      Every rule of f-010 that a screen can show is compared with the screens: the eight palettes and the business each suits, what the selector shows, preview, save and cancel, Owner and Manager only, palette and system mode applied at the start of every layout, no mode setting, status colour with its word. What no screen gives is a finding. Read: ThemeTab and the four layouts beside f-010 scope rules, specification and the access matrix. [C:\dev\project-library-global\shared-features\shared-f-010\scope.md > shared-f-010 — Scope; C:\dev\project-library-global\shared-features\shared-f-010\specification.md > shared-f-010 — Specification; C:\dev\project-library-global\shared-features\shared-f-010\specification.md > shared-f-010 — Specification; C:\dev\project-library-global\shared-features\shared-f-010\decisions\adr-dark-mode.md > Dark Mode]
+    answer: >-
+      Met. Kept from the earlier rounds; no correction of this round touches the palette or mode rules.
+    source: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-task-01-round-5-verdict.yaml > findings
+  - look: >-
+      Languages and tone are checked on the forms that carry them: the offered languages, the language before and after sign-in, phrase keys and translate_form, room for German, translated palette and selector texts, calm and plain tone. Each gap is a finding. Read: Text tables and actions of the 8 forms. [C:\dev\project-library-global\specifications-global\spec-translation.md > Translation; C:\dev\project-library-global\specifications-global\spec-translation.md > 5. Screens; C:\dev\project-library-global\shared-features\shared-f-010\specification.md > shared-f-010 — Specification; C:\dev\project-library-global\shared-features\shared-f-006\scope.md > shared-f-006 — Scope; C:\dev\project-library-global\shared-features\shared-f-006\specification.md > shared-f-006 — Specification]
+    answer: >-
+      Met. Kept from the earlier rounds; the corrections of this round add no visible text.
+    source: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-task-01-round-5-verdict.yaml > findings
+  - look: >-
+      TooltipSwitch, HelpMenu and VideoPlayer give what f-006 asks, for the right roles: saved switch, the current page's processes and a switch to all, a pop-up over the page, the video of the user's language with the English fallback and subtitles, no cookies, only registered parts. UF-24 can be completed from first to last screen. Each gap is a finding. Read: The three components beside f-006 rules and specification, the access matrix, the register and UF-24. [C:\dev\project-library-global\shared-features\shared-f-006\scope.md > shared-f-006 — Scope; C:\dev\project-library-global\shared-features\shared-f-006\specification.md > shared-f-006 — Specification; /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/user-flows.md > Day to day]
+    answer: >-
+      Met. The UF-24 statement now says the flow completes on a wide window only once f-010-35 is corrected, and the TooltipSwitch and HelpMenu entries agree.
+    source: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > components.HelpMenu
+  - look: >-
+      DESIGN.md has its own findings section, held against UI Standards, the f-010 rules and the usage guide; where nothing is wrong it says so. Read: DESIGN.md beside those documents and the section in the review. [C:\pdlf\app-factory\phase-c-design-and-plan\c23-test-spec.md > Step 23: Design review — Test Specification; C:\dev\project-library-global\shared-features\shared-f-010\scope.md > shared-f-010 — Scope]
+    answer: >-
+      Met. Kept from the earlier rounds; no correction of this round touches it.
+    source: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-task-01-round-5-verdict.yaml > findings
+  - look: >-
+      The table of features holds every feature of the requirement index with its forms (57 in all) and the two server-served pages, shows f-010 and f-006 finished and every other feature open. Read: The table beside the requirement index. [C:\pdlf\app-factory\phase-c-design-and-plan\c23-test-spec.md > Step 23: Design review — Test Specification]
+    answer: >-
+      Met. Kept from the earlier rounds; no correction of this round touches the table.
+    source: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-task-01-round-5-verdict.yaml > findings
+  - look: >-
+      The review stands in pdlf-outputs/c23 under its set name with its filename as title, no hand-written doc-id, no Links section and no work left open in its text. Read: The file's name, place, front matter and last section. [/mnt/c/dev/project-library-global/adr-global/adr-document-frontmatter-and-identity.md > The Links section]
+    answer: >-
+      Met. Name and place are unchanged; kept from the earlier rounds.
+    source: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-task-01-round-5-verdict.yaml > findings
+  - look: >-
+      Every fault that the three earlier verdicts name on D-, f-010- and f-006- findings is corrected. The task list file keeps one line for each finding of D-, f-010- and f-006- that agrees with the review, and its f-001 lines are unchanged. Read: The three verdicts beside the review and the jsonl file. [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-task-01-round-1-verdict.yaml; /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-task-01-round-2-verdict.yaml; /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-task-01-round-3-verdict.yaml]
+    answer: >-
+      Met. Kept from the earlier rounds; the task list lines of the changed and new findings agree with the review.
+    source: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-tasks-design-review-task-01.jsonl > f-010
+  - look: >-
+      Every picture on the 8 forms, the two logos among them, has a text alternative (alt_text), stated as what it holds or as empty where the text beside it says the same. A picture without one is a High finding, recorded in the accessibility line of its entry and in the task list file. Read: The Image elements of the 8 forms beside the findings and the accessibility lines. [C:\dev\project-library-global\specifications-global\spec-ui-standards.md > Mybizz — UI Standards]
+    answer: >-
+      Met. f-010-33 covers both logos and the two layout entries still record it.
+    source: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > Findings
+  - look: >-
+      Each of the nine faults that the round-4 verdict names is corrected, everywhere it occurs, and the task list file agrees with the review. Read: The nine findings of the round-4 verdict beside the review and the jsonl file. [/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-task-01-round-4-verdict.yaml; C:\dev\project-library-global\specifications-global\spec-nomenclature.md > 1.6 Anvil application code; C:\dev\project-library-global\anvil-docs\api\anvil.md > Image Properties]
+    answer: >-
+      Met. Kept from the earlier rounds; no correction of this round undoes one.
+    source: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-task-01-round-5-verdict.yaml > findings

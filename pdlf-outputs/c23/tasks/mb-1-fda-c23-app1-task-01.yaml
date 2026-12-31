@@ -5,83 +5,190 @@ step: 23
 task: 1
 map: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-map.yaml
 extract: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-01-extract.md
-criteria: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-task-01-criteria.yaml
+
+criteria:
+  - must: >-
+      The f-001 section has left the review unchanged and stands in the f-001-as-written file under a heading, with its
+      own front matter without a doc-id. No remaining text of the review names an f-001 finding or section as if it stood
+      in the same file.
+    sources: ["/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-map.yaml"]
+    read: The copy compared with the f-001 section of the review in Git, by comparison and not by judging its content; the review for references to f-001.
+  - must: >-
+      From the review alone, Step 26 can correct the 8 forms and DESIGN.md without guessing: each correction names the
+      form, the element and the one change, can be applied in one way only, and no correction contradicts another or
+      breaks a governing rule.
+    sources: [1, "/mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-explainer.md > Why it works this way"]
+    read: The findings of each form applied on paper to its screen requirement.
+  - must: >-
+      Each of the 8 forms of f-010 and f-006 has its review entry, listing every element of the form's element table with
+      the chosen component and either the better one or "none better".
+    sources: [1]
+    read: The review entries beside each form's element table; no form and no element left out.
+  - must: >-
+      Theme usage is judged rightly: an element that a better-fitting theme component would serve has a high finding
+      naming the component and why. No correction uses a component, property or value the theme documentation does not
+      hold, a banned component, a custom component the register does not name, or own styling.
+    sources: [1, "rules-screens:1", "rules-screens:6"]
+    read: The component choices beside the theme documentation and approved_components.
+  - must: >-
+      Each form is held against the nine parts of a screen requirement: properties in the theme documentation, data by
+      table and column, a phrase key with English text for every visible text and tooltip, a scope for every role, a help
+      video for every process. Each lack is a finding.
+    sources: ["rules-screens:3", "rules-screens:4"]
+    read: The 8 screen requirements, part by part.
+  - must: The screen requirements of f-010 and f-006 pass the screen rules, and every point the program raises is answered from the documents.
+    sources: ["rules-screens:2", "rules-screens:3"]
+    run: "check-screens.py mb-1-fda app1 --feature 010 --feature 006"
+  - must: >-
+      The task changed no screen requirement, not DESIGN.md and no other governing document, and wrote no TODOS.md,
+      picture or GBrain page.
+    sources: [1]
+    read: Git status of project-library-global and the project library, and the task's record.
+  - must: f-010 and f-006 each have a rating for each of the seven passes, and every gap behind a rating below full marks stands as a finding.
+    sources: [1]
+    read: The ratings of the two features beside the findings.
+  - must: >-
+      Every finding has its requirement, element, what is wrong, the rule by document and section, the proposed
+      correction, a severity by the severity table, and whether it changes what the screen does or who may use it. The
+      cited rule says what the finding says it says, and findings of one kind have one severity.
+    sources: [1]
+    read: Each finding, with its cited rule.
+  - must: >-
+      The disagreements on navigation and frames are findings with both sides and a proposed correction: drawer or rail
+      for the team layout, the navigation links and which role sees each, and what BlankLayout frames when server-served
+      pages sit on no layout.
+    sources: ["rules-screens:2", "rules-screens:8"]
+    read: The findings of f-010 beside the architecture reference, layout selection, UI Standards 12 and the two layouts.
+  - must: >-
+      Each form is held against the layout, width and responsive rules (theme layout, right layout per page, one width
+      role, wrap_on, no breakpoints) and the other UI rules (module path, name prefixes, one filled button, outlined
+      secondary buttons, text styles, inputs, error state, writeback, four-part empty state, no sample data). Each broken
+      rule is a high finding.
+    sources: ["rules-screens:2", "rules-screens:7", "rules-screens:8", "rules-screens:9"]
+    read: Module path, layout, width, wrap_on, elements, actions and empty state of the 8 forms.
+  - must: >-
+      The always-available controls are checked on every layout for every role: Help videos on every page and
+      server-served page, the tooltips switch for every signed-in user, the Dashboard link for team members only with a
+      Return button, a tooltip on every actionable component, the Watch offer and the switch to all videos. Each gap is
+      a finding.
+    sources: ["rules-screens:2", "rules-features:4"]
+    read: The four layouts, TooltipSwitch, HelpMenu and VideoPlayer, role by role.
+  - must: >-
+      Each of the 8 forms has a recorded accessibility result: keyboard order and visible focus, focus held in a dialog
+      and Escape, names of icon-only buttons, error texts, state not by colour alone, contrast in light and dark, target
+      size, reduced motion and the player's subtitles. Each failure is a finding.
+    sources: ["rules-screens:2", "rules-features:6"]
+    read: The accessibility result of each review entry.
+  - must: >-
+      Every rule of f-010 that a screen can show is compared with the screens: the eight palettes and the business each
+      suits, what the selector shows, preview, save and cancel, Owner and Manager only, palette and system mode applied
+      at the start of every layout, no mode setting, status colour with its word. What no screen gives is a finding.
+    sources: ["rules-features:1", "rules-features:2", "rules-features:3", "rules-features:6"]
+    read: ThemeTab and the four layouts beside f-010 scope rules, specification and the access matrix.
+  - must: >-
+      Languages and tone are checked on the forms that carry them: the offered languages, the language before and after
+      sign-in, phrase keys and translate_form, room for German, translated palette and selector texts, calm and plain
+      tone. Each gap is a finding.
+    sources: ["rules-screens:4", "rules-screens:5", "rules-features:3", "rules-features:4", "rules-features:5"]
+    read: Text tables and actions of the 8 forms.
+  - must: >-
+      TooltipSwitch, HelpMenu and VideoPlayer give what f-006 asks, for the right roles: saved switch, the current
+      page's processes and a switch to all, a pop-up over the page, the video of the user's language with the English
+      fallback and subtitles, no cookies, only registered parts. UF-24 can be completed from first to last screen. Each
+      gap is a finding.
+    sources: ["rules-features:4", "rules-features:5", "/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/user-flows.md > Day to day"]
+    read: The three components beside f-006 rules and specification, the access matrix, the register and UF-24.
+  - must: DESIGN.md has its own findings section, held against UI Standards, the f-010 rules and the usage guide; where nothing is wrong it says so.
+    sources: [1, "rules-features:1"]
+    read: DESIGN.md beside those documents and the section in the review.
+  - must: >-
+      The table of features holds every feature of the requirement index with its forms (57 in all) and the two
+      server-served pages, shows f-010 and f-006 finished and every other feature open.
+    sources: [1]
+    read: The table beside the requirement index.
+  - must: >-
+      The review stands in pdlf-outputs/c23 under its set name with its filename as title, no hand-written doc-id, no
+      Links section and no work left open in its text.
+    sources: ["/mnt/c/dev/project-library-global/adr-global/adr-document-frontmatter-and-identity.md > The Links section"]
+    read: The file's name, place, front matter and last section.
+  - must: >-
+      Every fault that the three earlier verdicts name on D-, f-010- and f-006- findings is corrected. The task list
+      file keeps one line for each finding of D-, f-010- and f-006- that agrees with the review, and its f-001 lines are
+      unchanged.
+    sources:
+      - "/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-task-01-round-1-verdict.yaml"
+      - "/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-task-01-round-2-verdict.yaml"
+      - "/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-task-01-round-3-verdict.yaml"
+    read: The three verdicts beside the review and the jsonl file.
+
+  - must: >-
+      Every picture on the 8 forms, the two logos among them, has a text alternative (alt_text), stated as what it holds
+      or as empty where the text beside it says the same. A picture without one is a High finding, recorded in the
+      accessibility line of its entry and in the task list file.
+    sources: ["rules-screens:2"]
+    read: The Image elements of the 8 forms beside the findings and the accessibility lines.
+
+  - must: >-
+      Each of the nine faults that the round-4 verdict names is corrected, everywhere it occurs, and the task list file
+      agrees with the review.
+    sources:
+      - "/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-task-01-round-4-verdict.yaml"
+      - "rules-naming:1"
+      - "rules-naming:2"
+    read: The nine findings of the round-4 verdict beside the review and the jsonl file.
+
+no_rule: []
 
 items:
   - do: >-
-      The design review is already written. It is not written again: hold it against the extract and every criterion,
-      correct it and complete it. Start with its frame and its whole: the file's name, place and front matter, the
-      table of all features (every form of the requirement index and the two server-served pages; f-010, f-006 and
-      f-001 finished, the features of tasks 2 to 7 open), the sections it must hold, and the screen check of the
-      criteria for the three features. The ratings of the seven passes that stand in the written review are held against
-      the criteria; the design review skill is not run again. No DESIGN.md is edited, no TODOS.md is written and
-      nothing is saved to GBrain.
+      The frame: front matter, how to read it, the table of all features (f-010 and f-006 finished, every other feature
+      open), and no wording that names an f-001 finding as if it stood in this file. The review is already written: it
+      is held against the rules and corrected, and the design review skill is not run. The f-001 section has already
+      left the review and stands in the f-001-as-written file: it is not copied or cut again, and that file is not
+      written.
     outputs:
       - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md
-    passages: [45]
+    files:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-01-index-extract.md
   - do: >-
-      Hold the section of f-010 (the four layouts and settings.ThemeTab) and the findings on DESIGN.md against the
-      extract, the criteria and the five screen requirements themselves, element by element against base-inventory and
-      the usage guide. Correct and complete them.
+      Hold the findings on DESIGN.md and the section of f-010 (four layouts and ThemeTab) against the rules, the screen
+      requirements and every criterion. Correct and complete them, with the faults the round-4 verdict names on them.
     outputs:
       - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md
-    passages: [19, 22, 23, 24, 26, 27, 28, 29, 30, 31, 41]
+    files:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-01-rules-screens-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-01-rules-features-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-01-screens-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-01-design-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-01-rules-naming-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-question-flowpanel-extract.md
   - do: >-
-      Hold the section of f-006 (TooltipSwitch, HelpMenu, VideoPlayer) in the same way, and follow UF-24. Correct and
-      complete it.
+      Hold the section of f-006 (TooltipSwitch, HelpMenu, VideoPlayer) in the same way and follow UF-24. Correct and
+      complete it, with the faults the round-4 verdict names on it.
     outputs:
       - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md
-    passages: [17, 32, 33, 34, 35, 41, 44]
+    files:
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-01-rules-screens-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-01-rules-features-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-01-screens-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-01-design-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-01-rules-naming-extract.md
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-question-flowpanel-extract.md
   - do: >-
-      Hold the section of f-001 (LoginForm, SetPasswordForm, UsersForm, AccountForm, AuditForm) in the same way, and
-      follow UF-01, UF-03 and UF-04 as each role that takes part. Correct and complete it. Then hold the whole review
-      once more against the criterion that every proposed correction can be made in one way only and that no two
-      contradict each other, and leave no work open in its text.
-    outputs:
-      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md
-    passages: [16, 36, 37, 38, 39, 40, 42, 43]
-  - do: >-
-      Restore the six fields branch, commit, component, files, effort_human and effort_cc in the review's task list
-      file, one line for each finding of the review. The earlier version of the file is the one in Git.
+      Bring the task list file into agreement with the review: one line for each finding of D-, f-010- and f-006-. Its
+      lines on f-001 stay exactly as they are.
     outputs:
       - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-tasks-design-review-task-01.jsonl
-    passages: []
+    files: []
 
 full:
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md
-
-pointers:
-  - /mnt/c/dev/project-library-global/shared-features/shared-f-010/screens.md
-  - /mnt/c/dev/project-library-global/shared-features/shared-f-006/screens.md
-  - /mnt/c/dev/project-library-global/shared-features/shared-f-001/screens.md
-  - /mnt/c/dev/dev-m3-custom-theme/m3-custom-theme-project-library/docs/base-inventory.md
-  - /mnt/c/dev/dev-m3-custom-theme/m3-custom-theme-project-library/docs/usage-guide.md
-  - /mnt/c/dev/dev-m3-custom-theme/m3-custom-theme-project-library/docs/components
-  - /mnt/c/dev/dev-m3-custom-theme/m3-custom-theme-project-library/docs/lessons.md
-  - /mnt/c/dev/dev-m3-custom-theme/m3-custom-theme-project-library/docs/component-inventory.yaml
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/DESIGN.md
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/requirement-index.md
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/access-matrix.yaml
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/custom-component-register.md
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/design-doc.md
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/application-schema.md
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/user-flows.md
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-architecture-reference.md
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-app1/tests/ts-config.yaml
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/01-f-010-layouts-and-palettes.md
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/02-f-006-4-language-and-phrases.md
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/03-f-006-1-tooltips-and-switch.md
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/04-f-006-3-help-video-menu.md
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/05-f-001-sign-in-and-second-factor.md
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/06-f-001-users-account-and-audit.md
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/08-f-010-palette-selector.md
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c19/mb-1-fda-c19-app1-flow-01-layouts.workflow.json
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c19/mb-1-fda-c19-app1-flow-04-help-video.workflow.json
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c19/mb-1-fda-c19-app1-flow-05-sign-in.workflow.json
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c19/mb-1-fda-c19-app1-flow-06-users.workflow.json
   - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-config.md
   - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-reference.md
   - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-learnings.md
-  - /mnt/c/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md
+  - /mnt/c/pdlf/app-factory/phase-a-init/a01-learnings.md
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-task-01-round-4-verdict.yaml
+
+pointers:
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-app1/tests/ts-config.yaml
 
 skills: []
