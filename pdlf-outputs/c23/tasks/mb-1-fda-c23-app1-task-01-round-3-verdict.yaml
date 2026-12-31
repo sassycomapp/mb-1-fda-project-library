@@ -1,0 +1,98 @@
+findings:
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-001 Findings, f-001-9 and f-001-7 (btn_continue)
+    rule: >-
+      /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-reference.md > 2. The reviews, item 7; /mnt/c/dev/project-library-global/shared-features/shared-f-001/scope.md > Rules, rule 11
+    correction: >-
+      Now: btn_continue_click "routes by f-001-7", and f-001-7 keeps the form on LoginForm in the f-001-9 state whenever owner_factor_needed is true, on page load and after sign-in. Continue for now therefore never leaves the screen. While setup is incomplete, the Owner's route is also the wizard, whose functions are Owner-only and refused to this Owner. After: f-001-7 and f-001-9 agree that the button leaves the state, and the finding names where this Owner goes, with setup complete and with setup incomplete.
+    cause: >-
+      The subagent did not follow a rule it had. The fault came in with the correction of the round 2 finding on f-001-9 and f-001-7.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-001 Findings, f-001-9 (remove_other_factors)
+    rule: >-
+      /mnt/c/dev/project-library-global/shared-features/shared-f-001/scope.md > Rules, rules 5, 10 and 11
+    correction: >-
+      Now: remove_other_factors is given as "Owner, own account" and removes every factor that is not FIDO2. No condition requires that a FIDO2 factor is enrolled, so a direct call can leave the account with a password only. Its caller is also an Owner to whom rule 11 refuses every Owner-only function while the other factor is enrolled, and nothing says how this function stands to that. After: the function removes nothing unless the server finds a FIDO2 factor on the caller's account, and it can be called by the Owner it is meant for without contradicting rule 11.
+    cause: >-
+      The subagent did not follow a rule it had. The earlier inspections did not raise it either.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-001 Findings (no finding covers SetPasswordForm btn_use_passkey_click and btn_confirm_code_click), and the flow table, UF-01 first time
+    rule: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-architecture-reference.md > 10. Startup and Authentication Routing; /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/user-flows.md > Setting up, UF-02 (wizard at first sign-in)
+    correction: >-
+      Now: both handlers say "the home screen opens", and the start-up routing stands only on LoginForm (f-001-7, f-001-8). The first Owner, who comes in by the set-password link, lands on the home screen and not the setup wizard, and a Manager, Admin or Staff member invited during setup does not see "setup in progress". After: a finding makes the end of enrolment on SetPasswordForm follow the same routing by role and setup state.
+    cause: >-
+      The subagent did not follow a rule it had. The earlier inspections did not raise it either.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-001 Findings, f-001-3 and f-001-41 (set_password from AccountForm btn_password)
+    rule: >-
+      /mnt/c/dev/project-library-global/shared-features/shared-f-001/specification.md > 2. Server functions, set_password (also any signed-in user changing a password)
+    correction: >-
+      Now: f-001-3 says that for any account with a second factor set_password "saves the password, keeps no sign-in time, signs the session out and answers false". Every account has a second factor, and AccountForm calls the same function, so each change of password in My account would sign the user out, while f-001-41 shows "Saved.". After: the sign-out applies only to a password set through the set-password link; a signed-in change keeps the session and shows its result.
+    cause: >-
+      The subagent did not follow a rule it had. The fault came in with the correction of the round 2 finding on f-001-3.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-001 Findings, f-001-3 and f-001-7 (auth.setpw.reset_done.message)
+    rule: >-
+      /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 14.1 Screen Requirement, item 4
+    correction: >-
+      Now: f-001-3 says LoginForm shows the message, but the page load of f-001-7 knows only the reasons fresh and idle, so LoginForm cannot learn that a password was just reset. After: the page load states how LoginForm learns this and what it then shows.
+    cause: >-
+      The subagent did not follow a rule it had.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-001 Findings, f-001-36 and f-001-46 (btn_back on LoginForm)
+    rule: >-
+      /mnt/c/dev/project-library-global/shared-features/shared-f-006/scope.md > Rules, rule 12
+    correction: >-
+      Now: f-001-36 shows btn_back on the second step only and returns to the first step; f-001-46 says that in a fresh sign-in btn_back returns to the form the user came from. The one button has two actions on the same step, and the first step of a fresh sign-in has no way back. After: the two findings state one behaviour of btn_back for each state of LoginForm, and every state of a fresh sign-in has a way back.
+    cause: >-
+      The subagent did not follow a rule it had.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-001 Findings (no finding covers the error rate_limited of sign_in)
+    rule: >-
+      /mnt/c/dev/project-library-global/shared-features/shared-f-001/specification.md > 6. Text and languages, item 6, with 2. Server functions, sign_in
+    correction: >-
+      Now: sign_in can answer rate_limited, and neither the screen requirements nor the review gives a message for it; the word does not occur in the review. The reset request of f-001-3 is also rate limited and states no result when refused. After: a finding gives each of these refusals its phrase key, English text and place on the screen, without showing whether an address has an account.
+    cause: >-
+      The subagent did not follow a rule it had. The earlier inspections did not raise it either.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-010 Findings, f-010-17 step 6; f-001 Findings, f-001-44
+    rule: >-
+      /mnt/c/dev/project-library-global/shared-features/shared-f-006/specification.md > 1.1 Which language is used
+    correction: >-
+      Now: all four layouts set the page's lang attribute to "the user's language". A visitor or signed-out person on CustomerLayout, BlankLayout or ErrorLayout has none, and no function of those page loads returns a language. After: both findings give the lang value for each case of section 1.1 (signed in, sign-in screens before sign-in, public pages) and name where the client gets it.
+    cause: >-
+      The subagent did not follow a rule it had.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-001 Findings, f-001-21 (fu_photo)
+    rule: >-
+      /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 2. Theme, rule 4; > 14.1 Screen Requirement, item 7
+    correction: >-
+      Now: the correction is "The same words as visible supporting text" for fu_photo and txt_specialisations. FileLoader has no supporting_text property (base-inventory, m3._Components.FileLoader), and no phrase key or English text is named, against the review's own rule for added texts. After: the words for the photo stand on an element or property that the theme documents hold, or the correction is written as a change of m3-custom-theme, and each added text has its phrase key and English text.
+    cause: >-
+      The subagent did not follow a rule it had. The earlier inspections did not raise it either.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-001 Findings, f-001-40 and f-001-47 (account.booking.photo.error)
+    rule: >-
+      /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 8. Controls and Text Styles, item 6; > 14.1 Screen Requirement, item 4
+    correction: >-
+      Now: f-001-40 names the message but no element that shows it (FileLoader has no error state or supporting_text), and not what checks the type and the 5 MB limit. A refusal of the photo by save_practitioner would, by f-001-47, show "Check the text and the link" on the two text boxes. After: the finding names where the check is made, the element that shows the photo message, and keeps a refused photo apart from the message for text and link.
+    cause: >-
+      The subagent did not follow a rule it had. The earlier inspections did not raise it either.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-006 Findings, f-006-12; f-010 Findings, f-010-22
+    rule: >-
+      /mnt/c/dev/project-library-global/specifications-global/spec-nomenclature.md > 1.6 Anvil application code (every component's name starts with its type's prefix); /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 14.1 Screen Requirement, item 2
+    correction: >-
+      Now: f-006-12 says to list a container, the switch and the word, without the container's component, any of the three names or the wrap_on it reports as missing. f-010-22 adds a RadioGroupPanel with no name, and its change event replaces icard_palette_click with no handler named. After: each element these two add has its component and name, the container of f-006-12 has its wrap_on, and the action of f-010-22 names its handler.
+    cause: >-
+      The subagent did not follow a rule it had. The earlier inspections did not raise it either.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-001 Findings, f-001-16
+    rule: >-
+      /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 8. Controls and Text Styles, item 7; > 7. Colour, Roles and Layout, item 8
+    correction: >-
+      Now: the proposed correction keeps the sign-in card with a step label and writes new wording into UI Standards 8 item 7. As the rule stands the corrected screen breaks it, and no step of this run changes that rule. After: the finding states the two rules that differ for sign-in as a fault of the rule, reported for decision, and proposes no new rule text; its screen correction is marked as depending on that decision.
+    cause: >-
+      A wrong document: UI Standards 8 item 7 and 7 item 8 differ for a sign-in in two steps, which calls the server at each step. Goes to the Controller.
+answers: []

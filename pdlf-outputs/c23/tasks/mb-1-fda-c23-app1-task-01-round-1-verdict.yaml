@@ -1,0 +1,114 @@
+findings:
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-010 Findings, f-010-1
+    rule: >-
+      /mnt/c/dev/dev-m3-custom-theme/m3-custom-theme-project-library/docs/base-inventory.md > m3.Layouts.NavigationRailLayout (show_sidesheet, default True)
+    correction: >-
+      Now: f-010-1 moves AdminLayout to NavigationRailLayout and sets rail properties only, so the layout's side sheet, shown by default, stands empty beside every admin page (the fault f-010-12 reports for the empty drawer column). After: the correction of f-010-1 also sets show_sidesheet False.
+    cause: >-
+      The subagent did not follow an input it had (the theme inventory, to be opened in full).
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-010 Findings, f-010-13 and f-010-14
+    rule: >-
+      /mnt/c/dev/project-library-global/shared-features/shared-f-010/scope.md > Rules, rule 1 (every spacing value comes from the theme; no form holds its own)
+    correction: >-
+      Now: f-010-13 has the screen requirement hold its own spacing (12 px padding, 8 px margin) on the footer links, and f-010-14 spaces the new links the same way. After: neither finding gives a form a spacing value of its own; the 44 px target and the 8 px gap come from the theme, written as a change of m3-custom-theme where the theme does not give them.
+    cause: >-
+      The subagent did not follow a rule it had.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-006 Findings, f-006-6
+    rule: >-
+      /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-reference.md > 2. The reviews, item 7 (every finding names its requirement, element and correction)
+    correction: >-
+      Now: "Each component whose process has a video" takes the Watch offer, with no form and no element named; screen requirements list videos by process, not by component, so Step 26 must guess which components. After: for each of the 13 forms that lists a help video, the elements that offer Watch and the video each plays are named, or one rule is stated that picks them with no choice left.
+    cause: >-
+      The subagent did not follow a rule it had.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-001 Findings, f-001-7
+    rule: >-
+      /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 14.1 Screen Requirement, item 4 (every user action with the server function it calls and the result)
+    correction: >-
+      Now: "A page load action that routes, shows the two messages and remembers the place" names no event handler, no server function and no condition, and get_wizard is for the Owner only, so nothing says how a Manager, Admin or Staff page load learns that setup is incomplete. After: the handler, the function or functions it calls, and the condition for each route of architecture reference section 10 and for each message are stated.
+    cause: >-
+      The subagent did not follow a rule it had.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-001 The flows (UF-03, UF-04) and Findings; settings.UsersForm and settings.AccountForm
+    rule: >-
+      /mnt/c/dev/project-library-global/shared-features/shared-f-001/specification.md > 1.5 Every server call, step 3 (the screen asks for a new sign-in, then repeats the action); /mnt/c/dev/project-library-global/shared-features/shared-f-001/scope.md > rule 15; /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-config.md > Severity (a flow that cannot be completed is High)
+    correction: >-
+      Now: changing a role, inviting an Owner and changing the sign-in email need a sign-in within 5 minutes, and no screen or finding gives that step. f-001-7 opens the sign-in form only for an ended session, repeats no action, and a signed-in user on the sign-in route is sent on to the home screen (architecture reference section 10). After: a High finding states how UsersForm and AccountForm ask the signed-in user to sign in again, what shows, and how the action is then repeated; the UF-03 and UF-04 rows say so; the task list file has its line.
+    cause: >-
+      The subagent did not follow a rule it had. The QC's flows criterion also left the fresh sign-in out of the cases it listed; only the roles criterion asked for it.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > settings.AccountForm and f-001 Findings (txt_meeting_link, txt_specialisations, btn_save_booking)
+    rule: >-
+      /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 8. Controls and Text Styles, item 6; /mnt/c/dev/project-library-global/shared-features/shared-f-031/specification.md > 2. Server functions, save_practitioner (errors not_allowed, invalid)
+    correction: >-
+      Now: save_practitioner can answer invalid or not_allowed and AccountForm has no message for either; f-001-40 covers the photo only and f-001-42 covers other functions. After: a High finding gives the error state and message, with phrase key and English text, for the booking fields; the task list file has its line.
+    cause: >-
+      The extract lacked the f-031 specification, section 2, whose function AccountForm and UsersForm call. The QC's language criterion also asked for the error codes of f-001 only.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-001 Findings, f-001-33
+    rule: >-
+      /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 6. Text, items 1 and 3
+    correction: >-
+      Now: "a key audit.action.{action_type} for each recorded action and audit.object.{object_type} for each record type" lists no key and gives one English text, so Step 26 must find the kinds and word them. After: every kind that application-schema > activity_log lists under action_type and object_type has its key and English text, and the finding says where the text of a kind that a later feature names comes from.
+    cause: >-
+      The subagent did not follow a rule it had.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-001 Findings, f-001-34
+    rule: >-
+      /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 6. Text, item 1 (every visible text is a phrase key)
+    correction: >-
+      Now: the Details line "{field}: {before} → {after}" shows stored column names and stored codes from activity_log.changes on a five-language screen. After: each field name and each coded value that can show has a phrase key with English text, and it is stated how other values (true or false, date, empty, hidden) show.
+    cause: >-
+      The subagent did not follow a rule it had.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-001 Findings, f-001-34 (dlg_entry) and f-001-25 (dlg_confirm on AccountForm)
+    rule: >-
+      /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 13. Accessibility, item 1 (WCAG 2.2 AA; a dialog has a name, as the review's own f-006-17 finds)
+    correction: >-
+      Now: both corrections add a dialog with no headline, so each has no name; f-001-24 gives headlines to the UsersForm confirmations only. After: dlg_entry and AccountForm's dlg_confirm each have a headline with a phrase key and English text.
+    cause: >-
+      The subagent did not follow a rule it had and had itself applied in f-006-17.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-001 Findings, f-001-23
+    rule: >-
+      /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 12. Always-Available Controls, item 3 (every actionable component has a tooltip)
+    correction: >-
+      Now: the Confirm button account.email.confirm.button is added with no tooltip, against the rule and the review's own "How to read it". After: the finding gives its tooltip key and sentence.
+    cause: >-
+      The subagent did not follow a rule it had.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > Findings, column "Changes behaviour or access": f-001-3, f-001-7, f-001-37, f-006-6
+    rule: >-
+      /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-reference.md > 2. The reviews, item 7 (say whether the correction changes what the screen does or who may use it)
+    correction: >-
+      Now: all four say "No", though f-001-3 replaces the reset email with a new function anyone may call that also sends links to invited accounts, f-001-7 adds routing and a return to the same place, f-001-37 adds a 50-row limit and a Show more button, and f-006-6 adds a Watch action to tooltips. After: each says "Yes" and what changes.
+    cause: >-
+      The subagent did not follow a rule it had.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > Findings f-001-3, f-001-8, f-001-30, f-001-34, f-001-37, f-001-39, f-010-31
+    rule: >-
+      /mnt/c/dev/project-library-global/shared-features/shared-f-001/specification.md > 2. Server functions; /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/access-matrix.yaml (each function's roles and returns)
+    correction: >-
+      Now: these corrections add a function or change what a function takes or returns (request_password_reset, sign_in, get_my_account, list_audit, get_published_policies), and none says that the feature specification and the access matrix must change with it, so the corrected screens would disagree with both. After: each such finding names the specification entry and the access matrix entry to be corrected with it.
+    cause: >-
+      No Step 23 document says that a finding names the other documents its correction must change.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-001 Findings, f-001-39
+    rule: >-
+      /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-reference.md > 2. The reviews, item 4 (each gap is written as a finding)
+    correction: >-
+      Now: the number keyboard is asked for txt_code on LoginForm only; SetPasswordForm's txt_code, the same 6-digit field, has the same gap. After: the finding names both forms.
+    cause: >-
+      The subagent did not follow a rule it had.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-001 Findings, f-001-22, column "Rule"
+    rule: >-
+      /mnt/c/dev/project-library-global/shared-features/shared-f-031/specification.md > 1.1 Set-up, item 3 (the Owner or a Manager sets is_practitioner on the Users screen)
+    correction: >-
+      Now: the rule is cited as "David's decision of 2026-12-27", which has no document address. After: the finding cites the document and section that hold the rule.
+    cause: >-
+      The extract lacked the f-031 specification, section 1.1, which holds the rule.
+answers: []

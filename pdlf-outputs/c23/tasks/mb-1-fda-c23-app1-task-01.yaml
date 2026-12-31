@@ -3,273 +3,85 @@ project: mb-1-fda
 run: app1
 step: 23
 task: 1
-title: "The frame and signing in: f-010, f-006, f-001 and DESIGN.md (13 forms)"
-tickets: ["01", "02", "03", "04", "05", "06", "08"]
-runs_in: step session
-
-difficulty: >-
-  Hard in judgement, moderate in volume. Hard: 13 forms, and every element of each is weighed against the whole
-  theme inventory; four of the forms are the layouts that frame every other screen, so an error here repeats in all
-  57; sign-in, second factors and the Owner rules carry access and security meaning; several documents disagree on
-  navigation and on what the blank layout frames; the skill is long, and where it wants to ask, edit or save, the
-  configuration's fixed answers hold; this task also sets the form of the review that seven later tasks follow.
-  Easy: no code, no change to any screen, a severity table, a fixed answer for almost every question of the skill,
-  and a check program that lists the doubtful points.
-
-full:
-  - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-config.md
-  - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-reference.md
-  - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-explainer.md
-  - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-learnings.md
-  - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-test-spec.md
-  - /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md
-  - /mnt/c/dev/dev-m3-custom-theme/m3-custom-theme-project-library/docs/base-inventory.md
-  - /mnt/c/dev/dev-m3-custom-theme/m3-custom-theme-project-library/docs/usage-guide.md
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/DESIGN.md
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/requirement-index.md
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/user-flows.md
-  - /mnt/c/dev/project-library-global/docs-standard-global/docstd-screens-model.md
-  - /mnt/c/dev/project-library-global/specifications-global/spec-translation.md
-  - /mnt/c/dev/project-library-global/adr-global/adr-responsive-behaviour-mechanism.md
-  # The context pack, given to the skill
-  - /mnt/c/pdlf/pdlf-library/specifications-local/spec-skill-context-pack.md
-  - /mnt/c/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md
-  - /mnt/c/dev/project-library-global/adr-global/adr-dependency-based-not-multi-tenant.md
-  - /mnt/c/dev/project-library-global/security-global/threat-models/sec-multi-tenant-assumption-leakage.md
-  - /mnt/c/dev/project-library-global/policy-global/pol-anvil-first-development.md
-  - /mnt/c/pdlf/pdlf-library/policy-local/pol-anvil-platform.md
-  - /mnt/c/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md
-  - /mnt/c/dev/project-library-global/adr-global/adr-anvil-platform-constraints.md
-  - /mnt/c/mybizz/anvil-agent-references/skills/data-models/SKILL.md
+map: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-map.yaml
+extract: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/librarian/mb-1-fda-c23-app1-task-01-extract.md
+criteria: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/tasks/mb-1-fda-c23-app1-task-01-criteria.yaml
 
 items:
   - do: >-
-      Start. (a) Check the entry record and that Step 22 is complete for app1 (test PR-01), and keep the result in the
-      step row's notes_for_next_session, for the checks file of task 8. (b) Prove the write to ~/.gstack by writing and
-      deleting an empty check file. (c) Keep every input notice and open flag of the Step 22 receipt in the same notes,
-      for the receipt of task 8. (d) Start /plan-design-review from the project library, telling it which files have
-      been read in full by name, and giving it the context pack, its closing instruction, the rules of this sheet and
-      the fixed answers of the configuration. Its scope is the 13 screen requirements of this task and DESIGN.md.
-      It is invoked once, and its seven passes are then made for each feature in turn; after a memory clear it is
-      invoked again. These parts of the skill are not carried out: any save to GBrain, any edit of the plan or of
-      DESIGN.md, TODOS.md, and its closing command gstack-skill-end, which tries to send the saved records to GitHub.
-      (e) Way of working, because the evidence check asks that every rule of every item reaches the session before
-      the first write of the design review: write each feature's section first as a draft in the session's own
-      temporary folder, under a name such as draft-f-010.md, before the next feature's documents are opened. Until
-      item 5, run no command that both names the design review file and holds the sign ">".
+      The design review is already written. It is not written again: hold it against the extract and every criterion,
+      correct it and complete it. Start with its frame and its whole: the file's name, place and front matter, the
+      table of all features (every form of the requirement index and the two server-served pages; f-010, f-006 and
+      f-001 finished, the features of tasks 2 to 7 open), the sections it must hold, and the screen check of the
+      criteria for the three features. The ratings of the seven passes that stand in the written review are held against
+      the criteria; the design review skill is not run again. No DESIGN.md is edited, no TODOS.md is written and
+      nothing is saved to GBrain.
     outputs:
       - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md
-    rules:
-      - doc: /mnt/c/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md
-        sections: ["Execution Sequence", "Tasks and the Lock", "Reading Canonical Sources", "Long Steps and Resuming", "Failure and Flag Rules", "Skill Steps", "Commits and Memory"]
-      - doc: /mnt/c/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md
-        sections: ["2. The handoff contract", "4. The step output folder"]
-      - doc: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c22/mb-1-fda-c22-app1-receipt.md
-
+    passages: [45]
   - do: >-
-      Review f-010: layouts.AdminLayout, layouts.CustomerLayout, layouts.BlankLayout, layouts.ErrorLayout and
-      settings.ThemeTab. Make the four reviews of the configuration: the skill's seven passes with a rating for each;
-      theme usage, every element against the whole inventory, a component's own file in components/ opened when that
-      component is compared; the always-available controls (UI Standards 12); accessibility (UI Standards 13). Then
-      hold each form against every other rule of the UI Standards, against each rule of the feature's scope, and
-      against the access matrix. Something the scope asks for that no screen gives is a finding. Compare the layout,
-      the links and the pages each layout frames with the architecture reference section 9, the specification table
-      section 1.4, UI Standards 12 item 2 and the requirement index: where two documents disagree, write the finding
-      with both sides. Also write the findings on DESIGN.md, held against UI Standards, f-010 scope and the theme's
-      usage guide.
+      Hold the section of f-010 (the four layouts and settings.ThemeTab) and the findings on DESIGN.md against the
+      extract, the criteria and the five screen requirements themselves, element by element against base-inventory and
+      the usage guide. Correct and complete them.
     outputs:
       - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md
-    rules:
-      - doc: /mnt/c/dev/project-library-global/shared-features/shared-f-010/screens.md
-      - doc: /mnt/c/dev/project-library-global/shared-features/shared-f-010/scope.md
-      - doc: /mnt/c/dev/project-library-global/shared-features/shared-f-010/specification.md
-        sections: ["1. Behaviour", "2. Server functions", "7. Tone of text on shared screens"]
-      - doc: /mnt/c/dev/project-library-global/shared-features/shared-f-010/decisions/adr-dark-mode.md
-      - doc: /mnt/c/dev/project-library-global/adr-global/adr-ui-customization-approach.md
-        sections: ["Decision"]
-      - doc: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-architecture-reference.md
-        sections: ["9. Navigation"]
-      - doc: /mnt/c/dev/project-library-global/specifications-global/spec-anvil-spec-table.md
-        sections: ["1.4 Layout Selection"]
-      - doc: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/01-f-010-layouts-and-palettes.md
-      - doc: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/08-f-010-palette-selector.md
-      - doc: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c19/mb-1-fda-c19-app1-flow-01-layouts.workflow.json
-
+    passages: [19, 22, 23, 24, 26, 27, 28, 29, 30, 31, 41]
   - do: >-
-      Review f-006: components.TooltipSwitch, components.HelpMenu and components.VideoPlayer, in the same way as
-      item 2. The three components are the always-available controls themselves, so hold them against UI Standards 12
-      word by word, and each against the custom component register and against how the layouts of f-010 place them.
-      Follow the flow UF-24 with keyboard only.
+      Hold the section of f-006 (TooltipSwitch, HelpMenu, VideoPlayer) in the same way, and follow UF-24. Correct and
+      complete it.
     outputs:
       - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md
-    rules:
-      - doc: /mnt/c/dev/project-library-global/shared-features/shared-f-006/screens.md
-      - doc: /mnt/c/dev/project-library-global/shared-features/shared-f-006/scope.md
-      - doc: /mnt/c/dev/project-library-global/shared-features/shared-f-006/specification.md
-        sections: ["1. Behaviour", "2. Server functions"]
-      - doc: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/custom-component-register.md
-      - doc: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/02-f-006-4-language-and-phrases.md
-      - doc: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/03-f-006-1-tooltips-and-switch.md
-      - doc: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/04-f-006-3-help-video-menu.md
-      - doc: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c19/mb-1-fda-c19-app1-flow-04-help-video.workflow.json
-
+    passages: [17, 32, 33, 34, 35, 41, 44]
   - do: >-
-      Review f-001: auth.LoginForm, auth.SetPasswordForm, settings.UsersForm, settings.AccountForm and
-      settings.AuditForm, in the same way as item 2. Follow UF-01, UF-03 and UF-04 as each role that takes part,
-      from the emailed link to the first screen, with the way back after each error, and check that no message tells
-      a stranger whether an address has an account. Hold each action's roles against the f-001 scope and
-      specification, section 2, and the access matrix.
+      Hold the section of f-001 (LoginForm, SetPasswordForm, UsersForm, AccountForm, AuditForm) in the same way, and
+      follow UF-01, UF-03 and UF-04 as each role that takes part. Correct and complete it. Then hold the whole review
+      once more against the criterion that every proposed correction can be made in one way only and that no two
+      contradict each other, and leave no work open in its text.
     outputs:
       - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md
-    rules:
-      - doc: /mnt/c/dev/project-library-global/shared-features/shared-f-001/screens.md
-      - doc: /mnt/c/dev/project-library-global/shared-features/shared-f-001/scope.md
-      - doc: /mnt/c/dev/project-library-global/shared-features/shared-f-001/specification.md
-        sections: ["1. Behaviour", "2. Server functions"]
-      - doc: /mnt/c/dev/project-library-global/security-global/threat-models/sec-authentication-session.md
-        sections: ["Security Requirement", "Implementation Guidance"]
-      - doc: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-architecture-reference.md
-        sections: ["10. Startup and Authentication Routing"]
-      - doc: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/05-f-001-sign-in-and-second-factor.md
-      - doc: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/06-f-001-users-account-and-audit.md
-      - doc: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c19/mb-1-fda-c19-app1-flow-05-sign-in.workflow.json
-      - doc: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c19/mb-1-fda-c19-app1-flow-06-users.workflow.json
-
+    passages: [16, 36, 37, 38, 39, 40, 42, 43]
   - do: >-
-      Write the design review from the drafts, in the form the later tasks follow: front matter with title and
-      updated only; a table of every feature of the index with its forms and the state finished or open, the two
-      server-served pages (enquiry form, f-020; chat, f-044) included, with f-010, f-006 and f-001 finished; the
-      findings on DESIGN.md; then one section for each feature. A feature's section holds: the skill's rating for
-      each of its seven passes; for each form its review entry, which lists every element with the component chosen
-      and the better one found or "none better", and the result of the controls and accessibility checks; and the
-      findings, each with a number, its requirement, its element, what is wrong, the rule by document and section,
-      the proposed correction, the severity, and whether the correction changes what the screen does or who may use
-      it. Run check-screens.py for the three features and answer each of its LOOK points in the form it concerns, by
-      a finding or by the document that shows it is no fault. Where the skill recommended something a document
-      forbids, say so in one line and follow the document. A finding whose severity the table does not settle goes to
-      the orchestrator for David. Leave no work open in the text. Delete the drafts, and record the finished features
-      in notes_for_next_session.
+      Restore the six fields branch, commit, component, files, effort_human and effort_cc in the review's task list
+      file, one line for each finding of the review. The earlier version of the file is the one in Git.
     outputs:
-      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md
-    rules:
-      - doc: /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-config.md
-        sections: ["Reviews", "Severity", "Outputs", "Fixed answers for `/plan-design-review`"]
-      - doc: /mnt/c/dev/project-library-global/adr-global/adr-document-frontmatter-and-identity.md
-        sections: ["Decision", "The Links section"]
+      - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-tasks-design-review-task-01.jsonl
+    passages: []
+
+full:
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md
 
 pointers:
+  - /mnt/c/dev/project-library-global/shared-features/shared-f-010/screens.md
+  - /mnt/c/dev/project-library-global/shared-features/shared-f-006/screens.md
+  - /mnt/c/dev/project-library-global/shared-features/shared-f-001/screens.md
+  - /mnt/c/dev/dev-m3-custom-theme/m3-custom-theme-project-library/docs/base-inventory.md
+  - /mnt/c/dev/dev-m3-custom-theme/m3-custom-theme-project-library/docs/usage-guide.md
   - /mnt/c/dev/dev-m3-custom-theme/m3-custom-theme-project-library/docs/components
   - /mnt/c/dev/dev-m3-custom-theme/m3-custom-theme-project-library/docs/lessons.md
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/access-matrix.yaml
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-app1/tests/ts-config.yaml
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/application-schema.md
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/threat-model.md
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/GLOSSARY.md
-  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/ticket-list.md
-  - /mnt/c/dev/project-library-global/specifications-global/spec-nomenclature.md
-  - /mnt/c/dev/project-library-global/shared-features/shared-f-001/shared-f-001-schema.md
-  - /mnt/c/dev/project-library-global/shared-features/shared-f-001/tests.md
-  - /mnt/c/dev/project-library-global/shared-features/shared-f-006/tests.md
-  - /mnt/c/dev/project-library-global/shared-features/shared-f-010/tests.md
-  - /mnt/c/dev/project-library-global/anvil-docs/components/material-3/layouts.md
-  - /mnt/c/dev/project-library-global/anvil-docs/users/logging-in-using-code.md
-  - /mnt/c/dev/project-library-global/anvil-docs/users/two-factor-authentication.md
-  - /mnt/c/dev/project-library-global/test-suite/ts-catalogue.md
-  - /mnt/c/pdlf/pdlf-library/specifications-local/spec-pdlf-process-tests.md
-  - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c20-config.md
-  - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c22-config.md
-
-scripts:
   - /mnt/c/dev/dev-m3-custom-theme/m3-custom-theme-project-library/docs/component-inventory.yaml
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/DESIGN.md
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/requirement-index.md
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/access-matrix.yaml
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/custom-component-register.md
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/design-doc.md
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/application-schema.md
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/user-flows.md
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/mb-1-fda-architecture-reference.md
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-app1/tests/ts-config.yaml
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/01-f-010-layouts-and-palettes.md
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/02-f-006-4-language-and-phrases.md
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/03-f-006-1-tooltips-and-switch.md
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/04-f-006-3-help-video-menu.md
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/05-f-001-sign-in-and-second-factor.md
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/06-f-001-users-account-and-audit.md
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/08-f-010-palette-selector.md
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c19/mb-1-fda-c19-app1-flow-01-layouts.workflow.json
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c19/mb-1-fda-c19-app1-flow-04-help-video.workflow.json
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c19/mb-1-fda-c19-app1-flow-05-sign-in.workflow.json
+  - /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c19/mb-1-fda-c19-app1-flow-06-users.workflow.json
+  - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-config.md
+  - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-reference.md
+  - /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-learnings.md
+  - /mnt/c/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md
 
-leave_out:
-  - doc: /mnt/c/pdlf/pdlf-library/specifications-local/spec-bft.md
-    why: The Full BFT runs once, at the end of the step, in task 8.
-  - doc: /mnt/c/dev/project-library-global/test-suite/ts-method.md
-    why: It rules how tests are run and their results recorded; the checks file is written in task 8.
-  - doc: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/design/app1/test-plan.md
-    why: It plans the tests of the built application; no test of it runs on a screen requirement.
-  - doc: /mnt/c/dev/project-library-global/shared-features/shared-f-009/tests.md
-    why: Tests of the rate limits and data requests ticket 05 builds; f-009 owns none of the 13 forms and is reviewed in task 7.
-  - doc: /mnt/c/dev/project-library-global/adr-global/adr-single-contacts-table.md
-    why: It rules the contacts table; none of the 13 forms shows a contact.
-  - doc: /mnt/c/dev/project-library-global/adr-global/adr-supported-languages.md
-    why: It names the five languages, which spec-translation section 1, read in full, already sets.
-  - doc: /mnt/c/dev/project-library-global/docs-platform/authoritative-schema.md
-    why: It rules tables and column types; the review changes no data, and the columns a screen names are looked up in application-schema.
-  - doc: /mnt/c/dev/project-library-global/security-global/requirements/sec-requirements-data-table-creation.md
-    why: A checklist for making a new table at Step 17; the review makes none.
-  - doc: /mnt/c/dev/project-library-global/security-global/requirements/sec-requirements-server-function.md
-    why: A checklist for writing a server function at Step 35; the review writes none.
-  - doc: /mnt/c/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md
-    why: It rules how server code limits records to their owner; c23-config leaves server code to Sentinel at Step 35.
-  - doc: /mnt/c/dev/project-library-global/security-global/threat-models/sec-privilege-escalation.md
-    why: It rules the role check in server code; who may use each screen is read from f-001 scope rule 3 and the access matrix.
-  - doc: /mnt/c/dev/project-library-global/specifications-global/spec-security.md
-    why: It rules server functions, secrets and limits in code, which c23-config leaves to Sentinel at Step 35.
-  - doc: /mnt/c/dev/project-library-global/specifications-global/spec-security-architecture.md
-    why: It rules the tokens between a client instance and Mgmt; none of the 13 forms touches them.
-  - doc: /mnt/c/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md
-    why: It rules privacy law and how long records are kept; none of the 13 forms sets or shows a period.
-  - doc: /mnt/c/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md
-    why: It rules the calls between a client instance and Mgmt, which have no screen in this task.
-  - doc: /mnt/c/dev/project-library-global/shared-features/shared-f-001/research.md
-    why: Findings on Amazon SES and Cloudflare accounts and prices; nothing in it concerns a screen.
-  - doc: /mnt/c/dev/project-library-global/shared-features/shared-f-001/shared-f-001-readme.md
-    why: A list of links to documents this sheet already sorts; it holds no rule of its own.
-  - doc: /mnt/c/dev/project-library-global/shared-features/shared-f-006/shared-f-006-readme.md
-    why: A list of links to documents this sheet already sorts; it holds no rule of its own.
-  - doc: /mnt/c/dev/project-library-global/shared-features/shared-f-010/shared-f-010-readme.md
-    why: A list of links to documents this sheet already sorts; it holds no rule of its own.
-  - doc: /mnt/c/dev/project-library-global/shared-features/shared-f-006/shared-f-006-schema.md
-    why: It says that f-006 owns no table and names three columns, which the screens and application-schema already name.
-  - doc: /mnt/c/dev/project-library-global/shared-features/shared-f-010/shared-f-010-schema.md
-    why: It says that f-010 owns no table and names two columns, which the screens and application-schema already name.
-
-searches:
-  - "choice of theme component for a screen: navigation drawer or rail, app bar, menus, cards, dialogs"
-  - "sign-in screen, second factor and set password: messages, passkey, lost second factor"
-  - "tooltips switch, help video menu and video player: always-available controls and accessibility"
-
-skills:
-  - plan-design-review
-
-checks:
-  - rule: "c23-reference section 2 item 8: no screen requirement is changed, and the screens still pass"
-    run: "check-screens.py mb-1-fda app1 --feature 010 --feature 006 --feature 001"
-  - rule: "c23-reference section 2 item 8; c23-config, Fixed answers"
-    read: "git shows no change in the three screens.md files, in DESIGN.md or in any document other than the design review; no TODOS.md, picture or GBrain page was written; no issue of the seven passes was put to David"
-  - rule: "c23-test-spec, PR-01; spec-artifact-handover 2.8"
-    read: "the step row's notes hold the result of the entry record and Step 22 check, the proof of the write to ~/.gstack, and the notices of Step 22"
-  - rule: "c23-test-spec, Review complete; requirement-index"
-    read: "each of the 13 forms of f-010, f-006 and f-001 in the index has its review entry, and the table of features holds all 57 forms and the two server-served pages"
-  - rule: "c23-test-spec, DC-16; spec-ui-standards section 3; usage-guide; base-inventory; ts-config approved_components"
-    read: "every element of each of the 13 element tables is in its review entry, compared with the whole inventory; each better component found is a high finding that names it and says why it fits better; take the component choices again from base-inventory and look for one the review missed"
-  - rule: "c23-config, Severity and Outputs; c23-reference section 2 item 7"
-    read: "every finding has its requirement, element, rule, proposed correction, severity by the table, and whether it changes what the screen does or who may use it; two findings of the same kind have the same severity"
-  - rule: "c23-config, Reviews; the skill's seven passes"
-    read: "each of the three features has a rating for each of the seven passes, and every gap behind a rating is a finding"
-  - rule: "spec-ui-standards section 12; f-006 scope rules 6 to 11, 14 and 15; f-006 specification 1.3 and 1.4; custom-component-register"
-    read: "the three controls were checked on every layout for every role, with the tooltip of every actionable component, the Watch offer, the switch for all videos and the Return button; a gap still in the screens is a finding"
-  - rule: "spec-ui-standards section 13; adr-dark-mode; f-010 scope rules 6 and 7"
-    read: "keyboard, focus, names of icon-only buttons, error texts, contrast, target size, motion and state not by colour alone were each checked for every form"
-  - rule: "spec-ui-standards sections 5 to 11; adr-responsive-behaviour-mechanism; docstd-screens-model; spec-translation sections 3, 5 and 9"
-    read: "one filled button for each screen, text styles, widths, wrap_on, empty state, phrase keys, room for longer languages and the nine parts of a screen requirement were held against each form; a broken rule is a high finding"
-  - rule: "f-010 scope; f-010 specification 1, 2 and 7; adr-ui-customization-approach, Decision; tickets 01 and 08"
-    read: "each scope rule that a screen can show was compared with the screens: palettes, preview, cancel, who may change, tone; what the scope asks and no screen gives is a finding"
-  - rule: "architecture reference section 9; spec-anvil-spec-table 1.4; spec-ui-standards 7 item 5 and 12 item 2; requirement-index"
-    read: "the disagreement on the drawer or rail, on the list of links, and on what BlankLayout frames is in the review, with both sides and a proposed correction"
-  - rule: "c23-config, Outputs: the findings on DESIGN.md"
-    read: "DESIGN.md has its own section, held against UI Standards, f-010 scope and the usage guide, and it says so where nothing was found"
-  - rule: "f-001 scope rules 3, 9 to 12, 14 to 19, 21 and 24; f-001 specification 1 and 2; access matrix; tickets 05 and 06"
-    read: "for each action of the five forms the roles agree with the scope, the specification and the matrix, or a finding says where they do not: the Owner's second factor, a Manager's limits, own role, the last Owner, ending sessions, the fresh sign-in, the sign-in email"
-  - rule: "sec-authentication-session, Implementation Guidance; architecture reference section 10; user-flows UF-01, UF-03, UF-04, UF-24; the four flow diagrams"
-    read: "each flow can be completed from its first to its last screen, also after an error, an expired link, a lost second factor and an idle end; no message shows whether an address has an account; a flow that cannot be completed is a high finding"
-  - rule: "f-006 scope rules 1 to 5, 12 and 13; f-006 specification 1.1 and 2; ticket 02"
-    read: "the language of screens before and after sign-in, the change of language and the room for German were checked on the forms that carry them"
-  - rule: "spec-skill-context-pack; spec-artifact-handover section 2; spec-execution-discipline, Execution Sequence 1a"
-    read: "nothing in the review proposes what the pack forbids; where the skill differed from a document, the document was followed and one line says so"
-  - rule: "adr-document-frontmatter-and-identity, Decision and The Links section; spec-artifact-handover section 4; spec-execution-discipline, Long Steps and Resuming"
-    read: "the file has its name, title and place; doc-id was not written by hand; it carries no Links section, being a step output; it shows f-010, f-006 and f-001 finished; the notes for the next session say the same"
-  - rule: "c23-config, Severity; check-screens.py"
-    read: "each LOOK point of check-screens.py for the three features is answered in the form it concerns, by a finding or by the document that shows it is no fault"
+skills: []

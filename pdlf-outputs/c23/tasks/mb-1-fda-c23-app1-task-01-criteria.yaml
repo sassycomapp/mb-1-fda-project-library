@@ -1,0 +1,234 @@
+# Acceptance criteria of Step 23, task 1, for mb-1-fda, run app1. Stated by the QC.
+# Intent: Step 26 can correct, and David can then approve, the frame of every screen, the help and tooltip
+# controls, the sign-in and user screens and DESIGN.md from this review alone, so that each person can sign in,
+# get help and find the way back, as far as the person's role allows.
+project: mb-1-fda
+run: app1
+step: 23
+task: 1
+criteria:
+  - must: >-
+      From the review alone, every correction it proposes for the 13 forms and DESIGN.md can be made without
+      guessing: each names the form, the element and the one change (component, property, phrase key, role or
+      wording), and no correction contradicts another or breaks a governing rule.
+    sources:
+      - 3
+      - 4
+      - "/mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-explainer.md > Why it works this way"
+    read: >-
+      The findings of each form applied on paper to its screen requirement: each can be applied in one way only,
+      and the corrected screens still let UF-01 be followed from the emailed link to the first screen.
+
+  - must: >-
+      Each of the 13 forms of f-010, f-006 and f-001 has its review entry, and the entry lists every element of
+      the form's element table with the chosen component and either the better one or "none better".
+    sources: [1, 3, 4]
+    read: The review entries beside the requirement index and each form's element table; no form and no element is left out.
+
+  - must: >-
+      Theme usage is judged rightly: every element that a better-fitting theme component would serve has a high
+      finding that names the component and says why it fits better. No proposed correction uses a component,
+      property or value that the theme documentation does not hold, a banned or unapproved component, or a custom
+      component that the register does not name.
+    sources:
+      - 4
+      - 10
+      - 24
+      - 25
+      - 35
+      - "/mnt/c/dev/dev-mb-1-fda/mb-1-fda-app1/tests/ts-config.yaml"
+      - "/mnt/c/dev/dev-m3-custom-theme/m3-custom-theme-project-library/docs/base-inventory.md > m3-custom-theme: component inventory"
+    read: >-
+      The component choices taken again from base-inventory, the usage guide, the component's own file and
+      approved_components, looking for a better component that the review missed.
+
+  - must: >-
+      Each form is held against the nine parts of a screen requirement: every property is in the theme's
+      documentation, every data element has a table and column of the application schema, every visible text and
+      tooltip has a phrase key with English text, every role has a scope and every process has its help video.
+      Each lack is a finding.
+    sources:
+      - 12
+      - 13
+      - "/mnt/c/dev/project-library-global/test-suite/ts-catalogue.md > DC — Documents and designs"
+    read: The 13 screen requirements, part by part, beside application-schema and the theme documentation; each lack found has its finding.
+
+  - must: >-
+      The screen requirements of f-010, f-006 and f-001 pass the screen rules, and every point the program raises
+      is answered from the documents.
+    sources: [3, 12, 13]
+    run: "check-screens.py mb-1-fda app1 --feature 010 --feature 006 --feature 001"
+
+  - must: >-
+      The task changed no screen requirement, not DESIGN.md and no other governing document; it wrote no
+      TODOS.md, picture or GBrain page; and no issue of the seven passes was put to David.
+    sources: [2, 3]
+    read: Git status and log of project-library-global and the project library since the task began, and the task's record.
+
+  - must: >-
+      Each of f-010, f-006 and f-001 has a rating for each of the seven passes of the design review skill, and
+      every gap behind a rating stands as a finding.
+    sources: [1, 2, 3]
+    read: The ratings of the three features; what each rating below full marks names is found among the findings.
+
+  - must: >-
+      Every finding has its requirement, element, what is wrong, the rule by document and section, the proposed
+      correction, a severity by the severity table, and whether the correction changes what the screen does or who
+      may use it. The cited rule says what the finding says it says, findings of one kind have one severity, and a
+      severity the table does not settle has been put to David.
+    sources: [1, 3, 4]
+    read: Each finding, with its cited rule opened.
+
+  - must: >-
+      The disagreements on navigation and frames are findings with both sides and a proposed correction: drawer
+      or rail for the team layout, the list of navigation links and which role sees each, and what BlankLayout
+      frames when the server-served pages sit on no layout.
+    sources: [11, 19, 22, 45]
+    read: The findings of f-010 beside the architecture reference section 9, the layout selection table, UI Standards 12 item 2 and AdminLayout and BlankLayout.
+
+  - must: >-
+      Each form was held against the layout, width and responsive rules: layouts built on a theme layout, every
+      page on the right layout (sign-in on blank, errors on error), one width role for its screen type, wrap_on
+      and no breakpoints. Each broken rule is a high finding.
+    sources: [11, 18, 19, 26]
+    read: Module path, screen type, width, layout and wrap_on of each of the 13 forms.
+
+  - must: >-
+      Each form was held against the other UI rules: form package and module path, component name prefixes, one
+      filled button, outlined secondary buttons, text styles, outlined inputs, hidden password, component error
+      state with its message, writeback, an empty state of four components where data is shown, and no sample
+      data. Each broken rule is a high finding.
+    sources:
+      - 11
+      - 20
+      - "/mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 4. Form Files"
+      - "/mnt/c/dev/project-library-global/specifications-global/spec-nomenclature.md > 1.6 Anvil application code"
+    read: The elements, actions and empty state of each of the 13 forms against these rules.
+
+  - must: >-
+      The always-available controls were checked on every layout for every role: Help videos on every page and on
+      each server-served page, the tooltips switch for every signed-in user on the admin and customer layouts, the
+      Dashboard link for team members only with a Return button, a tooltip on every actionable component, the
+      Watch offer and the switch to all videos. Each gap is a finding.
+    sources: [11, 32, 33, 35, 44]
+    read: The four layouts, TooltipSwitch, HelpMenu and VideoPlayer beside UI Standards 12, role by role, and UF-24.
+
+  - must: >-
+      Every one of the 13 forms has a recorded accessibility result for keyboard order and visible focus, focus
+      held in a dialog and Escape, names of icon-only buttons, error texts that say what to fix, state not shown
+      by colour alone, contrast in light and dark, target size and reduced motion, and the player's subtitles.
+      Each failure is a finding.
+    sources: [11, 23, 24, 30]
+    read: The accessibility result of each review entry beside the form's elements.
+
+  - must: >-
+      Every rule of f-010 that a screen can show was compared with the screens: the eight palettes, what the
+      selector shows and the business each suits, preview, save and cancel, Owner and Manager only, applying
+      palette and system mode at the start of every layout, no mode setting, status colour with its word and no
+      own styling. What the rules ask and no screen gives is a finding.
+    sources:
+      - 27
+      - 28
+      - 29
+      - 30
+      - 31
+      - "/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/01-f-010-layouts-and-palettes.md > Description"
+      - "/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/08-f-010-palette-selector.md > Description"
+    read: ThemeTab and the four layouts beside f-010 scope rules 1 to 9, the specification and tickets 01 and 08.
+
+  - must: >-
+      Languages were checked on the forms that carry them: the language before and after sign-in, changing it in
+      one's own account to an offered language only, phrase keys and translate_form, room for German, the
+      application's own sign-in, set-password and second-factor screens, a message for every f-001 error code,
+      and the calm, plain tone. Each gap is a finding.
+    sources:
+      - 14
+      - 15
+      - 16
+      - 17
+      - 29
+      - 32
+      - 33
+      - 34
+      - 38
+      - "/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/02-f-006-4-language-and-phrases.md > Description"
+    read: Text tables and actions of LoginForm, SetPasswordForm, AccountForm and the f-006 components, and each error code of f-001 specification section 2 beside the screens' texts.
+
+  - must: >-
+      The help menu and player give what f-006 asks: the current page's processes and a switch to all, a pop-up
+      over the page, the video of the user's language with the English fallback and subtitles, no cookies, and the
+      parts the custom component register allows. Each gap is a finding.
+    sources: [17, 32, 33, 35]
+    read: HelpMenu and VideoPlayer beside f-006 scope rules 8 to 11 and 14, specification 1.4 and the register.
+
+  - must: >-
+      For every action of the five f-001 forms, ThemeTab and TooltipSwitch, the roles agree with f-001 scope and
+      specification, the access matrix and its writable fields, including the Owner's FIDO2 rule, the fresh second
+      factor, a Manager's limits, own role, the last Owner, ending sessions and the Owner-only audit trail. A
+      forbidden role does not see the form. Each disagreement or missing behaviour is a finding.
+    sources: [11, 36, 37, 40, 41, 42]
+    read: Actions and access part of each of these forms beside f-001 scope rules 3 and 9 to 24, specification sections 1 and 2 and the matrix.
+
+  - must: >-
+      UF-01, UF-03, UF-04 and UF-24 can be completed from first to last screen, also after a wrong password, a
+      lock, an expired or used link, a lost second factor and an idle end, and include first password, email
+      confirmation, second-factor enrolment, password reset, the email-change confirm page and the start-up
+      routing. A step that no screen gives is a high finding.
+    sources:
+      - 22
+      - 36
+      - 37
+      - 43
+      - 44
+      - "/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/05-f-001-sign-in-and-second-factor.md > Description"
+      - "/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-tickets/app1/06-f-001-users-account-and-audit.md > Description"
+    read: Each flow walked screen by screen, as each role that takes part, with the flow diagrams of Step 19.
+
+  - must: >-
+      No screen text or proposed correction tells a stranger whether an address has an account, trusts a sign-in
+      state or identity sent by the browser, or shows from the audit trail a password, code, key, card data,
+      prompt or AI text. Each breach found in the screens is a finding.
+    sources: [36, 37, 39]
+    read: The messages of LoginForm and SetPasswordForm, the columns of AuditForm and the corrections proposed for them.
+
+  - must: >-
+      The review proposes nothing that the context pack or the theme rules forbid, and where the skill's
+      recommendation differed from a document, the document is followed and the review says so in one line.
+    sources: [2, 9, 23, 31]
+    read: Every proposed correction.
+
+  - must: >-
+      DESIGN.md has its own findings section, held against UI Standards, the f-010 scope and specification and the
+      theme's usage guide, including palette, mode, menu style, status colours and tone; where nothing is wrong it
+      says so.
+    sources: [1, 23, 24, 27]
+    read: DESIGN.md line by line beside those documents, and the section in the review.
+
+  - must: >-
+      The table of features holds every feature of the requirement index with its forms (57 in all) and the two
+      server-served pages, marks f-010, f-006 and f-001 finished, and marks no feature of tasks 2 to 7 finished
+      before its task is closed.
+    sources: [5, 45]
+    read: The table beside the requirement index and the task rows of the ledger.
+
+  - must: >-
+      The design review stands in pdlf-outputs/c23 under its set name, with its filename as title, no hand-written
+      doc-id, no Links section, and no work left open in its text.
+    sources:
+      - 6
+      - 7
+      - 8
+      - "/mnt/c/dev/project-library-global/adr-global/adr-document-frontmatter-and-identity.md > The Links section"
+    read: The file's name, place, front matter, last section and any wording that defers work.
+
+  - must: >-
+      The entry record is complete and Step 22 is complete for app1 (PR-01), the write to ~/.gstack was proved,
+      and the input notices of Step 22 are kept for this step's receipt.
+    sources:
+      - 4
+      - "/mnt/c/pdlf/pdlf-library/specifications-local/spec-pdlf-process-tests.md > The PR tests"
+      - "/mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-reference.md > 1. Start"
+    read: The ledger rows of Steps 22 and 23, the Step 23 notes and the Step 22 receipt.
+no_rule:
+  - passage: 21
+    why: It rules how server and data code reaches Data Tables; this task writes no code and judges no code.

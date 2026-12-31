@@ -1,0 +1,58 @@
+findings:
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-001 Findings, f-001-3
+    rule: >-
+      /mnt/c/dev/project-library-global/shared-features/shared-f-001/scope.md > rules 10, 12 and 17; /mnt/c/dev/project-library-global/shared-features/shared-f-001/specification.md > 1.4 Signing in, item 1
+    correction: >-
+      Now: request_password_reset sends a set-password link to any account, and the finding does not say what the second step of SetPasswordForm does for an account that already has a second factor, whether set_password through this link gives a sign-in time, or what a deactivated account receives. Nothing in the correction stops whoever holds the mailbox from setting a new password, enrolling a factor and being signed in without the existing factor. After: a reset of an account that has a second factor enrols none and gives no signed-in session without that factor, a deactivated account gets no link, and the finding names the screen behaviour and the f-001 specification and access matrix entries that change for it.
+    cause: >-
+      The subagent did not follow a rule it had.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-006 Findings, f-006-6
+    rule: >-
+      /mnt/c/dev/project-library-global/shared-features/shared-f-006/scope.md > Rules, rule 14; /mnt/c/dev/project-library-global/shared-features/shared-f-006/specification.md > 1.3, item 3
+    correction: >-
+      Now: "These elements, and no others" give Watch to one or two components of each process, so other components of the same process offer none, for example LoginForm btn_password, btn_verify and btn_forgot, SetPasswordForm btn_confirm_code, UsersForm btn_send_invite, mnu_role and mnu_status, AccountForm btn_password and btn_email, and the AuditForm filters. After: every actionable component whose process has a help video offers Watch, picked by names or by one rule that leaves no choice, with the video stated where a form has two.
+    cause: >-
+      The subagent did not follow a rule it had.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-001 Findings, f-001-23 and f-001-43 (the proposed texts), and the accessibility results of settings.UsersForm and settings.AccountForm (the existing texts)
+    rule: >-
+      /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 13. Accessibility, item 5 (every error message says what to fix)
+    correction: >-
+      Now: messages that say nothing to do are proposed by the review ("This link was already used.", "This link is not valid.", "You cannot give this role.", "You cannot change your own role or status.") or passed by it in the screen requirements (users.invite.in_use.error "This email already has an account.", account.email.taken.error "Another account uses this address.", users.last_owner.error "The business must keep one active Owner."). After: each proposed text says what the user does next, each of the three existing texts has a finding with its new English text, and the accessibility results record the outcome.
+    cause: >-
+      The subagent did not follow a rule it had. The first inspection did not raise it either.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > review entries settings.UsersForm and settings.AccountForm, Accessibility
+    rule: >-
+      /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 13. Accessibility, item 3 (a dialog holds keyboard focus until it closes, and Escape closes it)
+    correction: >-
+      Now: neither entry has a result for focus held in a dialog and Escape, though UsersForm has dlg_invite and dlg_confirm (and dlg_role by f-001-1) and AccountForm gains dlg_confirm by f-001-25. After: each of the two entries records that result, and a failure stands as a finding.
+    cause: >-
+      A check is missing: one that compares each form holding a Dialog with a focus and Escape result in that form's accessibility line. The subagent also did not follow the criterion it had.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-001 Findings, f-001-1 and f-001-46
+    rule: >-
+      /mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md > 14.1 Screen Requirement, item 4 (every user action, with the server function it calls and the result it gives)
+    correction: >-
+      Now: f-001-1 adds dlg_role, dd_new_role, btn_change_role and btn_role_cancel and states no action for them or for the changed mnu_role, and f-001-46 still names mnu_role as the action that asks for the fresh sign-in. After: f-001-1 states what each of these actions does and which one calls change_role, and f-001-46 names that same action.
+    cause: >-
+      The subagent did not follow a rule it had.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > f-001 Findings, f-001-9 and f-001-7
+    rule: >-
+      /mnt/c/dev/project-library-global/shared-features/shared-f-001/specification.md > 1.4 Signing in, item 5 (the Owner is shown how to remove the other factor); /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-reference.md > 2. The reviews, item 7
+    correction: >-
+      Now: f-001-9 shows its message and btn_add_passkey on LoginForm after the Owner's sign-in, while f-001-7 routes every successful sign-in away from LoginForm, so the two cannot both be applied. f-001-9 also names no handler and no way for the form to know the factor kind (sign_in answers with the landing page or the reason refused). After: the two findings agree where such an Owner is after signing in, and f-001-9 names how the form learns the case, the button's action, and the f-001 specification and access matrix entries that change for it.
+    cause: >-
+      The subagent did not follow a rule it had.
+  - place: >-
+      /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > Findings on DESIGN.md, D-3; f-010 Findings, f-010-17
+    rule: >-
+      /mnt/c/dev/dev-m3-custom-theme/m3-custom-theme-project-library/docs/usage-guide.md > 4. Motion (one setting chooses the motion scheme for the whole app); /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-reference.md > 2. The reviews, item 7
+    correction: >-
+      Now: D-3 records the motion scheme with "set at start-up" and puts the call in no screen requirement, unlike D-1, and f-010-17 states the ordered page load of the four layouts without the calls of D-1 or D-3. After: D-3 names where the screens set the scheme, and one stated page load order of the layouts holds every start-up call that D-1, D-3 and f-010-17 ask for.
+    cause: >-
+      The subagent did not follow a rule it had.
+answers: []
