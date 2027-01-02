@@ -1,6 +1,6 @@
 ---
 title: "Mybizz-FDA App 1: screen requirement index"
-updated: "2026-12-27"
+updated: "2027-01-02"
 doc-id: "mb-838b155d"
 type: project
 aliases: ["mb-838b155d"]
@@ -74,4 +74,4 @@ Every form the tickets name, in build order. A screens file is named by its path
 
 `Form1`, the starter screen; ticket 01 replaces it, with the starter layout `BaseLayout`.
 
-Server-served pages, which are not forms and have their screen requirements with their feature: the enquiry form page `/_/embed/form` (ticket 27, f-020) and the chat page `/_/embed/chat` (tickets 30 and 31, f-044).
+Server-served pages, which are not forms and have their screen requirements with their feature: the confirm page of a new sign-in email `/_/api/account/confirm-email` (ticket 06, f-001), the enquiry form page `/_/embed/form` (ticket 27, f-020) and the chat page `/_/embed/chat` (tickets 30 and 31, f-044).

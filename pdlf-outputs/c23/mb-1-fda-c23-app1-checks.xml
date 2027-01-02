@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="mb-1-fda Step 23 app1" tests="3" failures="0">
+  <testcase name="PR-01"><system-out>Ledger, read 2027-01-02: entry record (step 03, row 18) complete; step 22 (row 29) complete for run app1, completed 2026-12-27 16:58:35 UTC.</system-out></testcase>
+  <testcase name="DC-16"><system-out>Theme usage. All 24 features: each element was compared with the components of usage-guide.md sections 6 and 7, in the table of its form's entry. Every element of the 24 screens.md files was held against those tables by script, both ways, 2027-01-02: 920 elements, 0 differences. check-screens.py mb-1-fda app1, 2027-01-02: 60 forms tested, 0 faults.</system-out></testcase>
+  <testcase name="Review complete"><system-out>Every form and server-served page of the requirement index stands in the table Features and has its entry in the design review, the confirm page auth.ConfirmEmail among them. 283 findings: 235 high, 30 medium, 18 low; 270 change what a screen shows or does, or who may use it.</system-out></testcase>
+</testsuite>

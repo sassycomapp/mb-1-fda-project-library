@@ -1,0 +1,16 @@
+checks:
+  - fault: 1
+    test: DC-16
+    place: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > the element tables of the forms of f-010, f-006 and f-001
+    answer: 'The element names of shared-f-001, shared-f-010 and shared-f-006 screens.md section 2, read now, were held against the tables of the 13 forms: every element has its row with its comparison, and no row names an element the requirement no longer has. The f-001 section with its five tables stands in the design review itself'
+    result: met
+  - fault: 2
+    test: Review complete
+    place: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > auth.ConfirmEmail
+    answer: 'The entry lists txt_title, btn_confirm, txt_result and lnk_help, as the page requirement does, with the comparison, controls, accessibility, other checks, errors, screen check and access'
+    result: met
+  - fault: 3
+    rule: /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c23-config.md > Severity
+    place: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23/mb-1-fda-c23-app1-design-review.md > How to read it, and the findings tables
+    answer: 'All 48 findings rated Medium or Low were held against spec-ui-standards: none has a broken rule of it as its gap. The findings named under How to read it are rated High. Counted now: 283 findings, 235 High, 30 Medium, 18 Low, 270 marked Yes, as the receipt and checks.xml say'
+    result: met

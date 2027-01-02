@@ -1,7 +1,7 @@
 ---
 title: "DESIGN"
 doc-id: "mb-cd5602e7"
-updated: "2026-12-27"
+updated: "2027-01-02"
 type: project
 aliases: ["mb-cd5602e7"]
 ---
@@ -32,6 +32,7 @@ Nothing waits unnoticed: what needs the team is on the first screen, one click f
 | Starting mode | `system`: light or dark as the device is set |
 | User choice | The Owner or a Manager chooses the palette for the whole business; no user chooses a mode |
 | Menu style | `standard` |
+| Motion scheme | `standard` |
 | Logo and imagery | The business's own logo, uploaded to its business profile (f-004). The application holds no imagery file of its own |
 | Tone of text | As below |
 
@@ -45,4 +46,4 @@ This is the tone of the English phrase texts, on the screens shared by every Myb
 
 ## Status colours
 
-The success and pending colours are an added signal only. The status word is always written beside them, and the word and every control take the theme's text and control colour roles.
+The success and pending colours are an added signal only. The status word and an icon are always written beside them, and the word and every control take the theme's text and control colour roles.

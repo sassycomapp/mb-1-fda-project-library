@@ -39,17 +39,53 @@ server_functions:
     step_up: false
     changes: user_id
     returns: "\u2014"
+  let_back_in:
+    module: server_code/server_auth/users.py
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: true
+    changes: user_id
+    returns: "\u2014"
+  replace_second_factor:
+    module: server_code/server_auth/users.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
+    step_up: false
+    changes: token, password, the new factor
+    returns: "\u2014"
+  add_second_device:
+    module: server_code/server_auth/users.py
+    scope: {Owner: own, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: true
+    changes: the new device
+    returns: owner_factor_needed
+  replace_other_device:
+    module: server_code/server_auth/users.py
+    scope: {Owner: own, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    step_up: true
+    changes: the new device
+    returns: "\u2014"
+  request_factor_reset:
+    module: server_code/server_auth/users.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
+    step_up: false
+    changes: email
+    returns: "\u2014"
+  request_password_reset:
+    module: server_code/server_auth/users.py
+    scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
+    step_up: false
+    changes: email
+    returns: "\u2014"
   set_password:
     module: server_code/server_auth/users.py
     scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
     step_up: false
     changes: new_password; old_password when changing
-    returns: "\u2014"
+    returns: second_factor_needed
   get_my_account:
     module: server_code/server_auth/users.py
     scope: {Owner: own, Manager: own, Admin: own, Staff: own, Customer: none, SignedOut: none}
     step_up: false
-    returns: [full_name, phone, language, tooltips_on, preferences, role, is_practitioner, photo, specialisations, meeting_link]
+    returns: [full_name, phone, language, tooltips_on, preferences, role, email, pending_email, owner_factor_needed, setup_complete, is_practitioner, photo, specialisations, meeting_link]
     changes: "\u2014"
   update_my_account:
     module: server_code/server_auth/users.py
@@ -73,8 +109,8 @@ server_functions:
     module: server_code/server_auth/users.py
     scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
     step_up: false
-    returns: [at, user, action, object]
-    changes: 'filters: dates, user, action, object'
+    returns: [at, user, action, object, object_name, changes]
+    changes: 'filters: dates, user, action, object; before; 50 rows at a time'
   vault_status:
     module: server_code/server_vault/vault.py
     scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
@@ -140,7 +176,7 @@ server_functions:
     scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
     step_up: false
     changes: "\u2014"
-    returns: Steps of the product with states, the current step
+    returns: Steps of the product with states, the saved values of the steps whose fields show in the wizard, the current step, onboarding_status
   complete_step:
     module: server_code/server_onboarding/wizard.py
     scope: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
@@ -619,8 +655,8 @@ server_functions:
     module: server_code/server_policies/policies.py
     scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
     step_up: false
-    returns: [kind, title]
-    changes: Slug
+    returns: [kind, title, slug]
+    changes: "\u2014"
   get_policy_page:
     module: server_code/server_policies/policies.py
     scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
@@ -715,7 +751,7 @@ server_functions:
     module: server_code/server_bookings/service.py
     scope: {Owner: all, Manager: all, Admin: own, Staff: own, Customer: none, SignedOut: none}
     step_up: false
-    changes: Fields
+    changes: exception fields; remove takes the date away
     returns: Row
   save_intake_form:
     module: server_code/server_bookings/service.py
@@ -896,7 +932,7 @@ server_functions:
     scope: {Owner: all, Manager: all, Admin: all, Staff: own, Customer: none, SignedOut: none}
     step_up: false
     changes: Contact or thread
-    returns: Messages
+    returns: Messages; for a website chat also the session's id, origin, language and whether it is open
   release_spam:
     module: server_code/server_pipeline/inbox.py
     scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
@@ -1340,7 +1376,7 @@ server_functions:
     scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
     step_up: false
     changes: "\u2014"
-    returns: "The landing page, or the reason refused"
+    returns: "The landing page with owner_factor_needed and setup_complete, or the reason refused; mfa_required names the kinds of factor"
   list_team_members:
     module: server_code/server_auth/users.py
     scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
@@ -1352,7 +1388,7 @@ server_functions:
     scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
     step_up: false
     changes: "\u2014"
-    returns: [business_name, logo, business_logo, contact_email, phone, address]
+    returns: [business_name, logo, business_logo, contact_email, phone, address, app_language]
   list_services:
     module: server_code/server_bookings/service.py
     scope: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}

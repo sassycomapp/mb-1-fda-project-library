@@ -1,6 +1,6 @@
 ---
 title: "Mybizz-FDA App 1: Test Plan"
-updated: "2026-12-28"
+updated: "2027-01-02"
 doc-id: "mb-85b982b1"
 type: project
 aliases: ["mb-85b982b1"]
@@ -66,15 +66,15 @@ Customer halves of AT-09 and AT-25 do not apply.
 | f-001-AT-10 | A user who has not confirmed the email | Tries to sign in | Refused until the email is confirmed |
 | f-001-AT-11 | A set-password form | Tries 7 characters, a 64-character password, a breached password and one holding the business name | Only the 64-character password is accepted |
 | f-001-AT-12 | One user of each role with no second factor | Signs in | Refused for every role; succeeds once a second factor is enrolled |
-| f-001-AT-13 | An Owner with an authenticator app as well as FIDO2 | Calls an Owner-only function | Refused until only FIDO2 remains |
-| f-001-AT-14 | A user who lost the second factor | Requests a reset; uses the link after 11 minutes, then a fresh link with the password | The late link is refused; the fresh one works; `mfa_reset` is in the audit trail |
+| f-001-AT-13 | An Owner with an authenticator app as well as two FIDO2 devices | Calls an Owner-only function | Refused until only FIDO2 remains |
+| f-001-AT-14 | A Staff member who lost the second factor | An Owner lets the member back in; the member uses the link after 11 minutes, then a fresh link with a wrong password, then with the right password and a new factor, then the same link again | Only the third try works; the old factor no longer signs in, the new one does; every earlier session has ended; `let_back_in` and `mfa_reset` are in the audit trail with who acted |
 | f-001-AT-15 | A user's email address | Five wrong passwords within 15 minutes, then the right one | The sixth attempt is refused for 15 minutes with the wrong-password message; the user is emailed; `login_locked` is written |
 | f-001-AT-16 | A signed-in user on a form | 31 minutes pass with the clock advanced; the user acts | The user must sign in again and returns to the same form; the browser holds no remembered sign-in |
 | f-001-AT-17 | A user signed in 6 minutes ago | Starts an action of rule 15 | Refused until the user signs in again; then accepted |
 | f-001-AT-18 | A Manager | Invites an Admin, then tries to invite a Manager, change own role and change an Admin's role without a fresh second factor | Only the Admin invitation succeeds |
 | f-001-AT-19 | An active Staff member signed in | The Owner deactivates the account | The next call of that session is refused; sign-in is refused; the user's records and audit rows remain |
 | f-001-AT-20 | A Manager signed in on two devices | The Owner ends the Manager's sessions | Both sessions are refused at their next call; the Manager can sign in again |
-| f-001-AT-21 | An Owner and a Manager | The Owner makes the Manager an Owner with a fresh second factor; the new Owner calls an Owner-only function before and after enrolling FIDO2; the new Owner then removes the first Owner's role | Two Owners exist; Owner-only functions are refused until FIDO2 is enrolled; every Owner is emailed; Mgmt receives each change of Owners; after the removal one Owner remains |
+| f-001-AT-21 | An Owner and a Manager | The Owner makes the Manager an Owner with a fresh second factor; the new Owner calls an Owner-only function before and after registering two FIDO2 devices; the new Owner then removes the first Owner's role | Two Owners exist; Owner-only functions are refused until both are registered; every Owner is emailed; Mgmt receives each change of Owners; after the removal one Owner remains |
 | f-001-AT-22 | A role change, a deactivation and a Vault access | The audit trail is read | Each has one row with actor, role, action, object, before and after, UTC time and IP address |
 | f-001-AT-23 | Audit rows and a signed-in Owner | Searches rows for secrets; tries to change or delete a row through any function | No password, code, key, card data, prompt or AI text is found; no function changes or deletes a row |
 | f-001-AT-24 | Audit rows aged 31 days in a client instance | The nightly history task runs | The rows are in the client's R2 bucket and no longer in `activity_log` |
@@ -82,6 +82,13 @@ Customer halves of AT-09 and AT-25 do not apply.
 | f-001-AT-26 | A Staff user signed in 10 minutes ago, with a second session open | Changes the sign-in email: first without, then with a fresh second factor; opens the link from the new address and confirms | The first attempt is refused as `fresh_second_factor_needed`; after confirming, sign-in uses the new address, the old address receives a notice, the other session ends and an audit row is written |
 | f-001-AT-27 | A Manager | Looks for a way to change a Staff user's sign-in email | There is none; `request_email_change` changes only the caller's own account |
 | f-001-AT-28 | A visitor holding an account's password and second factor | Signs in by calling the Users service directly from the browser, not through `sign_in`, then calls a server function that needs sign-in | Refused; the same call succeeds after signing in through `sign_in` |
+| f-001-AT-29 | A new Owner with one FIDO2 device | Calls an Owner-only function, registers a second device, calls it again | Refused, then accepted |
+| f-001-AT-30 | An Owner with two devices, one of them lost | Signs in with the other, replaces the lost one, then tries the lost one | The new device signs in; the lost one is refused; two devices stand on the account; `mfa_reset` is in the audit trail |
+| f-001-AT-31 | One user of each role | Each tries to let back in a user of every role, and the own account; an Owner and a Manager also without a fresh second factor | An Owner succeeds for every other team member and a Manager for Admin and Staff, each only with a fresh second factor; all else is refused and sends nothing |
+| f-001-AT-32 | A thief who reads a team member's mailbox | Resets the password by email, asks for a second-factor reset, and calls Anvil's own `send_mfa_reset_email` from the browser | No link for the second factor is sent; the thief is not signed in |
+| f-001-AT-33 | A Customer who lost the second factor, and an address with no account | Each asks for a reset; the Customer uses the link with the password | Both see the same message; only the Customer gets a link, and registers a new factor with it |
+| f-001-AT-34 | An active account with a second factor, an invited, a deactivated and an unknown address | Each asks for a new password; the active user opens the link and sets one | All see the same message; only the active and invited addresses get a link; the active user is not signed in until the new password and the second factor are given |
+| f-001-AT-35 | An Owner with one FIDO2 device and a session older than 5 minutes | Calls `add_second_device`, then signs in again and calls it | Refused with `fresh_second_factor_needed` and no device is added, then accepted |
 
 ### f-002
 
@@ -540,6 +547,7 @@ No rooms, payment or portal clauses.
 | f-031-AT-38 | A connected team member with a private event in the main calendar | Inspect the granted scopes and the requests to Google | Only `calendar.freebusy` and `calendar.app.created`; no details of the private event are read |
 | f-031-AT-39 | A Manager, and a Staff member who takes no bookings | The Manager marks the Staff member as taking bookings | The booking page offers them by name, with no photo or specialisations until they add them; the same call by an Admin or Staff is refused `not_allowed` |
 | f-031-AT-40 | A practitioner signed in | Saves their own photo, specialisations and video link, then tries the same for a colleague | Their own are saved and show on the booking page; the colleague's are refused `not_allowed` for every role |
+| f-031-AT-41 | A practitioner with two sets of hours on one day, 09:00–13:00 and 14:00–17:00, and a 60-minute service without buffer | Ask free times for that day; then save two sets that overlap | 12:00 is the last time before the break and 14:00 the first after it; the overlapping sets are refused `invalid` and the saved hours stay |
 
 ### f-043
 

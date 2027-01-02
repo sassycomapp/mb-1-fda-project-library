@@ -1,6 +1,6 @@
 ---
 title: "devlog"
-updated: "2026-12-29"
+updated: "2027-01-02"
 doc-id: "mb-c4a0a7d0"
 type: record
 aliases: ["mb-c4a0a7d0"]
@@ -12,11 +12,11 @@ Where this project stands in PDLF. It is made from the PDLF ledger every time a 
 
 ## Run `app1` — New application with context
 
-**Mybizz-FDA: 2 of 15 planned stops passed**
+**Mybizz-FDA: 3 of 15 planned stops passed**
 
-**Now:** Step 23, Design review.
+**Now:** Between two steps. Step 31, Scaffold plan, is next.
 
-**Next stop:** after Step 26: David approves the screens.
+**Next stop:** after Step 34: David approves the structure of the app.
 
 **Waiting for David:** nothing.
 
@@ -42,7 +42,7 @@ Steps 47 and 48 run in App 3's own run, and Step 49 in Mgmt's.
 | 15 | Engineering review | Run Completed | Build Complete (without open issues) |
 | 16 | Domain modeling (Gate) | Run Completed | Build Complete (without open issues) |
 | 🛑 | **STOP 1: David approves the data design** | **Passed** |  |
-|  | **Phase C — Design and Plan** | **WIP** |  |
+|  | **Phase C — Design and Plan** | **Finished** |  |
 | 17 | Create Anvil Data Tables | Run Completed | Build Complete (without open issues) |
 | 18 | Pull to local | Run Completed | Build Complete (without open issues) |
 | 19 | Tickets | Run Completed | Build Complete (without open issues) |
@@ -50,25 +50,17 @@ Steps 47 and 48 run in App 3's own run, and Step 49 in Mgmt's.
 | 21 | Concept check (Gate) | Run Completed | Build Complete (without open issues) |
 | 🛑 | **STOP 2: David approves the concept** | **Passed** |  |
 | 22 | Screen requirements | Run Completed | Build Complete (without open issues) |
-| 23 | Design review | WIP |  |
-| 26 | Screens approved (Gate) | Not started |  |
-| 🛑 | **STOP 3: David approves the screens** | **Next stop** |  |
+| 23 | Design review | Run Completed | Build Complete (without open issues) |
+| 26 | Screens approved (Gate) | Run Completed | Build Complete (without open issues) |
+| 🛑 | **STOP 3: David approves the screens** | **Passed** |  |
 |  | **Phase D — Scaffold and Assemble** | **Not started** |  |
 | 31 | Scaffold plan | Not started |  |
 | 32 | Create the scaffold | Not started |  |
 | 33 | Pull to local | Not started |  |
 | 34 | Architecture audit (Gate) | Not started |  |
-| 🛑 | **STOP 4: David approves the structure of the app** | **Not reached** |  |
+| 🛑 | **STOP 4: David approves the structure of the app** | **Next stop** |  |
 |  | **Phase E — Build and Verify** | **Not started** |  |
-| 35 | Build | Not started |  |
-| 35A | Testing | Not started |  |
-| 40 | Architecture scan | Not started |  |
-| 40B | Improvements | Not started |  |
-| 36 | Design review | Not started |  |
-| 37 | Code review | Not started |  |
-| 38 | Quality testing | Not started |  |
-| 38A | Package check | Not started |  |
-| 39 | Triage (Gate) | Not started |  |
+| 35 | Build Tickets (Gate) | Not started |  |
 |  | Tickets 01 to 06: Sign in with a second factor, invite a team member, change language, use tooltips and help videos, read the audit trail | Not started |  |
 | 🛑 | **STOP 5: David tries the finished features and approves the group** | **Not reached** |  |
 |  | Tickets 07 to 11: Fill in the business profile, change the colours, store a key in the Vault. The management link and storage have no screen | Not started |  |

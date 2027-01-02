@@ -4,7 +4,7 @@ status: open
 labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-50218793"
-updated: "2026-12-28"
+updated: "2027-01-02"
 type: ticket
 tags: ["access and roles", "security"]
 aliases: ["mb-50218793"]
@@ -16,13 +16,13 @@ Sign-in with email and password, the required second factor, set-password from a
 
 - **Feature:** f-001; folder `shared-features\shared-f-001\`
 - **Forms:** auth.LoginForm, auth.SetPasswordForm. Where `access-matrix.yaml` `forms` names a form differently, its key takes this name
-- **Server functions:** set_password, get_my_account, register_personal_data, register_summary, register_alert, raise_item, register_event, fire_event, reset_followup, is_restricted, is_live (server only, seams), sign_in
+- **Server functions:** set_password, request_password_reset, add_second_device, replace_second_factor, request_factor_reset, get_my_account, register_personal_data, register_summary, register_alert, raise_item, register_event, fire_event, reset_followup, is_restricted, is_live (server only, seams), sign_in
 - **Tables:** users, rate_limits, activity_log
 - **Depends on:** 01, 02
 
 ### Acceptance tests
 
-f-001-AT-07, f-001-AT-09, f-001-AT-10, f-001-AT-11, f-001-AT-12, f-001-AT-13, f-001-AT-14, f-001-AT-16, f-001-AT-26, f-001-AT-28, f-009-AT-01, f-009-AT-02, f-009-AT-03, f-009-AT-04, f-009-AT-06
+f-001-AT-07, f-001-AT-09, f-001-AT-10, f-001-AT-11, f-001-AT-12, f-001-AT-13, f-001-AT-16, f-001-AT-26, f-001-AT-28, f-001-AT-29, f-001-AT-32, f-001-AT-33, f-001-AT-34, f-001-AT-35, f-009-AT-01, f-009-AT-02, f-009-AT-03, f-009-AT-04, f-009-AT-06
 
 Plus the catalogue tests of the test plan that apply to the paths touched: ST-01 to ST-15, LG-01 to LG-07, SC-01 to SC-07, SC-09, SC-12, SC-13 and BR-01 to BR-07.
 
@@ -35,7 +35,7 @@ Plus the catalogue tests of the test plan that apply to the paths touched: ST-01
 
 ### From the plan
 
-Common. Security decisions: sign-in (no self-signup, 8 to 64 characters, breach and context words refused, 15-minute lock), second factor, sessions (30 minutes, never remembered), limits (10 a minute signed out, 100 signed in), security events audited and kept 2 years. `rate_limits` holds addresses: cleared hourly. Server packages `pyotp` confirmed here.
+Common. Security decisions: sign-in (no self-signup, 8 to 64 characters, breach and context words refused, 15-minute lock), second factor, sessions (30 minutes, never remembered), limits (10 a minute signed out, 100 signed in), security events audited and kept 2 years. `rate_limits` holds addresses: cleared hourly. Server packages `pyotp` confirmed here. An Owner registers two FIDO2 devices; a password reset never passes by the second factor; Anvil's own second-factor reset by email is switched off in the app (`allow_mfa_email_reset`). Before the server code: the proof of f-001 specification 1.10 item 5, and `tests\conftest.py` of the app brought level with the test suite's template.
 
 ## Links
 

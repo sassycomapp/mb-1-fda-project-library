@@ -1,0 +1,104 @@
+
+LOOK  a choice has no action of its own: 14
+   shared-f-003 onboarding.WizardForm: rg_mode (RadioGroupPanel)
+   shared-f-003 onboarding.WizardForm: sw_legal (Switch)
+   shared-f-007 help.HelpForm: rg_type (RadioGroupPanel)
+   shared-f-007 help.HelpForm: fu_screenshot (FileLoader)
+   shared-f-031 services.ServicesForm: sw_active (Switch)
+   shared-f-031 bookings.AvailabilityForm: sw_day (Switch)
+   shared-f-031 bookings.AvailabilityForm: sw_available (Switch)
+   shared-f-031 settings.BookingTab: sw_day (Switch)
+   shared-f-031 settings.BookingTab: sw_available (Switch)
+   shared-f-031 bookings.BookingForm: rg_by (RadioGroupPanel)
+   shared-f-044 settings.WebchatTab: sw_enabled (Switch)
+   shared-f-044 settings.WebchatTab: rg_position (RadioGroupPanel)
+   shared-f-045 settings.VoiceTab: sw_voice (Switch)
+   shared-f-049 settings.ApprovalTab: rg_mode (RadioGroupPanel)
+
+LOOK  a role on the screen may not use its function: 23
+   shared-f-001 auth.LoginForm: get_my_account: Customer, SignedOut
+   shared-f-001 auth.LoginForm: add_second_device: Manager, Admin, Staff, Customer, SignedOut
+   shared-f-001 auth.SetPasswordForm: get_my_account: Customer, SignedOut
+   shared-f-001 settings.UsersForm: end_user_sessions: Manager
+   shared-f-001 settings.AccountForm: replace_other_device: Manager, Admin, Staff
+   shared-f-005 dashboard.DashboardForm: get_alerts: Admin, Staff
+   shared-f-005 dashboard.DashboardForm: act_on_alert: Admin, Staff
+   shared-f-005 dashboard.DashboardForm: dismiss_alert: Admin, Staff
+   shared-f-010 layouts.AdminLayout: get_wizard: Manager, Admin, Staff
+   shared-f-010 layouts.BlankLayout: get_my_account: Customer, SignedOut
+   shared-f-010 layouts.ErrorLayout: get_my_account: Customer, SignedOut
+   shared-f-013 billing.SuspendedForm: get_portal_link: Manager, Admin, Staff, Customer, SignedOut
+   shared-f-016 crm.ContactListForm: export_contacts: Admin
+   shared-f-016 crm.ContactForm: save_contact: Staff
+   shared-f-016 crm.ContactForm: set_do_not_contact: Staff
+   shared-f-016 crm.ContactForm: delete_contact: Manager, Admin, Staff
+   shared-f-018 settings.EmailTab: request_domain_records: Manager
+   shared-f-018 settings.EmailTab: check_domain_records: Manager
+   shared-f-043 knowledge.KnowledgeForm: approve_faq: Admin, Staff
+   shared-f-043 knowledge.KnowledgeForm: approve_saved_reply: Admin, Staff
+   shared-f-043 knowledge.KnowledgeForm: archive_faq: Admin, Staff
+   shared-f-043 knowledge.KnowledgeForm: archive_saved_reply: Admin, Staff
+   shared-f-043 knowledge.KnowledgeForm: preview_knowledge: Admin, Staff
+
+LOOK  more than one filled button: 22
+   shared-f-001 auth.LoginForm: btn_signin, btn_verify, btn_add_passkey
+   shared-f-001 auth.SetPasswordForm: btn_save_password, btn_confirm_code
+   shared-f-001 settings.UsersForm: btn_invite, btn_send_invite, btn_change_role, btn_do
+   shared-f-001 settings.AccountForm: btn_save, btn_do
+   shared-f-002 settings.VaultForm: btn_confirm_enrol, btn_open, btn_save, btn_do
+   shared-f-003 onboarding.WizardForm: btn_next, btn_home
+   shared-f-009 privacy.DataRequestsForm: btn_add, btn_save, btn_do, btn_extend_save
+   shared-f-010 settings.ThemeTab: btn_sample_filled, btn_save
+   shared-f-016 crm.ContactForm: btn_save, btn_do
+   shared-f-016 crm.MergeForm: btn_merge, btn_do
+   shared-f-018 settings.EmailTab: btn_save, btn_do
+   shared-f-022 settings.AiTab: btn_save, btn_vault_open
+   shared-f-026 policies.PolicyListForm: btn_add, btn_create, btn_do
+   shared-f-026 policies.PolicyEditorForm: btn_publish, btn_do
+   shared-f-026 settings.LegalPagesTab: btn_add, btn_create, btn_do
+   shared-f-031 services.ServicesForm: btn_add, btn_save
+   shared-f-031 bookings.BookingForm: btn_create, btn_move_save, btn_confirm, btn_complete, btn_do
+   shared-f-031 bookings.ManageBookingForm: btn_reschedule, btn_do
+   shared-f-031 bookings.RecurringForm: btn_create, btn_do
+   shared-f-043 knowledge.KnowledgeForm: btn_add, btn_save, btn_do
+   shared-f-047 settings.SmsTab: btn_do, btn_vault_open
+   shared-f-048 inbox.ThreadForm: btn_approve, btn_confirm_reject, btn_save_faq
+
+LOOK  nothing says what happens when it is used: 1
+   shared-f-010 layouts.AdminLayout: avm_account (AvatarMenu)
+
+LOOK  something that can be used has no tooltip: 5
+   shared-f-010 settings.ThemeTab: rg_palettes: `RadioGroupPanel` in `flow_palettes`
+   shared-f-010 settings.ThemeTab: btn_sample_filled: `Button` (filled), `sample` True
+   shared-f-010 settings.ThemeTab: btn_sample_outlined: `Button` (outlined), `sample` True
+   shared-f-010 settings.ThemeTab: lnk_sample: `Link`, `sample` True
+   shared-f-031 bookings.PublicBookingForm: rp_services: `RepeatingPanel` (standard) of `InteractiveCard`
+
+LOOK  the screen and its function differ on whose records: 25
+   shared-f-001 auth.LoginForm: get_my_account: Owner, Manager, Admin, Staff
+   shared-f-001 auth.LoginForm: add_second_device: Owner
+   shared-f-001 auth.SetPasswordForm: get_my_account: Owner, Manager, Admin, Staff
+   shared-f-001 settings.AccountForm: get_offered_languages: Owner, Manager, Admin, Staff
+   shared-f-001 settings.AccountForm: set_password: Owner, Manager, Admin, Staff
+   shared-f-001 settings.AccountForm: save_practitioner: Owner, Manager
+   shared-f-010 layouts.AdminLayout: get_my_account: Owner, Manager, Admin, Staff
+   shared-f-010 layouts.BlankLayout: get_my_account: Owner, Manager, Admin, Staff
+   shared-f-010 layouts.ErrorLayout: get_my_account: Owner, Manager, Admin, Staff
+   shared-f-016 crm.LeadsForm: list_team_members: Staff
+   shared-f-031 bookings.AvailabilityForm: list_team_members: Admin, Staff
+   shared-f-031 bookings.CalendarForm: list_team_members: Staff
+   shared-f-031 bookings.CalendarForm: get_calendar_items: Staff
+   shared-f-031 bookings.BookingForm: list_services: Staff
+   shared-f-031 bookings.BookingForm: list_team_members: Staff
+   shared-f-031 bookings.BookingForm: get_free_times: Staff
+   shared-f-031 bookings.BookingForm: create_booking: Staff
+   shared-f-048 inbox.InboxForm: release_spam: Staff
+   shared-f-048 inbox.ThreadForm: approve: Staff
+   shared-f-048 inbox.ThreadForm: edit_and_send: Staff
+   shared-f-048 inbox.ThreadForm: reject: Staff
+   shared-f-048 inbox.ThreadForm: redraft: Staff
+   shared-f-048 inbox.ThreadForm: insert_saved_reply: Staff
+   shared-f-048 inbox.ThreadForm: save_to_faqs: Staff
+   shared-f-048 inbox.ThreadForm: reply_in_chat: Staff
+
+60 forms tested, 0 fault(s).

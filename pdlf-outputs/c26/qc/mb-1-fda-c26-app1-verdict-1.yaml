@@ -1,0 +1,60 @@
+checks:
+  - test: PR-01
+    place: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c26/mb-1-fda-c26-app1-pr-01-ledger.txt
+    answer: 'The saved ledger read shows the entry record (step 03) and steps 22 and 23 complete for run app1'
+    result: met
+  - test: PR-05
+    place: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c26/mb-1-fda-c26-app1-pr-05-receipts.txt
+    answer: 'ts_report.py --check is recorded as passed for the receipts of Steps 21, 22 and 23'
+    result: met
+  - test: PR-03
+    place: /mnt/c/pdlf/app-factory/phase-c-design-and-plan/c26-test-spec.md > PR-03
+    answer: 'The screens-approved gate has not been asked; only the gate itself can prove who wrote the row'
+    result: gate
+  - test: Approved
+    place: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c26/mb-1-fda-c26-app1-approval-lists.md
+    answer: 'All 24 screens.md files have status approved and equal their step copies, and the approval lists of the features carry the yes of David dated 2 January 2027'
+    result: met
+  - test: Findings closed
+    place: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c26/mb-1-fda-c26-app1-findings.md
+    answer: 'All 283 findings stand as corrected and none as declined; the points reserved to David have his answer'
+    result: met
+  - test: DC-05
+    place: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c26/mb-1-fda-c26-app1-dc-05-findings-approved.txt; mb-1-fda-c26-app1-checks.xml
+    answer: 'The recorded run shows 0 faults of DC-05 (242 server functions, 57 forms, 16 settings tabs, 6 roles) and no failed test'
+    result: met
+  - rule: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c26/librarian/mb-1-fda-c26-app1-wizard-rules-extract.md > 2. specification.md 1.2 The wizard (items 3 and 4)
+    place: /mnt/c/dev/project-library-global/shared-features/shared-f-003/screens.md > WizardForm > 2. Elements (col_step), 4. Actions, 7. Text
+    answer: 'The steps that are done on the wizard have no content: no element, data, action or phrase key for the short text of each step, for tone and signature, for the lead rules, for the one-to-one pledge (give_pledge) or for the legal acknowledgement with the data governance statement and its switch (acknowledge_legal). No other screen holds tone, signature or lead_rules, and shared-f-049 and shared-f-026 screens.md say the pledge and the acknowledgement are given in the setup wizard. The only other action opens a Settings tab, which holds neither the service editor nor the contact import'
+    result: fault
+    correction: 'WizardForm states for every step its short text and either its own fields (element with component, data, action with server function, errors, phrase keys) or the button that reaches the page where the step is done, so that every required step can be completed'
+  - rule: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c26/librarian/mb-1-fda-c26-app1-wizard-rules-extract.md > 1. scope.md, rules 7 to 11 (rule 10, every step has a help video)
+    place: /mnt/c/dev/project-library-global/shared-features/shared-f-003/screens.md > WizardForm > 8. Help Videos
+    answer: 'The intro of the form says each step has its own help video; section 8 lists one video for the whole form, wizard_overview, and no element or rule shows a video of a step'
+    result: fault
+    correction: 'WizardForm names the help video of each step and how the step plays it'
+  - rule: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c26/librarian/mb-1-fda-c26-app1-chat-reply-vault-subject-extract.md > 2. shared-f-044 specification.md 1.3 (item 3), with 1. scope.md rule 7
+    place: /mnt/c/dev/project-library-global/shared-features/shared-f-048/screens.md > InboxForm and ThreadForm
+    answer: 'No screen calls reply_in_chat or handles session_closed. The only send actions of the inbox are those of the f-049 approval screen, whose buttons are off once a message is handled. The inbox also shows neither the origin nor the language of the chat session'
+    result: fault
+    correction: 'The inbox screens let a team member reply in a website chat through reply_in_chat, with its error, and show the origin and language of the session'
+  - rule: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c26/librarian/mb-1-fda-c26-app1-rules-ui-standards-extract.md > 13. 14.1 Screen Requirement (items 2 and 3, every element and the data each shows)
+    place: /mnt/c/dev/project-library-global/shared-features/shared-f-016/screens.md > LeadsForm > 2. Elements and 3. Data
+    answer: 'Section 3 says the lead cards show source and service_key, but no element of the card shows either, and the values of source have no words'
+    result: fault
+    correction: 'Each of the two is shown by a named element with its words, or is taken out of the data the cards show'
+  - rule: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c26/librarian/mb-1-fda-c26-app1-rules-screen-requirements-extract.md > 5. spec-translation.md 3. Phrase keys (every fixed text has a phrase key)
+    place: /mnt/c/dev/project-library-global/shared-features/shared-f-031/screens.md > BookingForm li_facts (source); shared-f-002/screens.md > VaultTab dg_entries, Used for (feature) and vault.delete.body; shared-f-009/screens.md > DataRequest rp_rows (records found by table); shared-f-044/screens.md > ChatWidgetForm card_details
+    answer: 'These screens show words that have no phrase key: the booking source values, the feature named by a Vault entry (stored as a code such as f-032), the names of the tables where records were found, and the label of the chat contact form'
+    result: fault
+    correction: 'Section 7 of each of these forms holds a phrase key and its English text for every such text'
+  - rule: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c26/librarian/mb-1-fda-c26-app1-rules-ui-standards-extract.md > 6. 7. Colour, Roles and Layout (item 8, the outermost panel is named col_page and is named only by its width)
+    place: /mnt/c/dev/project-library-global/shared-features/shared-f-010/screens.md > ErrorLayout > 2. Elements
+    answer: 'The outermost column is listed as an element named col_content'
+    result: fault
+    correction: 'The screen requirement names the outer column only by its stated width'
+  - test: DC-16
+    place: /mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c26/mb-1-fda-c26-app1-shared-f-*-screens.md (24 files); mb-1-fda-c26-app1-dc-16-theme-usage.txt; mb-1-fda-c26-app1-dc-16-screens.txt
+    answer: 'Theme usage is recorded over 925 elements, the data columns are in the application schema and every form gives the six roles a scope. The screen requirements do not pass in full: see the faults on the wizard, the chat reply, the lead cards, the phrase keys and the error layout'
+    result: fault
+    correction: 'The faults above that stand in the screen requirements are corrected'

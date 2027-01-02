@@ -4,7 +4,7 @@ status: open
 labels: [ready-for-agent]
 created: 2026-12-27
 doc-id: "mb-a4831a45"
-updated: "2026-12-28"
+updated: "2027-01-02"
 type: ticket
 tags: ["bookings", "database", "screens", "access and roles"]
 aliases: ["mb-a4831a45"]
@@ -24,7 +24,7 @@ Marking who takes bookings: adds to `settings.UsersForm` the Owner's and Manager
 
 ### Acceptance tests
 
-f-031-AT-01, f-031-AT-02, f-031-AT-05, f-031-AT-39, f-031-AT-40
+f-031-AT-01, f-031-AT-02, f-031-AT-05, f-031-AT-39, f-031-AT-40, f-031-AT-41
 
 Plus the catalogue tests of the test plan that apply to the paths touched: ST-01 to ST-15, LG-01 to LG-07, SC-01 to SC-07, SC-09, SC-12, SC-13 and BR-01 to BR-07.
 

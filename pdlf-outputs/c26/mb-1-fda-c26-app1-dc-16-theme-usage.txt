@@ -1,0 +1,44 @@
+
+f-010 layouts.ErrorLayout: 0 without a row, 1 no longer on the screen
+   GONE col_content ['`ColumnPanel` (standard)', 'None better (the theme has no container component; `PaneLayout` is for two panes); added: f-010-21']
+
+f-016 crm.MergeForm: 1 without a row, 0 no longer on the screen
+   NEW  `btn_contacts` | `Button` (outlined) | The empty state's action; outlined, as “Merge” is the main action
+
+f-031 bookings.PublicBookingForm: 1 without a row, 0 no longer on the screen
+   NEW  `btn_again` | `Button` (outlined) | The empty state's action; outlined, as “Confirm booking” is the main action
+
+f-048 inbox.ThreadForm: 3 without a row, 0 no longer on the screen
+   NEW  `text_chat` | `Text` | On a website chat: the website it came from and its language, `thread.chat.from`
+   NEW  `txt_chat` | `TextArea` (outlined) | On a website chat that is still open: a message straight into the chat window
+   NEW  `btn_chat` | `Button` (outlined) | Outlined: “Send in the chat” ranks below the main action; shown with `txt_chat`
+
+f-005 dashboard.DashboardForm: 1 without a row, 0 no longer on the screen
+   NEW  `flow_cards` | `FlowPanel` (standard) | Holds the cards side by side and wraps them on a narrow screen; the theme has no container component
+
+f-005 analytics.AnalyticsForm: 1 without a row, 0 no longer on the screen
+   NEW  `btn_year` | `Button` (outlined) | The empty state's action; outlined, as the form keeps its one main action
+
+f-008 settings.DataTab: 1 without a row, 0 no longer on the screen
+   NEW  `btn_year` | `Button` (outlined) | The empty state's action; outlined, as the form keeps its one main action
+
+f-003 onboarding.WizardForm: 15 without a row, 0 no longer on the screen
+   NEW  `hdg_step` | `Heading` | Names the step in view, `wizard.step.*`
+   NEW  `text_step` | `Text` | The short text of the step, `wizard.text.*`
+   NEW  `btn_video` | `Button` (text) | Text button: “Watch” is a side action, kept quiet; plays the step's own help video
+   NEW  `dd_language` | `DropdownMenu` (outlined) | Step `language`: one of the offered languages, picked in one field
+   NEW  `dd_tone` | `DropdownMenu` (outlined) | Step `tone`: one of four tones, `wizard.tone.*`, picked in one field
+   NEW  `txt_signature` | `TextArea` (outlined) | Step `tone`: a signature can run to several lines
+   NEW  `txt_qualified` | `TextArea` (outlined) | Step `lead_rules`: the rule can run to several lines
+   NEW  `txt_urgent` | `TextArea` (outlined) | Step `lead_rules`: the rule can run to several lines
+   NEW  `txt_decline` | `TextArea` (outlined) | Step `lead_rules`: the rule can run to several lines
+   NEW  `rg_mode` | `RadioGroupPanel` with `RadioButton` | Step `approval`: one of three, all visible, as on `settings.ApprovalTab`
+   NEW  `text_pledge` | `Text` | Step `approval`: the one-to-one pledge, `approval.pledge.body`
+   NEW  `cb_pledge` | `Checkbox` | Step `approval`: gives the pledge; never ticked in advance
+   NEW  `text_statement` | `Text` | Step `legal`: the acknowledgement and the data governance statement, `ack.statement.body`
+   NEW  `sw_legal` | `Switch`, `label` `wizard.legal.label`, beside a `Text` | Step `legal`: the one switch of f-026; off until the Owner turns it on
+   NEW  `btn_open_page` | `Button` (outlined) | Outlined: ranks below the main action; on a step that is done on a page outside Settings
+
+review entries with no screen: []
+942 elements, 24 difference(s)
+Each element marked NEW has its comparison in mb-1-fda-c26-app1-findings.md; col_content is no longer an element of the screen.

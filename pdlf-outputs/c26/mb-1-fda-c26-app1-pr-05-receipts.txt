@@ -1,0 +1,35 @@
+=== c21, exit code 0 ===
+Test evidence in `/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c21`
+
+| File | Passed | Failed | Review | Skipped | Errors |
+|---|---|---|---|---|---|
+| mb-1-fda-c21-app1-checks.xml | 6 | 0 | 0 | 0 | 0 |
+| mb-1-fda-c21-app1-ts-scan.xml | 43 | 0 | 2 | 4 | 0 |
+| **Total** | **49** | **0** | **2** | **4** | **0** |
+
+Not passed:
+- REVIEW ts_scan::ST-07 No column holds a secret
+- REVIEW ts_scan::ST-07 Times are datetimes in UTC
+
+PR-05 pass: the receipt matches the evidence
+
+=== c22, exit code 0 ===
+Test evidence in `/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c22`
+
+| File | Passed | Failed | Review | Skipped | Errors |
+|---|---|---|---|---|---|
+| mb-1-fda-c22-app1-checks.xml | 4 | 0 | 0 | 0 | 0 |
+| **Total** | **4** | **0** | **0** | **0** | **0** |
+
+PR-05 pass: the receipt matches the evidence
+
+=== c23, exit code 0 ===
+Test evidence in `/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/pdlf-outputs/c23`
+
+| File | Passed | Failed | Review | Skipped | Errors |
+|---|---|---|---|---|---|
+| mb-1-fda-c23-app1-checks.xml | 3 | 0 | 0 | 0 | 0 |
+| **Total** | **3** | **0** | **0** | **0** | **0** |
+
+PR-05 pass: the receipt matches the evidence
+

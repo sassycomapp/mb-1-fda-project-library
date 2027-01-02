@@ -1,0 +1,26 @@
+matrix sections: {'roles': 6, 'server_functions': 242, 'forms': 57, 'settings_tabs': 16, 'writable_fields': 3}
+  not read as a function: 04- 'none'
+  not read as a function: 10- 'management HTTP endpoint'
+  not read as a function: 10- 'suspend'
+  not read as a function: 10- 'unsuspend'
+  not read as a function: 11- 'r2_service'
+  not read as a function: 11- 'nightly copy and archive tasks'
+  not read as a function: 17- 'the SES events endpoint'
+  not read as a function: 21- 'the watch endpoint'
+  not read as a function: 24- 'intake and drafting tasks'
+  not read as a function: 24- 'sweep every 5 minutes'
+  not read as a function: 25- 'redraft'
+  not read as a function: 26- 'approve'
+  not read as a function: 26- 'reject'
+  not read as a function: 26- 'decide'
+  not read as a function: 28- 'follow-up task'
+  not read as a function: 29- 'SES inbound endpoint'
+  not read as a function: 30- 'the public chat endpoints'
+  not read as a function: 41- 'none'
+DC-05: 242 functions, 57 forms; tickets name 221 functions and 57 forms; index 57
+DC-05 faults: 0
+
+findings: 283 {'High': 235, 'Medium': 30, 'Low': 18} change a screen: 270
+screens files the index names: 24 | copies: 24
+FAULTS: 0
+

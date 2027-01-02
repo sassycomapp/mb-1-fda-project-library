@@ -1,6 +1,6 @@
 ---
 title: "mb-1-fda-architecture-reference"
-updated: "2026-12-28"
+updated: "2027-01-02"
 doc-id: "mb-ff6bca53"
 type: project
 tags: ["hosting", "database", "security"]
@@ -225,7 +225,7 @@ The three-tier module pattern (forms, client modules, server modules, pure logic
 
 ## 9. Navigation
 
-- Team members use the `m3` `NavigationRailLayout` on wide screens and `NavigationDrawerLayout` on narrow screens, with `NavigationLink` items: Action queue (home), Inbox, Contacts, Bookings, Follow-ups, Knowledge, Dashboard, Settings.
+- Team members use the `m3` `NavigationRailLayout`, which becomes a drawer on a phone, with `NavigationLink` items: Action queue (home), Dashboard, Inbox, Contacts, Leads, Calendar, Services, Knowledge, Policies, Analytics, Settings, Help. Each role sees only the links it may use.
 - Every page carries the Mybizz always-available controls (f-006).
 - Customers never see the team app. They see the web form and chat bubble on the client's website (section 11) and the instance's public pages: Privacy Policy, Terms, booking (`/book`, `/book/{team member}`), manage-booking and holding pages.
 
